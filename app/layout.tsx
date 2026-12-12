@@ -11,7 +11,7 @@ const APP_URL = 'https://wrapandread.in'
 
 // Phone status-bar colour, and notch spacing (used by the bottom bar and headers)
 export const viewport: Viewport = {
-  themeColor: '#F7CF65',
+  themeColor: '#FFE08A',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -61,8 +61,8 @@ export const metadata: Metadata = {
   },
   // The manifest comes from app/manifest.ts, which Next adds by itself
   icons: {
-    icon: [{ url: '/pwa-icon/192?v=2', sizes: '192x192', type: 'image/png' }],
-    apple: [{ url: '/pwa-icon/180?v=2', sizes: '180x180', type: 'image/png' }],
+    icon: [{ url: '/icons/icon-192.png?v=3', sizes: '192x192', type: 'image/png' }],
+    apple: [{ url: '/icons/icon-180.png?v=3', sizes: '180x180', type: 'image/png' }],
   },
   // './' means: each page's canonical is its own address (the home page is /, the marketplace is /marketplace ...)
   alternates: {
@@ -73,12 +73,12 @@ export const metadata: Metadata = {
 // wrap&read look for the sign-in and sign-up boxes (pop-up and pages)
 const clerkAppearance = {
   variables: {
-    colorPrimary: '#E8632B',
-    colorText: '#1E1B19',
+    colorPrimary: '#FD6830',
+    colorText: '#1C1916',
     colorTextSecondary: '#5E5650',
     colorBackground: '#FFFFFF',
     colorInputBackground: '#FFF7F2',
-    colorInputText: '#1E1B19',
+    colorInputText: '#1C1916',
     colorDanger: '#C4501A',
     colorSuccess: '#2E8B57',
     fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -88,13 +88,13 @@ const clerkAppearance = {
   elements: {
     modalBackdrop: { background: 'rgba(30,27,25,0.45)' },
     card: { borderRadius: '22px', boxShadow: '0 6px 20px rgba(120,70,40,0.08)' },
-    headerTitle: { fontSize: '20px', fontWeight: 700, color: '#1E1B19' },
+    headerTitle: { fontSize: '20px', fontWeight: 700, color: '#1C1916' },
     headerSubtitle: { fontSize: '14px', color: '#5E5650' },
     socialButtonsBlockButton: { borderRadius: '9999px', height: '48px', border: '1px solid #F0E2DA', boxShadow: 'none' },
     socialButtonsBlockButtonText: { fontWeight: 600 },
     dividerLine: { background: '#F0E2DA' },
     dividerText: { color: '#9A908A', fontSize: '13px' },
-    formFieldLabel: { fontSize: '13px', fontWeight: 600, color: '#1E1B19' },
+    formFieldLabel: { fontSize: '13px', fontWeight: 600, color: '#1C1916' },
     formFieldInput: { borderRadius: '9999px', height: '48px', border: '1px solid #F0E2DA', boxShadow: 'none' },
     formButtonPrimary: {
       borderRadius: '9999px',

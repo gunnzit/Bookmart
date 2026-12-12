@@ -166,7 +166,7 @@ function CheckoutInner() {
         currency: 'INR',
         name: 'wrap&read',
         description: isLoose || hasLoose ? 'wrap&read order' : 'School Kit — Class ' + classLabel + ' (' + schoolLabel + ')',
-        image: '/pwa-icon/192?v=2',
+        image: '/icons/icon-192.png?v=3',
         order_id: order.id,
         handler: async (response: any) => {
           try {

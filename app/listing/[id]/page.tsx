@@ -295,7 +295,7 @@ export default function ListingPage() {
         currency: 'INR',
         name: 'wrap&read',
         description: 'Feature listing — ' + (TIERS.find(t => t.tier === tier)?.desc || ''),
-        image: '/pwa-icon/192?v=2',
+        image: '/icons/icon-192.png?v=3',
         order_id: order.id,
         handler: async (response: any) => {
           const verify = await fetch('/api/payment/verify', {
