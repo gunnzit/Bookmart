@@ -2,7 +2,7 @@
 import { useRouter } from 'next/navigation'
 import PageShell from '@/components/PageShell'
 
-const SHADOW = 'shadow-[0_2px_12px_rgba(28,28,25,0.06)]'
+const SHADOW = 'wr-stk'
 
 export default function ContactPage() {
   const router = useRouter()
@@ -27,7 +27,7 @@ export default function ContactPage() {
       </p>
 
       {/* Store */}
-      <section className={'bg-white rounded-[2rem] p-5 mb-4 ' + SHADOW}>
+      <section className={'bg-white rounded-[20px] p-5 mb-4 ' + SHADOW}>
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-full bg-[#FFE08A] flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-[24px] text-[#C94A17]" style={{ fontVariationSettings: "'FILL' 1" }}>menu_book</span>
@@ -40,8 +40,8 @@ export default function ContactPage() {
               <span className="text-[12px] text-[#817661]">(Only Branch)</span>
             </p>
             <div className="flex flex-wrap gap-2 mt-3">
-              <span className="bg-[#ebe8e3] text-[12px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1"><span className="material-symbols-outlined text-[14px] text-[#C94A17]">schedule</span>Mon–Sat, 9am–7pm</span>
-              <span className="bg-[#ebe8e3] text-[12px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1"><span className="material-symbols-outlined text-[14px] text-[#C94A17]">location_on</span>Sec-40C, Chandigarh</span>
+              <span className="bg-white border-[1.5px] border-[#1C1916] text-[12px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1"><span className="material-symbols-outlined text-[14px] text-[#C94A17]">schedule</span>Mon–Sat, 9am–7pm</span>
+              <span className="bg-white border-[1.5px] border-[#1C1916] text-[12px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1"><span className="material-symbols-outlined text-[14px] text-[#C94A17]">location_on</span>Sec-40C, Chandigarh</span>
             </div>
           </div>
         </div>
@@ -51,7 +51,7 @@ export default function ContactPage() {
       <section className="flex flex-col gap-2.5 mb-5">
         {ways.map(w => (
           <a key={w.title} href={w.href} {...(w.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className={'bg-white rounded-[2rem] p-3.5 pr-4 flex items-center gap-3.5 active:scale-[0.99] transition-transform ' + SHADOW}>
+            className={'bg-white rounded-[20px] p-3.5 pr-4 flex items-center gap-3.5 active:scale-[0.99] transition-transform ' + SHADOW}>
             <span className={'w-11 h-11 rounded-full flex items-center justify-center shrink-0 ' + w.tint}>
               <span className="material-symbols-outlined text-[22px]" style={{ fontVariationSettings: "'FILL' 1" }}>{w.icon}</span>
             </span>
@@ -65,7 +65,7 @@ export default function ContactPage() {
       </section>
 
       {/* Map */}
-      <section className={'bg-white rounded-[2rem] overflow-hidden mb-5 ' + SHADOW}>
+      <section className={'bg-white rounded-[20px] overflow-hidden mb-5 ' + SHADOW}>
         <div className="px-4 py-3 flex items-center gap-2">
           <span className="material-symbols-outlined text-[18px] text-[#C94A17]">location_on</span>
           <span className="text-[13px] font-bold">Bedi Book Store — Booth No. 48, Sector-40C, Chandigarh</span>

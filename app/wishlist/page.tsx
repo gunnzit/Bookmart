@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useUser, SignInButton } from '@clerk/nextjs'
 
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
 const firstName = (n?: string | null) => String(n || '').trim().split(/\s+/)[0] || ''
 
@@ -92,7 +92,7 @@ export default function WishlistPage() {
 
   const pageCls = "min-h-screen text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
   const pageStyle = { background: '#fcf9f4' }
-  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform'
   const chip = (on: boolean) => 'whitespace-nowrap px-4 py-2 rounded-full text-[12px] shrink-0 active:scale-95 transition-transform ' + (on ? 'bg-[#FD6830] text-[#1C1916] font-semibold ' : 'bg-white text-[#1C1916] font-medium ') + SHADOW
 
   const chips: { key: Filter; label: string }[] = [
@@ -104,14 +104,14 @@ export default function WishlistPage() {
   return (
     <div className={pageCls} style={pageStyle}>
       {/* Top bar */}
-      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#fcf9f4]/85 backdrop-blur-xl" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
+      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#FFE08A] border-b-2 border-[#1C1916]" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
         <div className="h-16 px-5 flex items-center justify-between gap-3 max-w-md md:max-w-3xl mx-auto">
           <div className="flex items-center gap-2 min-w-0">
             <button aria-label="Back" onClick={() => (window.history.length > 1 ? router.back() : router.push('/marketplace'))}
-              className={'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center active:scale-95 transition-transform shrink-0'}>
+              className={'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center active:scale-95 transition-transform shrink-0'}>
               <span className="material-symbols-outlined text-[20px]">arrow_back</span>
             </button>
-            <h1 className="text-[20px] font-bold ml-1 truncate">Wishlist</h1>
+            <h1 className="wr-rubik text-[18px] ml-1 truncate">Wishlist</h1>
           </div>
           {isSignedIn && (
             <button aria-label="Profile" onClick={() => router.push('/profile')} className="w-8 h-8 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center shrink-0 active:scale-95 transition-transform">
@@ -126,7 +126,7 @@ export default function WishlistPage() {
 
         {isLoaded && !isSignedIn ? (
           <div className="px-5 mt-6">
-            <div className={'bg-white rounded-[2rem] p-7 text-center ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-7 text-center ' + SHADOW}>
               <h2 className="text-[20px] font-bold mb-1">Sign in to see your saved books</h2>
               <p className="text-[14px] text-[#4f4633] mb-6">Tap the heart on any book to keep it here for later.</p>
               <SignInButton mode="modal"><button className={mainBtn}>Sign in</button></SignInButton>
@@ -134,18 +134,18 @@ export default function WishlistPage() {
           </div>
         ) : loading ? (
           <div className="px-5 flex flex-col gap-4">
-            {[0, 1, 2].map(i => <div key={i} className="h-[170px] rounded-[2rem] bg-white/70 animate-pulse" />)}
+            {[0, 1, 2].map(i => <div key={i} className="h-[170px] rounded-[20px] bg-white/70 animate-pulse" />)}
           </div>
         ) : error ? (
           <div className="px-5 mt-4">
-            <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
               <p className="text-[14px] text-[#4f4633] mb-4">{error}</p>
               <button onClick={() => window.location.reload()} className={mainBtn}>Try again</button>
             </div>
           </div>
         ) : items.length === 0 ? (
           <div className="px-5 mt-4">
-            <div className={'bg-white rounded-[2rem] p-8 text-center ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-8 text-center ' + SHADOW}>
               <h2 className="text-[15px] font-semibold mb-1">Nothing saved yet</h2>
               <p className="text-[14px] text-[#4f4633] mb-5">Tap the heart on any book to save it here.</p>
               <button onClick={() => router.push('/marketplace')} className={mainBtn}>Browse books</button>
@@ -189,7 +189,7 @@ export default function WishlistPage() {
                   const isRemoving = removing === l.id
                   return (
                     <article key={item.id} onClick={() => router.push('/listing/' + l.id)}
-                      className={'p-4 rounded-[2rem] flex gap-4 items-center cursor-pointer lg:flex-col lg:items-stretch lg:p-3 lg:rounded-2xl lg:border lg:border-stone-200 ' + (isGone ? 'bg-white/75 shadow-[0_6px_20px_rgba(28,28,25,0.05)]' : 'bg-white ' + SHADOW)}>
+                      className={'p-4 rounded-[20px] flex gap-4 items-center cursor-pointer lg:flex-col lg:items-stretch lg:p-3 lg:rounded-2xl lg:border lg:border-stone-200 ' + (isGone ? 'bg-white/75 wr-stk' : 'bg-white ' + SHADOW)}>
                       <div className="relative w-24 h-32 rounded-[1rem] overflow-hidden bg-[#f0ede9] shrink-0 flex items-center justify-center text-[36px] lg:w-full lg:h-auto lg:aspect-[3/4] lg:rounded-xl">
                         {l.images?.[0]
                           ? <img src={l.images[0]} alt={l.title} className={'w-full h-full object-cover ' + (isGone ? 'opacity-60 grayscale-[30%]' : '')} />
@@ -220,7 +220,7 @@ export default function WishlistPage() {
                             )}
                             {!isGone && (
                               <button aria-label="Chat to buy" disabled={!!chatBusy} onClick={e => { e.stopPropagation(); startChat(l) }}
-                                className="w-10 h-10 rounded-full bg-[#FD6830] text-[#1C1916] shadow-[0_4px_12px_rgba(253,104,48,0.3)] flex items-center justify-center active:scale-95 transition-transform shrink-0 disabled:opacity-60">
+                                className="w-10 h-10 rounded-full bg-[#FD6830] text-[#1C1916] wr-stk flex items-center justify-center active:scale-95 transition-transform shrink-0 disabled:opacity-60">
                                 <span className={'material-symbols-outlined text-[20px] ' + (chatBusy === l.id ? 'animate-spin' : '')}>{chatBusy === l.id ? 'progress_activity' : 'chat_bubble'}</span>
                               </button>
                             )}

@@ -80,10 +80,10 @@ const LOCATIONS = [
   'Kharar, Mohali', 'Zirakpur', 'Derabassi', 'Dera Bassi',
 ]
 
-const CARD = 'bg-white rounded-[2rem] p-4 shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const CARD = 'bg-white rounded-[20px] p-4 wr-stk'
 const INPUT = 'w-full bg-[#f6f3ee] rounded-[1rem] px-3.5 py-3 text-[14px] text-[#1C1916] placeholder:text-[#817661] outline-none focus:ring-2 focus:ring-[#FFE08A]'
 const LABEL = 'block text-[12px] text-[#4f4633] mb-1.5'
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 
 function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
   return (
@@ -102,7 +102,7 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
 function StepTitle({ n, children, right }: { n: number; children: React.ReactNode; right?: string }) {
   return (
     <div className="flex items-center justify-between gap-3 mb-3">
-      <h2 className="text-[20px] leading-[26px] font-bold tracking-tight text-[#1C1916]">{n}. {children}</h2>
+      <h2 className="wr-stk-text wr-sm text-[21px] text-[#1C1916]">{n}. {children}</h2>
       {right && <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#FD6830] text-[#1C1916] text-[11px] font-bold">{right}</span>}
     </div>
   )
@@ -443,7 +443,7 @@ export default function SellPage() {
               )}
               {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
               <button onClick={sendCode} disabled={otpBusy || phone.length < 10}
-                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] disabled:opacity-40 active:scale-[0.98] transition-transform">
+                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk disabled:opacity-40 active:scale-[0.98] transition-transform">
                 {otpBusy ? (PHONE_OTP_REQUIRED ? 'Sending…' : 'Saving…') : (PHONE_OTP_REQUIRED ? 'Send code on WhatsApp' : 'Save and continue')}
               </button>
             </>
@@ -462,7 +462,7 @@ export default function SellPage() {
               />
               {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
               <button onClick={verifyCode} disabled={otpBusy || code.length !== 6}
-                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] disabled:opacity-40 active:scale-[0.98] transition-transform">
+                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk disabled:opacity-40 active:scale-[0.98] transition-transform">
                 {otpBusy ? 'Checking…' : 'Verify and continue'}
               </button>
               <div className="flex items-center justify-between mt-3">
@@ -496,7 +496,7 @@ export default function SellPage() {
           </p>
         </div>
         <button onClick={() => router.push('/marketplace')}
-          className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] active:scale-[0.98] transition-transform">
+          className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk active:scale-[0.98] transition-transform">
           Back to marketplace
         </button>
         <button
@@ -514,10 +514,10 @@ export default function SellPage() {
 
   return (
     <div className={shell} style={bg}>
-      <header className="lg:hidden fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-[#fcf9f4]/85 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#FFE08A] border-b-2 border-[#1C1916]">
         <div className="h-16 px-4 flex items-center gap-3 max-w-md mx-auto">
           <div className="min-w-0">
-            <h1 className="text-[20px] leading-[24px] font-bold tracking-tight">Sell a book</h1>
+            <h1 className="wr-rubik text-[18px] leading-[24px]">Sell a book</h1>
             <p className="text-[12px] text-[#4f4633]">Free to list. You keep the full price.</p>
           </div>
         </div>
@@ -556,7 +556,7 @@ export default function SellPage() {
                   <button key={i} type="button"
                     onClick={() => isNext && fileRef.current?.click()}
                     className={`aspect-[3/4] rounded-[1rem] bg-[#f6f3ee] flex flex-col items-center justify-center gap-1 text-center p-2 transition-transform ${isNext ? 'active:scale-95' : 'opacity-60'}`}>
-                    <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[16px] shadow-[0_2px_8px_rgba(28,28,25,0.06)]">+</span>
+                    <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[16px] wr-stk">+</span>
                     <span className="text-[12px] font-medium text-[#1C1916] leading-tight">{slot.name}</span>
                     <span className="text-[12px] text-[#817661] leading-none">{slot.hint}</span>
                   </button>
@@ -575,7 +575,7 @@ export default function SellPage() {
         {/* Live preview (desktop only) */}
         <section className="hidden lg:block">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <h2 className="text-[20px] leading-[26px] font-bold tracking-tight">Live preview</h2>
+            <h2 className="wr-stk-text wr-sm text-[21px]">Live preview</h2>
             <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#FD6830] text-[#1C1916] text-[11px] font-bold">How buyers see it</span>
           </div>
           <div className={CARD}>
@@ -797,12 +797,12 @@ export default function SellPage() {
 
       {/* Publish bar (on desktop it sits at the end of the form, under the right column, and does not stick).
           On phones (where the bottom nav shows) the button sits above its pill: 12px gap + 44px pill + 12px. */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-[#fcf9f4]/95 backdrop-blur-md px-5 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+68px)] md:pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(28,28,25,0.06)] lg:static lg:bg-transparent lg:backdrop-blur-none lg:shadow-none lg:max-w-[1200px] lg:mx-auto lg:px-6 lg:pt-0 lg:pb-0">
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-[#fcf9f4]/95 backdrop-blur-md px-5 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+68px)] md:pb-[max(12px,env(safe-area-inset-bottom))] border-t-2 border-[#1C1916] lg:static lg:bg-transparent lg:backdrop-blur-none lg:shadow-none lg:max-w-[1200px] lg:mx-auto lg:px-6 lg:pt-0 lg:pb-0">
         <div className="max-w-md mx-auto lg:max-w-none lg:mx-0 lg:ml-[448px]">
           {error && <p className="text-[12px] text-[#ba1a1a] mb-2 text-center">{error}</p>}
           {uploadProgress && <p className="text-[12px] text-[#4f4633] mb-2 text-center">{uploadProgress}</p>}
           <button onClick={submit} disabled={loading}
-            className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.98] transition-transform">
+            className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.98] transition-transform">
             {loading ? 'Publishing…' : <>{donate ? 'Publish as free' : 'Publish listing'}{!donate && priceNum > 0 && <span className="opacity-70">• ₹{priceNum}</span>}</>}
           </button>
         </div>

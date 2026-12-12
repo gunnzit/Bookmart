@@ -9,7 +9,7 @@ import { useDeliveryPlace, type Saved } from '@/components/LocationSheet'
 import { LOCATIONS, QUICK_SECTORS } from '@/lib/locations'
 import { FEATURE_FROM } from '@/lib/featured'
 
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 const ADMIN_WA = '918872235738'
 const conditions = ['New', 'Good', 'Fair']
 const ADDR_LABELS = ['Home', 'Office', "Parents' Home", 'Other']
@@ -157,7 +157,7 @@ export default function ProfilePage() {
   const tabListings = activeTab === 'active' ? activeListings : soldListings
 
   const initials = ((user?.firstName?.charAt(0) || '') + (user?.lastName?.charAt(0) || '')).toUpperCase() || (user?.primaryEmailAddress?.emailAddress?.charAt(0).toUpperCase() ?? 'P')
-  const iconBtn = 'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#4f4633] active:scale-95 transition-transform shrink-0'
+  const iconBtn = 'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#4f4633] active:scale-95 transition-transform shrink-0'
   const sheetInput = 'w-full px-4 py-3 rounded-2xl bg-[#f6f3ee] text-[14px] text-[#1C1916] placeholder:text-[#817661] border border-transparent focus:outline-none focus:bg-white focus:border-[#FD6830] focus:ring-2 focus:ring-[#FD6830]/20'
   const smallPill = 'h-8 px-3.5 rounded-full text-[12px] font-semibold active:scale-95 transition-transform '
 
@@ -172,7 +172,7 @@ export default function ProfilePage() {
           <h1 className="text-[20px] font-bold mb-1">Sign in to see your profile</h1>
           <p className="text-[14px] text-[#4f4633] mb-6">Your orders, listings and wishlist are kept here.</p>
           <SignInButton mode="modal">
-            <button className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform">Sign in</button>
+            <button className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform">Sign in</button>
           </SignInButton>
           <button onClick={() => router.push('/')} className={'w-full h-11 mt-2.5 bg-white text-[14px] font-semibold rounded-full active:scale-[0.98] transition-transform ' + SHADOW}>Back to home</button>
         </div>
@@ -205,7 +205,7 @@ export default function ProfilePage() {
       {/* Edit listing sheet */}
       {editing && (
         <div className="fixed inset-0 z-[400] bg-black/45 flex items-end md:items-center justify-center" onClick={() => setEditingId(null)}>
-          <div className="bg-white rounded-t-[28px] md:rounded-[28px] p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-[0_-10px_35px_rgba(28,28,25,0.2)]" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }} onClick={e => e.stopPropagation()}>
+          <div className="bg-white rounded-t-[28px] md:rounded-[28px] p-6 w-full max-w-md max-h-[90vh] overflow-y-auto border-t-2 border-[#1C1916]" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }} onClick={e => e.stopPropagation()}>
             <div className="w-12 h-1.5 rounded-full bg-[#e5e2dd] mx-auto mb-4 md:hidden" />
             <div className="flex items-start justify-between gap-3 mb-4">
               <div className="min-w-0">
@@ -233,7 +233,7 @@ export default function ProfilePage() {
               </div>
               <input value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} placeholder="Location" type="text" className={sheetInput} />
             </div>
-            <button onClick={() => handleSave(editing.id)} disabled={saving} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
+            <button onClick={() => handleSave(editing.id)} disabled={saving} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
               {saving ? 'Saving…' : 'Save changes'}
             </button>
             <button onClick={() => setEditingId(null)} className="w-full h-11 mt-2.5 text-[14px] font-semibold text-[#4f4633] active:opacity-70">Cancel</button>
@@ -244,7 +244,7 @@ export default function ProfilePage() {
       {/* Add address sheet */}
       {addOpen && (
         <div className="fixed inset-0 z-[400] bg-black/45 flex items-end md:items-center justify-center" onClick={() => setAddOpen(false)}>
-          <div className="bg-white rounded-t-[28px] md:rounded-[28px] p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-[0_-10px_35px_rgba(28,28,25,0.2)]" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }} onClick={e => e.stopPropagation()}>
+          <div className="bg-white rounded-t-[28px] md:rounded-[28px] p-6 w-full max-w-md max-h-[90vh] overflow-y-auto border-t-2 border-[#1C1916]" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }} onClick={e => e.stopPropagation()}>
             <div className="w-12 h-1.5 rounded-full bg-[#e5e2dd] mx-auto mb-4 md:hidden" />
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
@@ -275,7 +275,7 @@ export default function ProfilePage() {
                 <div className="relative">
                   <input value={areaQuery} onChange={e => setAreaQuery(e.target.value)} placeholder="Search your sector or area" type="text" className={sheetInput} />
                   {areaQuery.trim().length > 0 && (
-                    <div className="absolute z-10 left-0 right-0 top-[52px] bg-white rounded-2xl shadow-[0_6px_20px_rgba(28,28,25,0.18)] overflow-hidden">
+                    <div className="absolute z-10 left-0 right-0 top-[52px] bg-white rounded-2xl wr-stk overflow-hidden">
                       {LOCATIONS.filter(l => l.toLowerCase().includes(areaQuery.trim().toLowerCase())).slice(0, 6).map(m => (
                         <button key={m} onClick={() => { setAddForm(f => ({ ...f, area: m })); setAreaQuery('') }} className="w-full px-4 py-3 text-left text-[14px] border-b border-[#e5e2dd] last:border-0 active:bg-[#f6f3ee]">{m}</button>
                       ))}
@@ -284,7 +284,7 @@ export default function ProfilePage() {
                   {areaQuery.trim().length === 0 && (
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {QUICK_SECTORS.map(q => (
-                        <button key={q} onClick={() => setAddForm(f => ({ ...f, area: q }))} className="px-3 py-1.5 rounded-full text-[12px] font-medium bg-white shadow-[0_6px_20px_rgba(28,28,25,0.08)] active:scale-95 transition-transform">{q.split(',')[0]}</button>
+                        <button key={q} onClick={() => setAddForm(f => ({ ...f, area: q }))} className="px-3 py-1.5 rounded-full text-[12px] font-medium bg-white wr-stk active:scale-95 transition-transform">{q.split(',')[0]}</button>
                       ))}
                     </div>
                   )}
@@ -295,7 +295,7 @@ export default function ProfilePage() {
               {addErr && <p className="text-[12px] text-[#ba1a1a]">{addErr}</p>}
             </div>
 
-            <button onClick={saveAddress} disabled={addSaving} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
+            <button onClick={saveAddress} disabled={addSaving} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
               {addSaving ? 'Saving…' : 'Save address'}
             </button>
             <button onClick={() => setAddOpen(false)} className="w-full h-11 mt-2.5 text-[14px] font-semibold text-[#4f4633] active:opacity-70">Cancel</button>
@@ -308,7 +308,7 @@ export default function ProfilePage() {
         {/* Title row */}
         <header className="flex items-center justify-between mb-7 h-12 lg:col-span-2">
           <div className="min-w-0">
-            <h1 className="text-[20px] font-bold tracking-tight">My profile</h1>
+            <h1 className="wr-rubik text-[18px]">My profile</h1>
             <p className="text-[12px] text-[#4f4633] mt-0.5 truncate">{user?.primaryEmailAddress?.emailAddress}</p>
           </div>
           <a aria-label="Chat with the store on WhatsApp" href={'https://wa.me/' + ADMIN_WA} target="_blank" rel="noopener noreferrer" className={iconBtn}>
@@ -318,7 +318,7 @@ export default function ProfilePage() {
 
         <div className="contents lg:block">
         {/* Identity card */}
-        <section className={'bg-white rounded-[2rem] p-[18px] mb-7 ' + SHADOW}>
+        <section className={'bg-white rounded-[20px] p-[18px] mb-7 ' + SHADOW}>
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 rounded-full bg-[#f6f3ee] flex items-center justify-center text-[20px] font-bold text-[#C94A17] shrink-0">{initials}</div>
             <div className="min-w-0 flex-1">
@@ -352,7 +352,7 @@ export default function ProfilePage() {
         <RatePending />
 
         {/* WhatsApp number */}
-        <section className={'bg-white rounded-[2rem] p-[18px] mb-7 ' + SHADOW}>
+        <section className={'bg-white rounded-[20px] p-[18px] mb-7 ' + SHADOW}>
           <div className="flex items-center justify-between mb-1">
             <h3 className="text-[15px] font-semibold">WhatsApp number</h3>
             {phone.length === 10 && <span className="text-[12px] text-[#2E8B57] flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">check_circle</span>Saved</span>}
@@ -384,14 +384,14 @@ export default function ProfilePage() {
           </div>
 
           {addrLoading ? (
-            <div className="h-[84px] rounded-[2rem] bg-white/70 animate-pulse" />
+            <div className="h-[84px] rounded-[20px] bg-white/70 animate-pulse" />
           ) : addresses.length === 0 ? (
-            <div className={'bg-white rounded-[2rem] p-5 text-center ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-5 text-center ' + SHADOW}>
               <p className="text-[14px] text-[#4f4633] mb-3">No saved addresses yet. Save one and checkout fills it in for you.</p>
               <button onClick={openAdd} className={'h-11 px-5 rounded-full bg-white text-[14px] font-semibold text-[#C94A17] active:scale-95 transition-transform ' + SHADOW}>Add an address</button>
             </div>
           ) : (
-            <div className={'bg-white rounded-[2rem] p-2 ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-2 ' + SHADOW}>
               {addresses.map(a => {
                 const on = place?.kind === 'address' && place.id === a.id
                 return (
@@ -436,7 +436,7 @@ export default function ProfilePage() {
           <div className="flex gap-2 mb-3">
             {(['active', 'sold'] as const).map(tab => (
               <button key={tab} onClick={() => setActiveTab(tab)}
-                className={'px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (activeTab === tab ? 'bg-[#FD6830] text-[#1C1916] font-semibold shadow-[0_4px_14px_rgba(253,104,48,0.3)]' : 'bg-white text-[#1C1916] font-medium ' + SHADOW)}>
+                className={'px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (activeTab === tab ? 'bg-[#FD6830] text-[#1C1916] font-semibold wr-stk' : 'bg-white text-[#1C1916] font-medium ' + SHADOW)}>
                 {tab === 'active' ? 'Active (' + activeListings.length + ')' : 'Sold (' + soldListings.length + ')'}
               </button>
             ))}
@@ -444,14 +444,14 @@ export default function ProfilePage() {
 
           {loading ? (
             <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
-              {[0, 1].map(i => <div key={i} className="h-[132px] rounded-[2rem] bg-white/70 animate-pulse" />)}
+              {[0, 1].map(i => <div key={i} className="h-[132px] rounded-[20px] bg-white/70 animate-pulse" />)}
             </div>
           ) : tabListings.length === 0 ? (
-            <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
               <p className="text-[15px] font-semibold">{activeTab === 'active' ? 'No active listings' : 'Nothing sold yet'}</p>
               <p className="text-[13px] text-[#4f4633] mt-1 mb-4">{activeTab === 'active' ? 'Post your first book and it shows up here.' : 'Mark a book as sold when it is gone.'}</p>
               {activeTab === 'active' && (
-                <button onClick={() => router.push('/sell')} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform">Sell a book</button>
+                <button onClick={() => router.push('/sell')} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform">Sell a book</button>
               )}
             </div>
           ) : (
@@ -459,7 +459,7 @@ export default function ProfilePage() {
               {tabListings.map(l => {
                 const note = l.status && l.status !== 'active' ? STATUS_NOTE[l.status] : ''
                 return (
-                  <article key={l.id} className={'bg-white rounded-[2rem] p-[18px] ' + SHADOW}>
+                  <article key={l.id} className={'bg-white rounded-[20px] p-[18px] ' + SHADOW}>
                     <div className="flex items-start gap-4 cursor-pointer" onClick={() => router.push('/listing/' + l.id)}>
                       <div className="relative w-16 h-20 rounded-[1rem] overflow-hidden bg-[#f6f3ee] shrink-0 flex items-center justify-center">
                         {l.images?.[0]
@@ -500,7 +500,7 @@ export default function ProfilePage() {
                       </p>
                     ) : (
                       <button onClick={() => router.push('/listing/' + l.id + '?feature=1')}
-                        className="mt-3 w-full h-11 rounded-full bg-[#FD6830] text-[#1C1916] text-[13px] font-bold flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(253,104,48,0.3)] active:scale-[0.98] transition-transform">
+                        className="mt-3 w-full h-11 rounded-full bg-[#FD6830] text-[#1C1916] text-[13px] font-bold flex items-center justify-center gap-1.5 wr-stk active:scale-[0.98] transition-transform">
                         <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>Get seen first, from ₹{FEATURE_FROM}
                       </button>
                     ))}
@@ -513,7 +513,7 @@ export default function ProfilePage() {
 
         {/* Store */}
         <section className="mb-7">
-          <div className={'bg-white rounded-[2rem] p-[18px] flex items-center gap-4 ' + SHADOW}>
+          <div className={'bg-white rounded-[20px] p-[18px] flex items-center gap-4 ' + SHADOW}>
             <div className="min-w-0 flex-1">
               <h4 className="text-[15px] font-bold truncate">Bedi Book Store</h4>
               <p className="text-[12px] text-[#4f4633] mt-0.5">Booth 48, Sector 40-C, Chandigarh</p>
@@ -525,7 +525,7 @@ export default function ProfilePage() {
         </section>
 
         {/* Menu */}
-        <section className={'bg-white rounded-[2rem] p-2 mb-7 ' + SHADOW}>
+        <section className={'bg-white rounded-[20px] p-2 mb-7 ' + SHADOW}>
           {menu.map(m => (
             <a key={m.href} href={m.href} className="flex items-center gap-4 p-3 rounded-[1rem] hover:bg-[#f6f3ee]/60 transition-colors">
               <div className="w-10 h-10 rounded-full bg-[#f6f3ee] flex items-center justify-center shrink-0">

@@ -6,7 +6,7 @@ import VerifiedBadge from '@/components/VerifiedBadge'
 
 export const revalidate = 60
 
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 
 function loadSeller(id: string) {
   return prisma.user.findFirst({
@@ -78,14 +78,14 @@ export default async function SellerPage({ params }: { params: Promise<{ id: str
 
         {/* Top bar */}
         <header className="flex items-center gap-3 h-12 mb-4">
-          <a aria-label="Back to the marketplace" href="/marketplace" className="w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#1C1916] active:scale-90 transition-transform">
+          <a aria-label="Back to the marketplace" href="/marketplace" className="wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#1C1916] active:scale-90 transition-transform">
             <span className="material-symbols-outlined text-[22px]">arrow_back</span>
           </a>
-          <h1 className="text-[20px] font-bold tracking-tight">Seller profile</h1>
+          <h1 className="wr-rubik text-[18px]">Seller profile</h1>
         </header>
 
         {/* Who */}
-        <section className={'bg-white rounded-[2rem] p-5 lg:flex lg:items-center lg:gap-8 lg:p-7 ' + SHADOW}>
+        <section className={'bg-white rounded-[20px] p-5 lg:flex lg:items-center lg:gap-8 lg:p-7 ' + SHADOW}>
           <div className="flex items-center gap-4 lg:flex-1 lg:min-w-0">
             <div className="w-16 h-16 rounded-full bg-[#FFE08A] text-[#C94A17] flex items-center justify-center text-[24px] font-bold shrink-0">{name.charAt(0).toUpperCase()}</div>
             <div className="min-w-0 flex-1">
@@ -111,17 +111,17 @@ export default async function SellerPage({ params }: { params: Promise<{ id: str
 
         {/* Their books */}
         <section className="mt-7">
-          <h2 className="text-[20px] leading-[26px] font-bold tracking-tight mb-3 px-1">Books from {name}{listings.length > 0 ? ' (' + listings.length + ')' : ''}</h2>
+          <h2 className="wr-stk-text wr-sm text-[21px] mb-3 px-1">Books from {name}{listings.length > 0 ? ' (' + listings.length + ')' : ''}</h2>
           {listings.length === 0 ? (
-            <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
               <p className="text-[15px] font-semibold">No books listed right now</p>
               <p className="text-[13px] text-[#4f4633] mt-1">Check back soon, or browse what others are selling.</p>
-              <a href="/marketplace" className="mt-4 flex items-center justify-center h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform">Browse books</a>
+              <a href="/marketplace" className="mt-4 flex items-center justify-center h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform">Browse books</a>
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 lg:grid-cols-4 lg:gap-4">
               {listings.map(l => (
-                <a key={l.id} href={'/listing/' + l.id} className={'bg-white rounded-[2rem] p-3 block active:scale-[0.99] transition-transform lg:rounded-2xl lg:border lg:border-stone-200 ' + SHADOW}>
+                <a key={l.id} href={'/listing/' + l.id} className={'bg-white rounded-[20px] p-3 block active:scale-[0.99] transition-transform lg:rounded-2xl lg:border lg:border-stone-200 ' + SHADOW}>
                   <div className="w-full aspect-[4/5] rounded-[1rem] overflow-hidden bg-[#f6f3ee] flex items-center justify-center text-[36px] mb-2.5">
                     {l.images?.[0] ? <img src={l.images[0]} alt={l.title} className="w-full h-full object-cover" /> : <span>{l.emoji || '📚'}</span>}
                   </div>
@@ -139,7 +139,7 @@ export default async function SellerPage({ params }: { params: Promise<{ id: str
 
         {/* Reviews */}
         {reviews.length > 0 && (
-          <section className={'bg-white rounded-[2rem] p-5 mt-7 ' + SHADOW}>
+          <section className={'bg-white rounded-[20px] p-5 mt-7 ' + SHADOW}>
             <h2 className="text-[15px] font-semibold mb-1">Reviews</h2>
             <div className="flex items-center gap-2 mb-4">
               <Stars rating={reviewAvg} size={15} />
