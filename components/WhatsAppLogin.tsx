@@ -85,8 +85,8 @@ export default function WhatsAppLogin() {
     setBusy(false)
   }
 
-  const input = 'w-full h-12 rounded-full bg-[#f6f3ee] border border-stone-200 px-4 text-[15px] outline-none focus:border-[#25D366] focus:ring-2 focus:ring-[#25D366]/20'
-  const primary = 'w-full h-12 rounded-full bg-[#25D366] text-white text-[15px] font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform disabled:opacity-60'
+  const input = 'w-full h-12 rounded-full bg-white border-[1.5px] border-[#1C1916] px-4 text-[15px] outline-none focus:ring-2 focus:ring-[#25D366]/40'
+  const primary = 'wr-stk w-full h-12 rounded-full bg-[#25D366] text-[#1C1916] text-[15px] font-bold flex items-center justify-center gap-2 disabled:opacity-60'
 
   return (
     <div className="mt-5">
@@ -98,7 +98,7 @@ export default function WhatsAppLogin() {
 
       {step === 'closed' && (
         <button type="button" onClick={() => setStep('number')}
-          className="w-full h-12 rounded-full bg-white border border-stone-200 shadow-sm text-[15px] font-bold flex items-center justify-center gap-2.5 active:scale-[0.98] transition-transform">
+          className="wr-stk-sm w-full h-[46px] rounded-full bg-white text-[15px] font-bold flex items-center justify-center gap-2.5">
           <i className="fa-brands fa-whatsapp text-[20px] text-[#25D366]" />Continue with WhatsApp
         </button>
       )}
@@ -107,7 +107,7 @@ export default function WhatsAppLogin() {
         <form onSubmit={e => { e.preventDefault(); send() }} className="flex flex-col gap-3">
           <label htmlFor="wa-phone" className="text-[13px] font-semibold">Your WhatsApp number</label>
           <div className="flex items-center gap-2">
-            <span className="h-12 px-4 rounded-full bg-[#f6f3ee] border border-stone-200 flex items-center text-[15px] font-semibold shrink-0">+91</span>
+            <span className="h-12 px-4 rounded-full bg-[#FFE08A] border-[1.5px] border-[#1C1916] flex items-center text-[15px] font-semibold shrink-0">+91</span>
             <input id="wa-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="98765 43210" maxLength={14}
               value={phone} onChange={e => setPhone(e.target.value)} className={input} autoFocus />
           </div>

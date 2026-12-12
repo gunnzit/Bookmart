@@ -59,33 +59,33 @@ const appearance = {
     headerTitle: { display: 'none' },
     headerSubtitle: { display: 'none' },
     socialButtonsBlockButton: {
-      height: '48px', borderRadius: '9999px', backgroundColor: '#ffffff', border: 'none',
-      boxShadow: '0 1px 3px rgba(30,27,25,.12)', transition: 'transform .15s ease',
-      '&:active': { transform: 'scale(.98)' },
+      height: '46px', borderRadius: '9999px', backgroundColor: '#ffffff', border: '1.5px solid #1C1916',
+      boxShadow: '1.5px 2px 0 #1C1916', transition: 'transform .12s ease, box-shadow .12s ease',
+      '&:active': { transform: 'translate(1.5px, 2px)', boxShadow: '0 0 0 #1C1916' },
     },
     socialButtonsBlockButtonText: { fontWeight: 700, fontSize: '14px' },
-    dividerLine: { backgroundColor: '#e5e2dd' },
+    dividerLine: { backgroundColor: 'rgba(28,25,22,.18)' },
     dividerText: { textTransform: 'uppercase', letterSpacing: '.08em', fontSize: '12px', fontWeight: 600, color: '#817661' },
     formFieldLabel: { fontSize: '12px', fontWeight: 600, color: '#4f4633' },
     formFieldInput: {
-      height: '48px', borderRadius: '9999px', backgroundColor: '#fcf9f4', border: 'none',
-      boxShadow: 'inset 0 1px 3px rgba(30,27,25,.08)', padding: '0 20px',
-      '&:focus': { backgroundColor: '#ffffff', boxShadow: '0 0 0 2px #FFE08A' },
+      height: '46px', borderRadius: '9999px', backgroundColor: '#ffffff', border: '1.5px solid #1C1916',
+      boxShadow: 'none', padding: '0 20px',
+      '&:focus': { backgroundColor: '#ffffff', boxShadow: '0 0 0 3px rgba(253,104,48,.35)' },
     },
     formButtonPrimary: {
-      height: '48px', borderRadius: '9999px', textTransform: 'none', fontWeight: 700, fontSize: '14px',
+      height: '46px', borderRadius: '9999px', textTransform: 'none', fontWeight: 700, fontSize: '15px',
       backgroundColor: '#FD6830 !important', backgroundImage: 'none !important', color: '#1C1916 !important',
-      boxShadow: '0 4px 12px rgba(253,104,48,.4) !important', border: 'none !important',
-      '&:hover': { backgroundColor: '#f9bd22 !important' },
-      '&:active': { transform: 'scale(.98)' },
+      boxShadow: '2px 3px 0 #1C1916 !important', border: '2px solid #1C1916 !important',
+      '&:hover': { backgroundColor: '#FF7A45 !important' },
+      '&:active': { transform: 'translate(1.5px, 2px)', boxShadow: '0.5px 1px 0 #1C1916 !important' },
     },
     footer: { ...none },
     footerAction: { ...none },
     footerActionText: { color: '#4f4633' },
     footerActionLink: { color: '#C94A17', fontWeight: 700, '&:hover': { color: '#1C1916' } },
     formResendCodeLink: { color: '#C94A17', fontWeight: 700 },
-    otpCodeFieldInput: { borderRadius: '16px', backgroundColor: '#fcf9f4', border: 'none', boxShadow: 'inset 0 1px 3px rgba(30,27,25,.08)' },
-    identityPreview: { borderRadius: '9999px', backgroundColor: '#fcf9f4', border: 'none' },
+    otpCodeFieldInput: { borderRadius: '14px', backgroundColor: '#ffffff', border: '1.5px solid #1C1916', boxShadow: 'none' },
+    identityPreview: { borderRadius: '9999px', backgroundColor: '#FFF4D2', border: '1.5px dashed #1C1916' },
     alert: { borderRadius: '16px' },
   },
 }
@@ -114,34 +114,35 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
   return (
     <div className="min-h-screen bg-[#ECEAE5] flex justify-center font-['Plus_Jakarta_Sans',sans-serif] text-[#1C1916] antialiased">
       <style>{CSS}</style>
-      <main className="w-full max-w-[430px] bg-[#fcf9f4] min-h-screen relative shadow-2xl border-x border-stone-200 overflow-hidden" style={{ paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+      <main className="w-full max-w-[430px] bg-[#FFF8E7] min-h-screen relative shadow-2xl border-x border-stone-200 overflow-hidden" style={{ paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <button
           type="button"
           onClick={goBack}
           aria-label="Go back"
-          className="wrau-pop wrau-back absolute left-4 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center text-[#1C1916]"
+          className="wrau-pop wrau-back wr-stk-sm absolute left-4 z-20 w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#1C1916]"
           style={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)', ...delay(0) }}
         >
           <i className="fa-solid fa-arrow-left text-sm" />
         </button>
 
-        <div className="flex flex-col w-full px-5 pb-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 0px)' }}>
+        <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute -right-14 top-16 w-52 opacity-[0.1] rotate-12" />
+        <div className="relative flex flex-col w-full px-5 pb-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 0px)' }}>
 
           {/* Brand header */}
           <header className="flex flex-col items-center pt-5 pb-2 text-center">
-            <div className="wrau-pop inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FD6830]/30 text-[#1C1916] mb-4 shadow-sm" style={delay(0)}>
-              <i className="fa-solid fa-book-open-reader text-[13px] text-[#fd651e]" />
+            <div className="wrau-pop inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE08A] border-[1.5px] border-[#1C1916] text-[#1C1916] mb-4 -rotate-2" style={delay(0)}>
+              <i className="fa-solid fa-book-open-reader text-[13px] text-[#C94A17]" />
               <span className="text-xs font-semibold tracking-wide">Students&apos; book community</span>
             </div>
             <a href="/" aria-label="wrap&read home" className="wrau-pop py-2" style={delay(80)}>
               <div className="wrau-bob">
-                <Logo height={52} className="drop-shadow-sm" />
+                <Logo height={46} />
               </div>
             </a>
-            <h1 className="wrau-pop text-[30px] leading-9 font-extrabold tracking-tight mt-2 mb-1" style={delay(160)}>
+            <h1 className="wrau-pop wr-stk-text wr-sm text-[27px] leading-[1.1] mt-3 mb-2" style={delay(160)}>
               {fromSell ? 'Sign in to list your book' : isIn ? 'Welcome back, reader.' : 'Join the readers.'}
             </h1>
-            <p className="wrau-pop text-[15px] text-[#4f4633] max-w-[310px] leading-relaxed" style={delay(240)}>
+            <p className="wrau-pop text-[14px] text-[#4f4633] max-w-[310px] leading-relaxed" style={delay(240)}>
               {fromSell
                 ? 'It takes a minute. Then you can sell your book to another student.'
                 : <>Your neighbourhood student bookstore &amp; peer-to-peer exchange.</>}
@@ -149,11 +150,8 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
           </header>
 
           {/* Sign-in card (Clerk inside) */}
-          <section className="wrau-up wrau-card mt-4 w-full bg-white rounded-[2rem] p-6 shadow-xl shadow-[#1C1916]/5 relative" style={delay(300)}>
-            <div className="absolute inset-0 rounded-[2rem] overflow-hidden pointer-events-none">
-              <div className="wrau-glow absolute -top-12 -right-12 w-32 h-32 bg-[#FD6830]/25 rounded-full blur-2xl" />
-            </div>
-            <div className="relative z-10">
+          <section className="wrau-up wrau-card wr-stk mt-4 w-full bg-white rounded-[22px] p-5 relative" style={delay(300)}>
+                        <div className="relative z-10">
               {isLoaded ? (
                 <div className="wrau-reveal">
                   {isIn
@@ -176,8 +174,8 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
 
           {/* Perks */}
           <section className="mt-6 w-full flex flex-col gap-2 px-1">
-            <div className="wrau-pop wrau-tile flex items-center gap-3 p-3 rounded-2xl bg-[#f6f3ee]" style={delay(560)}>
-              <div className="w-9 h-9 rounded-full bg-[#ffdbce] flex items-center justify-center text-[#370e00] shrink-0">
+            <div className="wrau-pop wrau-tile flex items-center gap-3 p-3 rounded-2xl bg-white border-[1.5px] border-[#1C1916]" style={delay(560)}>
+              <div className="w-9 h-9 rounded-full bg-[#FD6830] border-[1.5px] border-[#1C1916] flex items-center justify-center text-[#1C1916] shrink-0">
                 <i className="fa-solid fa-arrow-right-arrow-left text-sm" />
               </div>
               <div className="flex flex-col min-w-0 flex-1">
@@ -185,8 +183,8 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
                 <span className="text-[13px] font-medium text-[#4f4633] truncate">Pass your books on to the next student</span>
               </div>
             </div>
-            <div className="wrau-pop wrau-tile flex items-center gap-3 p-3 rounded-2xl bg-[#f6f3ee]" style={delay(640)}>
-              <div className="w-9 h-9 rounded-full bg-[#dec870] flex items-center justify-center text-[#625301] shrink-0">
+            <div className="wrau-pop wrau-tile flex items-center gap-3 p-3 rounded-2xl bg-white border-[1.5px] border-[#1C1916]" style={delay(640)}>
+              <div className="w-9 h-9 rounded-full bg-[#FFE08A] border-[1.5px] border-[#1C1916] flex items-center justify-center text-[#1C1916] shrink-0">
                 <i className="fa-solid fa-store text-sm" />
               </div>
               <div className="flex flex-col min-w-0 flex-1">
