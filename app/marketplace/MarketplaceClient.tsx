@@ -351,13 +351,13 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
   }
 
   const placeText = !place
-    ? <span className="truncate text-[14px] font-semibold text-[#1C1916]">Choose your delivery area</span>
+    ? <span className="truncate text-[13px] font-semibold text-[#1C1916]">Choose your delivery area</span>
     : place.kind === 'pickup'
-      ? <span className="truncate text-[14px] font-semibold text-[#1C1916]">Pickup from <strong className="font-bold text-stone-900">Sector 40-C</strong></span>
-      : <span className="truncate text-[14px] font-semibold text-[#1C1916]">Deliver to <strong className="font-bold text-stone-900">{place.area.split(',').slice(0, 2).join(',').trim()}</strong></span>
+      ? <span className="truncate text-[13px] font-semibold text-[#1C1916]">Pickup from <strong className="font-bold text-stone-900">Sector 40-C</strong></span>
+      : <span className="truncate text-[13px] font-semibold text-[#1C1916]">Deliver to <strong className="font-bold text-stone-900">{place.area.split(',').slice(0, 2).join(',').trim()}</strong></span>
 
-  const iconBtn = 'wr-stk relative w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] cursor-pointer'
-  const subChip = 'shrink-0 flex items-center gap-1.5 px-3.5 h-9 rounded-full text-[13px] font-bold border-2 active:scale-95 transition '
+  const iconBtn = 'wr-stk-sm relative w-9 h-9 bg-white rounded-full flex items-center justify-center text-[#1C1916] cursor-pointer'
+  const subChip = 'shrink-0 flex items-center gap-1 px-3 h-8 rounded-full text-[12px] font-semibold border-[1.5px] active:scale-95 transition '
   const sheetPill = (on: boolean) => 'px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-colors active:scale-95 border ' + (on ? 'bg-stone-900 text-white font-bold border-stone-900' : 'bg-white text-stone-800 font-semibold border-stone-200')
 
   function heart(l: any) {
@@ -434,54 +434,54 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
       <div className="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen flex flex-col relative shadow-2xl border-x border-stone-200 pb-28 lg:hidden">
 
         {/* ── Top header (scrolls away with the page) ─────────────── */}
-        <header className="bg-[#FFE08A] px-4 pb-5 rounded-b-[30px] border-b-[2.5px] border-[#1C1916] relative z-10 overflow-hidden" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 14px)' }}>
-          <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute -right-10 top-8 w-56 opacity-[0.13] rotate-[14deg]" />
-          <div className="relative flex items-center justify-between mb-4">
+        <header className="bg-[#FFE08A] px-4 pb-5 rounded-b-[26px] border-b-2 border-[#1C1916] relative z-10 overflow-hidden" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
+          <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute -right-8 top-8 w-44 opacity-[0.12] rotate-[14deg]" />
+          <div className="relative flex items-center justify-between gap-2 mb-3">
             <a href="/" className="flex items-center" aria-label="wrap&read home">
-              <Logo height={34} />
+              <Logo height={28} />
             </a>
             <div className="flex items-center space-x-2">
               <button type="button" aria-label="Notifications" className={iconBtn}>
-                <i className="fa-regular fa-bell text-[17px]" />
+                <i className="fa-regular fa-bell text-[14px]" />
               </button>
               <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
-                <i className="fa-regular fa-comment-dots text-[17px]" />
+                <i className="fa-regular fa-comment-dots text-[14px]" />
                 {unread > 0 && (
                   <span className="absolute -top-1 -right-1 bg-[#C94A17] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#FFE08A] leading-tight wr-pulse">{unread > 9 ? '9+' : unread}</span>
                 )}
               </button>
               {isSignedIn ? (
-                <button type="button" aria-label="Profile" onClick={() => router.push('/profile')} className="wr-stk w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
-                  <i className="fa-regular fa-user text-[16px]" />
+                <button type="button" aria-label="Profile" onClick={() => router.push('/profile')} className="wr-stk-sm w-9 h-9 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
+                  <i className="fa-regular fa-user text-[13px]" />
                 </button>
               ) : (
-                <button type="button" aria-label="Sign in" onClick={goSignIn} className="wr-stk w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
-                  <i className="fa-regular fa-user text-[16px]" />
+                <button type="button" aria-label="Sign in" onClick={goSignIn} className="wr-stk-sm w-9 h-9 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
+                  <i className="fa-regular fa-user text-[13px]" />
                 </button>
               )}
             </div>
           </div>
 
-          <button type="button" onClick={() => setPlaceOpen(true)} className="wr-stk relative w-full h-12 bg-white px-4 rounded-full flex items-center justify-between text-[14px] font-bold text-[#1C1916] mb-3.5">
+          <button type="button" onClick={() => setPlaceOpen(true)} className="wr-stk-sm relative w-full h-10 bg-white px-3.5 rounded-full flex items-center justify-between text-[13px] font-bold text-[#1C1916] mb-2.5">
             <div className="flex items-center truncate">
-              <i className="fa-solid fa-location-dot text-[#C94A17] mr-2 text-[15px]" />
+              <i className="fa-solid fa-location-dot text-[#C94A17] mr-2 text-[13px]" />
               {placeText}
             </div>
-            <i className="fa-solid fa-chevron-down text-[12px] text-[#1C1916] ml-2" />
+            <i className="fa-solid fa-chevron-down text-[11px] text-[#1C1916] ml-2" />
           </button>
 
-          <div className="relative flex items-center gap-2.5">
+          <div className="relative flex items-center gap-2">
             <div className="relative flex-1">
-              <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 text-[14px] z-10" />
+              <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 text-[13px] z-10" />
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 aria-label="Search books, authors, schools"
                 type="text"
-                className="wr-stk w-full h-12 bg-white pl-10 pr-8 rounded-full text-[14px] font-semibold focus:outline-none"
+                className="wr-stk-sm w-full h-10 bg-white pl-9 pr-8 rounded-full text-[13px] font-medium focus:outline-none"
               />
               {search === '' && (
-                <div aria-hidden className="absolute left-10 right-3 top-1/2 -translate-y-1/2 text-[14px] text-stone-500 font-semibold pointer-events-none truncate">
+                <div aria-hidden className="absolute left-9 right-3 top-1/2 -translate-y-1/2 text-[13px] text-stone-500 font-medium pointer-events-none truncate">
                   {'Search "'}<TypeLine /><span className="wr-caret" />{'"'}
                 </div>
               )}
@@ -491,8 +491,8 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                 </button>
               )}
             </div>
-            <button type="button" onClick={() => setFilterOpen(true)} className="wr-stk relative h-12 bg-[#FD6830] px-4 rounded-full flex items-center gap-1.5 text-[14px] font-extrabold text-[#1C1916] flex-shrink-0">
-              <i className="fa-solid fa-sliders text-[14px]" />
+            <button type="button" onClick={() => setFilterOpen(true)} className="wr-stk-sm relative h-10 bg-[#FD6830] px-3 rounded-full flex items-center gap-1.5 text-[13px] font-bold text-[#1C1916] flex-shrink-0">
+              <i className="fa-solid fa-sliders text-[12px]" />
               <span>Filter</span>
               {sheetFilters > 0 && <span className="absolute -top-1.5 -right-1.5 bg-[#1C1916] text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full border-2 border-[#FFE08A] flex items-center justify-center">{sheetFilters}</span>}
             </button>
@@ -502,36 +502,36 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
         <main className="flex flex-col w-full pt-3 px-3.5 gap-4">
 
           {/* Category pills */}
-          <div className="flex items-center gap-2 overflow-x-auto -mx-3.5 px-3.5 pt-1 pb-2" style={{ scrollbarWidth: 'none' }}>
+          <div className="flex items-center gap-1.5 overflow-x-auto -mx-3.5 px-3.5 pt-0.5 pb-1.5" style={{ scrollbarWidth: 'none' }}>
             {CATS.map(c => (
               <button key={c.key} type="button" onClick={() => { setCat(c.key); setTab('browse') }}
-                className={'wr-stk-sm shrink-0 h-10 px-4 rounded-full text-[14px] font-extrabold ' + (cat === c.key ? 'bg-[#1C1916] text-[#FFE08A]' : 'bg-white text-[#1C1916]')}>
+                className={'wr-stk-sm shrink-0 h-8 px-3.5 rounded-full text-[12px] font-bold ' + (cat === c.key ? 'bg-[#1C1916] text-[#FFE08A]' : 'bg-white text-[#1C1916]')}>
                 {c.label}
               </button>
             ))}
           </div>
 
           {/* Sell a book card */}
-          <section data-pop className="wr-pre wr-stk relative overflow-hidden bg-[#FD6830] p-5 rounded-[26px] min-h-[176px]">
-            <span className="relative z-10 inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-[#FFE08A] border-2 border-[#1C1916] text-[#1C1916] text-[12px] font-extrabold -rotate-2">
-              <span className="w-2 h-2 rounded-full bg-[#1C1916]" /> {activeCount} {activeCount === 1 ? 'book' : 'books'} available now
+          <section data-pop className="wr-pre wr-stk relative overflow-hidden bg-[#FD6830] p-4 rounded-[22px]">
+            <span className="relative z-10 inline-flex items-center gap-1.5 w-fit px-2.5 py-1 rounded-full bg-[#FFE08A] border-[1.5px] border-[#1C1916] text-[#1C1916] text-[11px] font-bold -rotate-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1C1916]" /> {activeCount} {activeCount === 1 ? 'book' : 'books'} available now
             </span>
-            <div className="relative z-10 max-w-[60%] mt-2.5">
-              <h2 className="wr-stk-text text-[32px]">sell a book.</h2>
-              <p className="text-[14px] text-[#1C1916] mt-2 font-bold leading-snug">Give your books a second chapter. List in under 60 seconds.</p>
-              <button type="button" onClick={goSell} className="wr-btn mt-3.5 inline-flex items-center gap-1.5 h-11 px-[18px] rounded-full bg-[#1C1916] text-white text-[15px] font-extrabold w-fit" style={{ boxShadow: '3px 4px 0 #FFFFFF' }}>
+            <div className="relative z-10 max-w-[62%] mt-2">
+              <h2 className="wr-stk-text text-[26px]">sell a book.</h2>
+              <p className="text-[13px] text-[#1C1916] mt-1.5 font-semibold leading-snug">Give your books a second chapter. List in under 60 seconds.</p>
+              <button type="button" onClick={goSell} className="wr-btn mt-3 inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#1C1916] text-white text-[13px] font-bold w-fit" style={{ boxShadow: '2px 3px 0 #FFFFFF' }}>
                 <span>Start selling</span>
                 <i className="fa-solid fa-arrow-right text-[12px]" />
               </button>
             </div>
-            <div className="wr-float absolute right-2 bottom-3 rotate-6"><BrandStack w={112} /></div>
+            <div className="wr-float absolute right-3 bottom-3 rotate-6"><BrandStack w={84} /></div>
           </section>
 
           {/* Tabs and sub-filters */}
           <div className="flex flex-col gap-2.5">
-            <div className="flex p-1 bg-white rounded-full border-[2.5px] border-[#1C1916]">
-              <button type="button" onClick={() => setTab('browse')} className={'flex-1 py-2.5 rounded-full text-[13px] text-center transition-all ' + (tab === 'browse' ? 'bg-[#1C1916] text-[#FFE08A] font-extrabold' : 'text-[#1C1916] font-bold')}>Browse Books (P2P)</button>
-              <button type="button" onClick={() => setTab('requests')} className={'flex-1 py-2.5 rounded-full text-[13px] text-center transition-all ' + (tab === 'requests' ? 'bg-[#1C1916] text-[#FFE08A] font-extrabold' : 'text-[#1C1916] font-bold')}>Student Requests{reqsLoaded && ` (${reqs.length})`}</button>
+            <div className="flex p-1 bg-white rounded-full border-2 border-[#1C1916]">
+              <button type="button" onClick={() => setTab('browse')} className={'flex-1 py-1.5 rounded-full text-[12px] text-center transition-all ' + (tab === 'browse' ? 'bg-[#1C1916] text-[#FFE08A] font-extrabold' : 'text-[#1C1916] font-bold')}>Browse Books (P2P)</button>
+              <button type="button" onClick={() => setTab('requests')} className={'flex-1 py-1.5 rounded-full text-[12px] text-center transition-all ' + (tab === 'requests' ? 'bg-[#1C1916] text-[#FFE08A] font-extrabold' : 'text-[#1C1916] font-bold')}>Student Requests{reqsLoaded && ` (${reqs.length})`}</button>
             </div>
 
             {tab === 'browse' && (
@@ -599,7 +599,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 gap-3.5">
+                  <div className="grid grid-cols-2 gap-3">
                     {filtered.map((l: any) => {
                       const sold = !!l.sold
                       const isFree = Number(l.price) === 0
@@ -610,18 +610,18 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                       const mine = !!user?.id && user.id === l.sellerId
                       return (
                         // The preview card turns gold after the fade-in has run, so it skips the fade-in (wr-pre would hide it again)
-                        <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={(l.yours ? '' : 'wr-pre ') + 'wr-card wr-stk flex flex-col bg-white rounded-[18px] p-2.5 relative justify-between cursor-pointer' + (l.featured && !sold ? ' !shadow-[3px_4px_0_#FD6830]' : '')}>
+                        <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={(l.yours ? '' : 'wr-pre ') + 'wr-card wr-stk flex flex-col bg-white rounded-[16px] p-2 relative justify-between cursor-pointer' + (l.featured && !sold ? ' !shadow-[2px_3px_0_#FD6830]' : '')}>
                           {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
                           <div>
                             <div className="flex items-center justify-between mb-1.5 min-h-6">
-                              {sold ? <span className="px-2 py-0.5 bg-stone-500 text-white -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">Sold</span>
-                                : l.featured ? <span className="px-2 py-0.5 bg-[#FFE08A] text-[#1C1916] flex items-center gap-1 -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap"><i className="fa-solid fa-star text-[9px]" />Featured</span>
-                                : isFree ? <span className="px-2 py-0.5 bg-[#FFE08A] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">FREE</span>
-                                : off > 0 ? <span className="px-2 py-0.5 bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">{off}% off</span>
+                              {sold ? <span className="px-2 py-0.5 bg-stone-500 text-white -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">Sold</span>
+                                : l.featured ? <span className="px-2 py-0.5 bg-[#FFE08A] text-[#1C1916] flex items-center gap-1 -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap"><i className="fa-solid fa-star text-[9px]" />Featured</span>
+                                : isFree ? <span className="px-2 py-0.5 bg-[#FFE08A] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">FREE</span>
+                                : off > 0 ? <span className="px-2 py-0.5 bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">{off}% off</span>
                                 : <span />}
                               {heart(l)}
                             </div>
-                            <div className="relative w-full h-44 rounded-xl bg-[#FFF4D2] border-2 border-[#1C1916] overflow-hidden flex items-center justify-center mb-2 text-4xl">
+                            <div className="relative w-full h-40 rounded-xl bg-[#FFF4D2] border-[1.5px] border-[#1C1916] overflow-hidden flex items-center justify-center mb-2 text-4xl">
                               {l.images?.[0]
                                 ? <img src={l.images[0]} alt={l.title} className={'w-full h-full object-cover ' + (sold ? 'opacity-50' : '')} />
                                 : <span>{l.emoji || '📚'}</span>}
@@ -635,12 +635,12 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                               <div className="flex items-baseline gap-1 mt-0.5">
                                 {isFree ? (
                                   <>
-                                    <span className="wr-rubik text-[19px] text-[#1C1916]">₹0</span>
+                                    <span className="wr-rubik text-[16px] text-[#1C1916]">₹0</span>
                                     <span className="text-[10px] text-[#C94A17] font-bold">Community Gift</span>
                                   </>
                                 ) : (
                                   <>
-                                    <span className={'wr-rubik text-[19px] ' + (sold ? 'text-stone-400' : 'text-[#1C1916]')}>₹{l.price}</span>
+                                    <span className={'wr-rubik text-[16px] ' + (sold ? 'text-stone-400' : 'text-[#1C1916]')}>₹{l.price}</span>
                                     {Number(l.origPrice) > Number(l.price) && <span className="text-[10px] text-stone-400 line-through">₹{l.origPrice}</span>}
                                   </>
                                 )}
@@ -648,7 +648,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                             </div>
                           </div>
                           <button type="button" disabled={sold || (!!chatBusy && !mine)} onClick={e => openChat(l, e)}
-                            className={'wr-stk-sm mt-3 w-full h-10 rounded-full font-extrabold text-[14px] flex items-center justify-center gap-1.5 text-[#1C1916] disabled:opacity-50 ' + (isFree ? 'bg-[#FD6830]' : 'bg-[#FFE08A]')}>
+                            className={'wr-stk-sm mt-2.5 w-full h-8 rounded-full font-bold text-[12px] flex items-center justify-center gap-1.5 text-[#1C1916] disabled:opacity-50 ' + (isFree ? 'bg-[#FD6830]' : 'bg-[#FFE08A]')}>
                             {chatBusy === l.id
                               ? <i className="fa-solid fa-spinner fa-spin text-[11px]" />
                               : <i className={(isFree ? 'fa-solid fa-gift' : 'fa-regular fa-comment') + ' text-[11px]'} />}
@@ -698,7 +698,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                               <span className="text-[9px] text-stone-400">{ago(r.createdAt)}</span>
                             </div>
                           ) : (
-                            <button type="button" onClick={goSell} className="wr-stk-sm mt-2.5 w-full h-9 rounded-full bg-[#FD6830] text-[#1C1916] font-extrabold text-[13px] flex items-center justify-center gap-1">
+                            <button type="button" onClick={goSell} className="wr-stk-sm mt-2 w-full h-8 rounded-full bg-[#FD6830] text-[#1C1916] font-bold text-[12px] flex items-center justify-center gap-1">
                               <i className="fa-solid fa-hand-holding-heart text-[11px]" />
                               <span>I have this</span>
                             </button>
@@ -824,7 +824,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
           {/* Filters */}
           <aside aria-label="Filters" className="sticky top-[92px] bg-white rounded-3xl border border-stone-200 shadow-sm p-5 flex flex-col gap-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-black flex items-center gap-2"><i className="fa-solid fa-sliders text-[14px]" />Filters</h2>
+              <h2 className="text-[17px] font-black flex items-center gap-2"><i className="fa-solid fa-sliders text-[12px]" />Filters</h2>
               <button type="button" onClick={clearAll} disabled={!anyFilter} className="text-[12px] font-bold text-amber-800 disabled:text-stone-300">Clear</button>
             </div>
             <div>

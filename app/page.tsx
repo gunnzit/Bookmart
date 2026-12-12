@@ -357,12 +357,12 @@ export default function HomePage() {
   }
 
   const placeText = !place
-    ? <span className="truncate text-[14px] font-semibold text-[#1C1916]">Choose your delivery area</span>
+    ? <span className="truncate text-[13px] font-semibold text-[#1C1916]">Choose your delivery area</span>
     : place.kind === 'pickup'
-      ? <span className="truncate text-[14px] font-semibold text-[#1C1916]">Pickup from <strong className="font-bold text-stone-900">Sector 40-C</strong></span>
-      : <span className="truncate text-[14px] font-semibold text-[#1C1916]">Deliver to <strong className="font-bold text-stone-900">{place.area.split(',').slice(0, 2).join(',').trim()}</strong></span>
+      ? <span className="truncate text-[13px] font-semibold text-[#1C1916]">Pickup from <strong className="font-bold text-stone-900">Sector 40-C</strong></span>
+      : <span className="truncate text-[13px] font-semibold text-[#1C1916]">Deliver to <strong className="font-bold text-stone-900">{place.area.split(',').slice(0, 2).join(',').trim()}</strong></span>
 
-  const iconBtn = 'wr-stk relative w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] cursor-pointer'
+  const iconBtn = 'wr-stk-sm relative w-9 h-9 bg-white rounded-full flex items-center justify-center text-[#1C1916] cursor-pointer'
 
   return (
     <div className="min-h-screen bg-[#ECEAE5] flex justify-center lg:block lg:bg-[#fcf9f4] text-stone-900 antialiased font-['Plus_Jakarta_Sans',sans-serif]">
@@ -372,73 +372,73 @@ export default function HomePage() {
       <div className="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen flex flex-col relative shadow-2xl border-x border-stone-200 pb-28 lg:hidden">
 
         {/* ── Top header ───────────────────────────────────────────── */}
-        <header className="bg-[#FFE08A] px-4 pb-5 rounded-b-[30px] border-b-[2.5px] border-[#1C1916] relative z-10 overflow-hidden" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 14px)' }}>
-          <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute -right-10 top-8 w-56 opacity-[0.13] rotate-[14deg]" />
+        <header className="bg-[#FFE08A] px-4 pb-5 rounded-b-[26px] border-b-2 border-[#1C1916] relative z-10 overflow-hidden" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
+          <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute -right-8 top-8 w-44 opacity-[0.12] rotate-[14deg]" />
           {/* Logo and top actions */}
-          <div className="relative flex items-center justify-between mb-4">
+          <div className="relative flex items-center justify-between gap-2 mb-3">
             <a href="/" className="flex items-center">
-              <Logo height={34} />
+              <Logo height={28} />
             </a>
             <div className="flex items-center space-x-2">
               <button type="button" aria-label="Notifications" className={iconBtn}>
-                <i className="fa-regular fa-bell text-[17px]" />
+                <i className="fa-regular fa-bell text-[14px]" />
               </button>
               <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
-                <i className="fa-regular fa-comment-dots text-[17px]" />
+                <i className="fa-regular fa-comment-dots text-[14px]" />
                 {unread > 0 && (
                   <span className="absolute -top-1 -right-1 bg-[#C94A17] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#FFE08A] leading-tight wr-pulse">{unread > 9 ? '9+' : unread}</span>
                 )}
               </button>
               {isSignedIn ? (
-                <button type="button" aria-label="Profile" onClick={() => router.push('/profile')} className="wr-stk w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
-                  <i className="fa-regular fa-user text-[16px]" />
+                <button type="button" aria-label="Profile" onClick={() => router.push('/profile')} className="wr-stk-sm w-9 h-9 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
+                  <i className="fa-regular fa-user text-[13px]" />
                 </button>
               ) : (
-                <button type="button" aria-label="Sign in" onClick={goSignIn} className="wr-stk w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
-                  <i className="fa-regular fa-user text-[16px]" />
+                <button type="button" aria-label="Sign in" onClick={goSignIn} className="wr-stk-sm w-9 h-9 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
+                  <i className="fa-regular fa-user text-[13px]" />
                 </button>
               )}
             </div>
           </div>
 
           {/* Delivery location pill */}
-          <button type="button" onClick={() => setSheetOpen(true)} className="wr-stk relative w-full h-12 bg-white px-4 rounded-full flex items-center justify-between text-[14px] font-bold text-[#1C1916] mb-3.5">
+          <button type="button" onClick={() => setSheetOpen(true)} className="wr-stk-sm relative w-full h-10 bg-white px-3.5 rounded-full flex items-center justify-between text-[13px] font-bold text-[#1C1916] mb-2.5">
             <div className="flex items-center truncate">
-              <i className="fa-solid fa-location-dot text-[#C94A17] mr-2 text-[15px]" />
+              <i className="fa-solid fa-location-dot text-[#C94A17] mr-2 text-[13px]" />
               {placeText}
             </div>
-            <i className="fa-solid fa-chevron-down text-[12px] text-[#1C1916] ml-2" />
+            <i className="fa-solid fa-chevron-down text-[11px] text-[#1C1916] ml-2" />
           </button>
 
           {/* Search and filter */}
-          <form onSubmit={handleSearch} className="relative flex items-center gap-2.5">
+          <form onSubmit={handleSearch} className="relative flex items-center gap-2">
             <div className="relative flex-1">
-              <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 text-[14px] z-10" />
+              <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 text-[13px] z-10" />
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 aria-label="Search books, authors, schools"
                 type="text"
-                className="wr-stk w-full h-12 bg-white pl-10 pr-3 rounded-full text-[14px] placeholder-stone-400 font-semibold focus:outline-none"
+                className="wr-stk-sm w-full h-10 bg-white pl-9 pr-3 rounded-full text-[13px] placeholder-stone-400 font-medium focus:outline-none"
               />
               {search === '' && (
-                <div aria-hidden className="absolute left-10 right-3 top-1/2 -translate-y-1/2 text-[14px] text-stone-500 font-semibold pointer-events-none truncate">
+                <div aria-hidden className="absolute left-9 right-3 top-1/2 -translate-y-1/2 text-[13px] text-stone-500 font-medium pointer-events-none truncate">
                   {'Search "'}<TypeLine /><span className="wr-caret" />{'"'}
                 </div>
               )}
             </div>
-            <button type="button" onClick={() => router.push('/marketplace')} className="wr-stk h-12 bg-[#FD6830] px-4 rounded-full flex items-center gap-1.5 text-[14px] font-extrabold text-[#1C1916] flex-shrink-0">
-              <i className="fa-solid fa-sliders text-[14px]" />
+            <button type="button" onClick={() => router.push('/marketplace')} className="wr-stk-sm h-10 bg-[#FD6830] px-3 rounded-full flex items-center gap-1.5 text-[13px] font-bold text-[#1C1916] flex-shrink-0">
+              <i className="fa-solid fa-sliders text-[12px]" />
               <span>Filter</span>
             </button>
           </form>
 
           {/* Quick category chips */}
-          <nav aria-label="Categories" className="relative flex items-center gap-2 mt-4 -mx-4 px-4 pt-0.5 pb-1.5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+          <nav aria-label="Categories" className="relative flex items-center gap-1.5 mt-3 -mx-4 px-4 pt-0.5 pb-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
             {HOME_CATS.map(c => (
               <button key={c.key} type="button" onClick={() => router.push('/marketplace?cat=' + c.key)}
-                className="wr-stk-sm shrink-0 h-10 px-3.5 rounded-full bg-white flex items-center gap-1.5 text-[14px] font-extrabold text-[#1C1916] whitespace-nowrap">
-                <i className={'fa-solid ' + c.icon + ' text-[13px]'} />
+                className="wr-stk-sm shrink-0 h-8 px-3 rounded-full bg-white flex items-center gap-1.5 text-[12px] font-bold text-[#1C1916] whitespace-nowrap">
+                <i className={'fa-solid ' + c.icon + ' text-[11px]'} />
                 {c.label}
               </button>
             ))}
@@ -449,17 +449,17 @@ export default function HomePage() {
         <main className="px-3.5 pt-4 space-y-4">
 
           {/* Sell a book banner */}
-          <section data-pop className="wr-pre wr-stk relative overflow-hidden bg-[#FD6830] p-5 rounded-[26px] min-h-[176px]">
-            <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute right-[120px] -top-3 w-16 opacity-25 -rotate-12" />
+          <section data-pop className="wr-pre wr-stk relative overflow-hidden bg-[#FD6830] p-4 rounded-[22px]">
+            <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute right-[96px] -top-3 w-12 opacity-25 -rotate-12" />
             <div className="relative z-10 max-w-[60%]">
-              <h2 className="wr-stk-text text-[36px]">sell a<br />book.</h2>
-              <p className="text-[14px] text-[#1C1916] mt-2.5 font-bold leading-snug">Give your books a second chapter. Listing takes 60 seconds.</p>
-              <button type="button" onClick={goSell} className="wr-btn mt-3.5 inline-flex items-center gap-1.5 h-11 px-[18px] rounded-full bg-[#1C1916] text-white text-[15px] font-extrabold" style={{ boxShadow: '3px 4px 0 #FFFFFF' }}>
+              <h2 className="wr-stk-text text-[26px]">sell a book.</h2>
+              <p className="text-[13px] text-[#1C1916] mt-1.5 font-semibold leading-snug">Give your books a second chapter. Listing takes 60 seconds.</p>
+              <button type="button" onClick={goSell} className="wr-btn mt-3 inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#1C1916] text-white text-[13px] font-bold" style={{ boxShadow: '2px 3px 0 #FFFFFF' }}>
                 <span>Start selling</span>
                 <i className="fa-solid fa-arrow-right text-[12px]" />
               </button>
             </div>
-            <div className="wr-float absolute right-2 bottom-3 rotate-6"><BrandStack w={118} /></div>
+            <div className="wr-float absolute right-3 bottom-3 rotate-6"><BrandStack w={84} /></div>
           </section>
 
           {/* Complete school sets (only while sets are open) */}
@@ -546,19 +546,19 @@ export default function HomePage() {
                 <h2 className="text-base font-black text-stone-900">Featured Books</h2>
                 {seeAll('/marketplace')}
               </div>
-              <div className={'wr-snap flex space-x-3 overflow-x-auto pb-2.5 pr-1' + (previewId ? ' pt-3' : '')} style={{ scrollbarWidth: 'none' }}>
+              <div className={'wr-snap flex space-x-2.5 overflow-x-auto pb-2 pr-1' + (previewId ? ' pt-3' : '')} style={{ scrollbarWidth: 'none' }}>
                 {featured.map((l, i) => {
                   const t = TINTS[i % TINTS.length]
                   const off = Number(l.origPrice) > Number(l.price) ? Math.round((1 - Number(l.price) / Number(l.origPrice)) * 100) : 0
                   const sub = l.author || l.subtitle || l.condition || ''
                   return (
-                    <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk !shadow-[3px_4px_0_#FD6830] wr-snap-item w-40 flex-shrink-0 bg-white p-2.5 rounded-[20px] relative flex flex-col justify-between cursor-pointer">
+                    <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk !shadow-[2px_3px_0_#FD6830] wr-snap-item w-36 flex-shrink-0 bg-white p-2 rounded-[18px] relative flex flex-col justify-between cursor-pointer">
                       {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
                       <div className={'relative rounded-xl p-1 mb-1.5 aspect-[3/4] flex items-center justify-center overflow-hidden border-2 border-[#1C1916] ' + t.bg}>
                         {l.images?.[0]
                           ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                           : <div className="text-center p-1"><span className={'block text-[12px] font-black tracking-tight leading-tight line-clamp-3 ' + t.tx}>{l.title}</span></div>}
-                        {off > 0 && <span className="absolute top-1.5 -left-1 z-10 px-2 py-0.5 bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">{off}% off</span>}
+                        {off > 0 && <span className="absolute top-1.5 -left-1 z-10 px-2 py-0.5 bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">{off}% off</span>}
                         {heart(l, 'absolute top-1 right-1 w-5 h-5 bg-white/80 rounded-full flex items-center justify-center text-stone-400 hover:text-red-500 z-10', 'text-[11px]')}
                         <span className="absolute bottom-1.5 left-1.5 bg-[#FFE08A] text-[#1C1916] text-[10px] font-extrabold px-1.5 py-0.5 rounded-lg border-2 border-[#1C1916] flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>
                       </div>
@@ -566,7 +566,7 @@ export default function HomePage() {
                         <h3 className="text-[13px] font-bold text-stone-900 leading-snug line-clamp-2 min-h-[2.6em]">{l.title}</h3>
                         {sub && <p className="text-[11px] text-stone-500 truncate">{sub}</p>}
                         <div className="flex items-baseline space-x-1 mt-1">
-                          <span className="wr-rubik text-[20px] text-[#1C1916]">{priceText(l.price)}</span>
+                          <span className="wr-rubik text-[16px] text-[#1C1916]">{priceText(l.price)}</span>
                           {Number(l.origPrice) > Number(l.price) && <span className="text-[10px] text-stone-400 line-through">₹{l.origPrice}</span>}
                         </div>
                       </div>
@@ -606,7 +606,7 @@ export default function HomePage() {
             ) : listings.length === 0 ? (
               <div className="wr-stk bg-white p-5 rounded-[20px] text-center">
                 <p className="text-[13px] text-stone-600 mb-3">No books listed yet. Be the first to sell yours.</p>
-                <button type="button" onClick={goSell} className="wr-stk-sm bg-[#FD6830] text-[#1C1916] text-[14px] font-extrabold h-10 px-5 rounded-full">Sell a book</button>
+                <button type="button" onClick={goSell} className="wr-stk-sm bg-[#FD6830] text-[#1C1916] text-[13px] font-bold h-9 px-4 rounded-full">Sell a book</button>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-3">
@@ -616,13 +616,13 @@ export default function HomePage() {
                   const who = [first(l.seller?.name), l.location].filter(Boolean).join(' • ')
                   const author = l.author || ''
                   return (
-                    <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk bg-white p-3 rounded-[20px] flex flex-col justify-between cursor-pointer">
+                    <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk bg-white p-2.5 rounded-[18px] flex flex-col justify-between cursor-pointer">
                       <div className="flex space-x-2">
                         <div className={'relative w-24 h-32 rounded-lg flex-shrink-0 flex items-center justify-center p-1 overflow-hidden border-2 border-[#1C1916] ' + t.bg}>
                           {l.images?.[0]
                             ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                             : <div className={'text-center text-[11px] font-black line-clamp-4 ' + t.tx}>{l.title}</div>}
-                          {pct > 0 && <span className="absolute top-1.5 -left-1 z-10 px-1.5 py-0.5 leading-tight bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">{pct}% of MRP</span>}
+                          {pct > 0 && <span className="absolute top-1.5 -left-1 z-10 px-1.5 py-0.5 leading-tight bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">{pct}% of MRP</span>}
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between">
@@ -634,12 +634,12 @@ export default function HomePage() {
                           {l.condition && <span className={'inline-block mt-1 text-[9px] font-bold px-1.5 py-0.5 rounded border ' + condCls(String(l.condition))}>{l.condition}</span>}
                         </div>
                       </div>
-                      <div className="flex items-center justify-between mt-2.5 pt-2.5 border-t-2 border-dashed border-[#1C1916]/15">
+                      <div className="flex items-center justify-between mt-2 pt-2 border-t-[1.5px] border-dashed border-[#1C1916]/15">
                         <div className="flex items-baseline space-x-1.5 min-w-0">
-                          <span className="wr-rubik text-[20px] text-[#1C1916]">{priceText(l.price)}</span>
+                          <span className="wr-rubik text-[16px] text-[#1C1916]">{priceText(l.price)}</span>
                           {Number(l.origPrice) > Number(l.price) && <span className="text-[10px] text-stone-400 line-through">₹{l.origPrice}</span>}
                         </div>
-                        <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="wr-stk-sm bg-[#FFE08A] text-[#1C1916] text-[13px] font-extrabold h-9 px-3.5 rounded-full flex items-center gap-1.5 disabled:opacity-60">
+                        <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="wr-stk-sm bg-[#FFE08A] text-[#1C1916] text-[12px] font-bold h-8 px-3 rounded-full flex items-center gap-1.5 disabled:opacity-60">
                           <i className={(chatBusy === l.id ? 'fa-solid fa-spinner fa-spin' : 'fa-regular fa-comment') + ' text-[10px]'} />
                           <span>Chat</span>
                         </button>
@@ -658,21 +658,21 @@ export default function HomePage() {
                 <h2 className="text-base font-black text-stone-900">People are looking for</h2>
                 {seeAll('/requests')}
               </div>
-              <div className="wr-snap flex space-x-3 overflow-x-auto pb-2.5 pr-1" style={{ scrollbarWidth: 'none' }}>
+              <div className="wr-snap flex space-x-2.5 overflow-x-auto pb-2 pr-1" style={{ scrollbarWidth: 'none' }}>
                 {reqs.map((r, i) => {
                   const t = REQ_TINTS[i % REQ_TINTS.length]
                   const subject = String(r.title || '').split(/\s+/)[0]
                   const who = r.mine ? r.location : [first(r.name), r.location].filter(Boolean).join(' • ')
                   const when = ago(r.createdAt)
                   return (
-                    <div key={r.id} data-pop className="wr-pre wr-card wr-stk wr-snap-item w-44 flex-shrink-0 bg-white p-3 rounded-[20px] flex flex-col justify-between">
+                    <div key={r.id} data-pop className="wr-pre wr-card wr-stk wr-snap-item w-40 flex-shrink-0 bg-white p-2.5 rounded-[18px] flex flex-col justify-between">
                       <div className="flex items-start space-x-2">
                         <div className={'relative w-10 h-14 rounded flex-shrink-0 flex items-center justify-center text-[8px] font-bold border ' + t.bg + ' ' + t.bd + ' ' + t.tx}>
                           {r.mine && <span className="absolute -top-1 -left-1 bg-[#C94A17] text-white text-[8px] font-black px-1 rounded-full">You</span>}
                           <span className="truncate px-0.5">{subject}</span>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-[13px] font-extrabold text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
+                          <h3 className="text-[12px] font-bold text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
                           {r.maxPrice ? <span className="text-[10px] text-stone-500">Up to ₹{r.maxPrice}</span> : null}
                           {r.mine
                             ? <div className="mt-1"><span className="inline-block bg-amber-100 text-amber-800 text-[9px] font-bold px-1.5 py-0.5 rounded">Awaiting offers</span></div>
@@ -682,7 +682,7 @@ export default function HomePage() {
                       {r.mine ? (
                         when ? <p className="text-[9px] text-stone-400 mt-2 font-medium">{when}</p> : null
                       ) : (
-                        <button type="button" onClick={goSell} className="wr-stk-sm mt-2.5 w-full bg-[#FFE08A] text-[#1C1916] text-[13px] font-extrabold h-9 rounded-full">
+                        <button type="button" onClick={goSell} className="wr-stk-sm mt-2 w-full bg-[#FFE08A] text-[#1C1916] text-[12px] font-bold h-8 rounded-full">
                           I have this
                         </button>
                       )}
@@ -700,19 +700,19 @@ export default function HomePage() {
                 <h2 className="text-base font-black text-stone-900">Free community books</h2>
                 {seeAll('/marketplace')}
               </div>
-              <div className="wr-snap flex space-x-3 overflow-x-auto pb-2.5 pr-1" style={{ scrollbarWidth: 'none' }}>
+              <div className="wr-snap flex space-x-2.5 overflow-x-auto pb-2 pr-1" style={{ scrollbarWidth: 'none' }}>
                 {free.map(l => (
-                  <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk-sm wr-snap-item w-28 flex-shrink-0 bg-white p-2 rounded-2xl flex flex-col justify-between cursor-pointer">
+                  <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk-sm wr-snap-item w-24 flex-shrink-0 bg-white p-1.5 rounded-xl flex flex-col justify-between cursor-pointer">
                     <div className="relative bg-[#FFF4D2] rounded-lg p-1 aspect-[3/4] flex items-center justify-center border-2 border-[#1C1916] overflow-hidden">
                       {l.images?.[0]
                         ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                         : <span className="text-[9px] font-bold text-emerald-950 text-center line-clamp-3">{l.title}</span>}
-                      <span className="absolute top-1 -left-1 z-10 px-1.5 bg-[#FFE08A] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">FREE</span>
+                      <span className="absolute top-1 -left-1 z-10 px-1.5 bg-[#FFE08A] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">FREE</span>
                       {heart(l, 'absolute top-1 right-1 z-10 text-stone-400', 'text-[9px]')}
                     </div>
-                    <h3 className="text-[12px] font-extrabold text-stone-900 mt-1.5 truncate">{l.title}</h3>
+                    <h3 className="text-[11px] font-bold text-stone-900 mt-1 truncate">{l.title}</h3>
                     <span className="text-[9px] text-stone-400 truncate">{l.author || l.subtitle || cap(l.category || '')}</span>
-                    <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="wr-stk-sm mt-1.5 w-full bg-[#FD6830] text-[#1C1916] text-[12px] font-extrabold h-8 rounded-full disabled:opacity-60">
+                    <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="wr-stk-sm mt-1.5 w-full bg-[#FD6830] text-[#1C1916] text-[11px] font-bold h-7 rounded-full disabled:opacity-60">
                       {chatBusy === l.id ? 'Opening…' : 'Claim'}
                     </button>
                   </div>

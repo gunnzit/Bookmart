@@ -116,8 +116,8 @@ export default function GlassNav() {
           style={{ zIndex: 300, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
         >
           <div
-            className="pointer-events-auto w-full max-w-[340px] bg-[#1C1916] rounded-full px-2 h-[62px] flex items-center justify-between gap-1"
-            style={{ boxShadow: '4px 5px 0 #FD6830', fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+            className="pointer-events-auto w-full max-w-[290px] bg-[#1C1916] rounded-full px-1.5 h-[52px] flex items-center justify-between gap-1"
+            style={{ boxShadow: '2px 3px 0 #FD6830', fontFamily: "'Plus Jakarta Sans', sans-serif" }}
           >
             {TABS.map(t => {
               const on = selected === t.key
@@ -128,10 +128,10 @@ export default function GlassNav() {
                   onClick={() => go(t.key, t.href)}
                   aria-label={t.label}
                   aria-current={on ? 'page' : undefined}
-                  className={'relative flex items-center justify-center rounded-full select-none transition-all duration-300 ease-out active:scale-95 ' + (on ? 'h-11 px-5 gap-2 bg-[#FFE08A] text-[#1C1916] flex-row' : 'h-11 flex-1 flex-col gap-0.5 text-white hover:text-[#FFE08A]')}
+                  className={'relative flex items-center justify-center rounded-full select-none transition-all duration-300 ease-out active:scale-95 ' + (on ? 'h-10 px-4 gap-1.5 bg-[#FFE08A] text-[#1C1916] flex-row' : 'h-10 flex-1 flex-col gap-0.5 text-white/90 hover:text-[#FFE08A]')}
                 >
-                  <i className={'fa-solid ' + t.icon + ' ' + (on ? 'text-[15px]' : 'text-[16px]')} />
-                  <span className={'whitespace-nowrap font-extrabold ' + (on ? 'text-[14px]' : 'text-[11px]')}>{t.label}</span>
+                  <i className={'fa-solid ' + t.icon + ' ' + (on ? 'text-[13px]' : 'text-[14px]')} />
+                  <span className={'whitespace-nowrap font-bold ' + (on ? 'text-[13px]' : 'text-[10px]')}>{t.label}</span>
                 </button>
               )
             })}

@@ -175,9 +175,9 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 /* ── wrap&read sticker style (brand book, option A) ─────────────────────── */
-.wr-stk { border: 2.5px solid #1C1916; box-shadow: 3px 4px 0 #1C1916; }
-.wr-stk-sm { border: 2px solid #1C1916; box-shadow: 2px 3px 0 #1C1916; }
+.wr-stk { border: 2px solid #1C1916; box-shadow: 2px 3px 0 #1C1916; }
+.wr-stk-sm { border: 1.5px solid #1C1916; box-shadow: 1.5px 2px 0 #1C1916; }
 .wr-stk, .wr-stk-sm { transition: transform .12s ease, box-shadow .12s ease; }
-button.wr-stk:active, a.wr-stk:active, button.wr-stk-sm:active, a.wr-stk-sm:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 #1C1916; }
-.wr-stk-text { font-family: 'Rubik', sans-serif; font-weight: 900; color: #fff; -webkit-text-stroke: 6px #1C1916; paint-order: stroke fill; text-shadow: 3px 4px 0 #1C1916; line-height: 1; }
+button.wr-stk:active, a.wr-stk:active, button.wr-stk-sm:active, a.wr-stk-sm:active { transform: translate(1.5px, 2px); box-shadow: 0.5px 1px 0 #1C1916; }
+.wr-stk-text { font-family: 'Rubik', sans-serif; font-weight: 900; color: #fff; -webkit-text-stroke: 4.5px #1C1916; paint-order: stroke fill; text-shadow: 2px 3px 0 #1C1916; line-height: 1; }
 .wr-rubik { font-family: 'Rubik', sans-serif; font-weight: 900; }
