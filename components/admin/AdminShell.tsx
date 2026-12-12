@@ -1,12 +1,15 @@
 'use client'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useEffect, useState, type ReactNode } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Logo from '@/components/Logo'
+import LoadingScreen from '@/components/LoadingScreen'
 
 // One home for everything behind the counter: the admin pages and the shop's stock register.
 // Laptop: sidebar on the left. Phone: yellow top bar and an ink tab bar at the bottom.
 // The owner sees every tab; shop staff (stock register only) see just "Shop stock".
+// Tab changes animate like the site's bottom bar: the tapped tab grows into a yellow pill
+// straight away, and the hopping-& loading screen covers the wait for the next page.
 
 type Badge = 'listings' | 'orders' | 'notify'
 type Tab = { href: string; label: string; short: string; icon: string; badge?: Badge; ownerOnly: boolean; match: (p: string) => boolean }
@@ -16,14 +19,69 @@ const TABS: Tab[] = [
   { href: '/admin/listings', label: 'Listings', short: 'Listings', icon: 'fa-book', badge: 'listings', ownerOnly: true, match: p => p.startsWith('/admin/listings') },
   { href: '/admin/orders', label: 'Kit orders', short: 'Orders', icon: 'fa-box', badge: 'orders', ownerOnly: true, match: p => p.startsWith('/admin/orders') },
   { href: '/admin/stock', label: 'Stock & notify', short: 'Notify', icon: 'fa-bell', badge: 'notify', ownerOnly: true, match: p => p.startsWith('/admin/stock') },
-  { href: '/stock', label: 'Shop stock register', short: 'Shop', icon: 'fa-warehouse', ownerOnly: false, match: p => p === '/stock' || p.startsWith('/stock/') },
+  { href: '/stock', label: 'Shop stock', short: 'Shop', icon: 'fa-warehouse', ownerOnly: false, match: p => p === '/stock' || p.startsWith('/stock/') },
 ]
 
+// Loading screen timing (same as the site's bottom bar)
+const MIN_SHOW_MS = 450
+const SETTLE_MS = 200
+const MAX_SHOW_MS = 8000
+
 export default function AdminShell({ children, isOwner, name }: { children: ReactNode; isOwner: boolean; name: string }) {
+  const router = useRouter()
   const pathname = usePathname() || '/admin'
   const tabs = TABS.filter(t => isOwner || !t.ownerOnly)
-  const active = tabs.find(t => t.match(pathname))
+  const current = tabs.find(t => t.match(pathname))
+  const [selected, setSelected] = useState(current?.href || '')
+  const [overlay, setOverlay] = useState<'off' | 'on' | 'out'>('off')
+  const [label, setLabel] = useState('')
+  const fromPath = useRef(pathname)
+  const startedAt = useRef(0)
   const [badges, setBadges] = useState<Record<Badge, number>>({ listings: 0, orders: 0, notify: 0 })
+
+  // Keep the lit tab in step with the page (also covers links inside pages and the back button)
+  useEffect(() => { setSelected(tabs.find(t => t.match(pathname))?.href || '') }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Loading screen: once the new page is in, wait for the minimum time and a settle moment, then fade out
+  useEffect(() => {
+    if (overlay !== 'on' || pathname === fromPath.current) return
+    let cancelled = false
+    const timers: ReturnType<typeof setTimeout>[] = []
+    const wait = Math.max(0, MIN_SHOW_MS - (Date.now() - startedAt.current))
+    timers.push(setTimeout(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        timers.push(setTimeout(() => {
+          if (cancelled) return
+          window.scrollTo(0, 0)
+          setOverlay('out')
+        }, SETTLE_MS))
+      }))
+    }, wait))
+    return () => { cancelled = true; timers.forEach(clearTimeout) }
+  }, [pathname, overlay])
+
+  useEffect(() => {
+    if (overlay !== 'out') return
+    const t = setTimeout(() => setOverlay('off'), 280)
+    return () => clearTimeout(t)
+  }, [overlay])
+
+  // Safety: the loading screen can never get stuck
+  useEffect(() => {
+    if (overlay !== 'on') return
+    const t = setTimeout(() => setOverlay('off'), MAX_SHOW_MS)
+    return () => clearTimeout(t)
+  }, [overlay])
+
+  function go(t: Tab) {
+    setSelected(t.href)
+    if (t.match(pathname) && pathname === t.href) return // already here
+    fromPath.current = pathname
+    startedAt.current = Date.now()
+    setLabel('Opening ' + t.label)
+    setOverlay('on')
+    router.push(t.href)
+  }
 
   // Counts of things waiting for the owner. Each call fails quietly so one broken endpoint never blanks the bar.
   useEffect(() => {
@@ -49,9 +107,14 @@ export default function AdminShell({ children, isOwner, name }: { children: Reac
   }, [isOwner, pathname])
 
   const count = (t: Tab) => (t.badge ? badges[t.badge] : 0)
+  const hasBar = tabs.length > 1
+  const loadingOn = overlay !== 'off'
 
   return (
-    <div className="min-h-screen bg-[#FFF8E7] text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]">
+    // --wr-tabbar: room the phone tab bar takes, so fixed footers on pages (stock bills) sit above it
+    <div className={'min-h-screen bg-[#FFF8E7] text-[#1C1916] antialiased font-[\'Plus_Jakarta_Sans\',sans-serif] ' + (hasBar ? '[--wr-tabbar:76px] lg:[--wr-tabbar:0px]' : '[--wr-tabbar:0px]')}>
+
+      {loadingOn && <LoadingScreen out={overlay === 'out'} label={label} />}
 
       {/* ── Laptop: sidebar ─────────────────────────────────────────── */}
       <aside className="hidden lg:flex fixed inset-y-0 left-0 w-[248px] z-40 flex-col bg-[#FFE08A] border-r-2 border-[#1C1916] overflow-hidden">
@@ -62,15 +125,15 @@ export default function AdminShell({ children, isOwner, name }: { children: Reac
         </div>
         <nav aria-label="Admin" className="relative flex-1 px-3 flex flex-col gap-1.5">
           {tabs.map(t => {
-            const on = active?.href === t.href
+            const on = selected === t.href
             const n = count(t)
             return (
-              <Link key={t.href} href={t.href} aria-current={on ? 'page' : undefined}
-                className={'flex items-center gap-3 h-11 px-3.5 rounded-full text-[14px] transition-colors ' + (on ? 'wr-stk-sm bg-[#1C1916] text-[#FFE08A] font-bold' : 'font-semibold hover:bg-white/60')}>
-                <i className={'fa-solid ' + t.icon + ' w-4 text-center text-[14px]'} />
+              <button key={t.href} type="button" onClick={() => go(t)} aria-current={on ? 'page' : undefined}
+                className={'flex items-center gap-3 h-11 px-3.5 rounded-full text-[14px] text-left transition-all duration-300 ease-out active:scale-[0.97] ' + (on ? 'wr-stk-sm bg-[#1C1916] text-[#FFE08A] font-bold translate-x-1' : 'font-semibold hover:bg-white/60 hover:translate-x-1')}>
+                <i className={'fa-solid ' + t.icon + ' w-4 text-center text-[14px] transition-transform duration-300 ' + (on ? 'scale-110' : '')} />
                 <span className="flex-1 truncate">{t.label}</span>
                 {n > 0 && <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#FD6830] border-[1.5px] border-[#1C1916] text-[#1C1916] text-[11px] font-extrabold flex items-center justify-center">{n}</span>}
-              </Link>
+              </button>
             )
           })}
         </nav>
@@ -87,7 +150,7 @@ export default function AdminShell({ children, isOwner, name }: { children: Reac
         <div className="h-14 px-4 flex items-center gap-2.5">
           <Link href={isOwner ? '/admin' : '/stock'} aria-label="Admin home"><Logo height={24} /></Link>
           <span className="-rotate-2 px-2 py-0.5 rounded-md bg-[#1C1916] text-[#FFE08A] text-[10px] font-extrabold uppercase tracking-wider">{isOwner ? 'Admin' : 'Shop team'}</span>
-          <span className="flex-1 min-w-0 truncate text-right text-[13px] font-bold">{active?.label || ''}</span>
+          <span className="flex-1 min-w-0 truncate text-right text-[13px] font-bold">{current?.label || ''}</span>
           <Link href="/" aria-label="Back to the site" className="wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0">
             <i className="fa-solid fa-arrow-right-from-bracket text-[13px]" />
           </Link>
@@ -95,24 +158,25 @@ export default function AdminShell({ children, isOwner, name }: { children: Reac
       </header>
 
       {/* ── Page ────────────────────────────────────────────────────── */}
-      <main className="lg:ml-[248px] min-h-screen pb-28 lg:pb-12">
+      <main className={'lg:ml-[248px] min-h-screen lg:pb-12 ' + (hasBar ? 'pb-28' : 'pb-12')}>
         {children}
       </main>
 
-      {/* ── Phone: bottom tab bar ───────────────────────────────────── */}
-      {tabs.length > 1 && (
-        <nav aria-label="Admin" className="lg:hidden fixed inset-x-0 z-40 flex justify-center px-3 pointer-events-none" style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 10px)' }}>
-          <div className="pointer-events-auto w-full max-w-[420px] h-[58px] bg-[#1C1916] rounded-full px-1.5 flex items-center justify-between gap-0.5" style={{ boxShadow: '2px 3px 0 #FD6830' }}>
+      {/* ── Phone: bottom tab bar (the tapped tab grows into a yellow pill with its name) ── */}
+      {hasBar && (
+        <nav aria-label="Admin" className="lg:hidden fixed inset-x-0 flex justify-center px-3 pointer-events-none"
+          style={{ zIndex: loadingOn ? 300 : 40, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 10px)' }}>
+          <div className="pointer-events-auto w-full max-w-[420px] h-[56px] bg-[#1C1916] rounded-full px-1.5 flex items-center justify-between gap-0.5" style={{ boxShadow: '2px 3px 0 #FD6830' }}>
             {tabs.map(t => {
-              const on = active?.href === t.href
+              const on = selected === t.href
               const n = count(t)
               return (
-                <Link key={t.href} href={t.href} aria-label={t.label} aria-current={on ? 'page' : undefined}
-                  className={'relative flex-1 h-11 rounded-full flex flex-col items-center justify-center gap-0.5 ' + (on ? 'bg-[#FFE08A] text-[#1C1916]' : 'text-white/90')}>
-                  <i className={'fa-solid ' + t.icon + ' text-[14px]'} />
-                  <span className="text-[10px] font-bold leading-none">{t.short}</span>
-                  {n > 0 && <span className="absolute top-0.5 right-[18%] min-w-[16px] h-4 px-1 rounded-full bg-[#FD6830] border border-[#1C1916] text-[#1C1916] text-[9px] font-extrabold flex items-center justify-center">{n}</span>}
-                </Link>
+                <button key={t.href} type="button" onClick={() => go(t)} aria-label={t.label} aria-current={on ? 'page' : undefined}
+                  className={'relative h-11 rounded-full flex items-center justify-center select-none transition-all duration-300 ease-out active:scale-95 ' + (on ? 'px-3.5 gap-1.5 flex-row bg-[#FFE08A] text-[#1C1916]' : 'flex-1 min-w-0 flex-col gap-0.5 text-white/90 hover:text-[#FFE08A]')}>
+                  <i className={'fa-solid ' + t.icon + ' ' + (on ? 'text-[13px]' : 'text-[14px]')} />
+                  <span className={'whitespace-nowrap font-bold leading-none ' + (on ? 'text-[13px]' : 'text-[10px]')}>{t.short}</span>
+                  {n > 0 && <span className={'absolute top-0 min-w-[16px] h-4 px-1 rounded-full bg-[#FD6830] border border-[#1C1916] text-[#1C1916] text-[9px] font-extrabold flex items-center justify-center ' + (on ? '-right-0.5' : 'right-[14%]')}>{n}</span>}
+                </button>
               )
             })}
           </div>

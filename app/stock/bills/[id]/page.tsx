@@ -15,8 +15,8 @@ const CAT: Record<string, string> = { book: 'Book', notebook: 'Notebook', statio
 
 const Field: React.FC<{ en: string; hi: string; value: string; onChange: (v: string) => void; type?: string; inputMode?: 'numeric' | 'decimal' | 'text' }> = ({ en, hi, value, onChange, type = 'text', inputMode }) => (
   <label className="flex flex-col gap-1.5">
-    <span className="text-[14px] font-bold text-[#4f4633]">{en}</span>
-    <input type={type} inputMode={inputMode} value={value} onChange={e => onChange(e.target.value)} className="h-12 rounded-[18px] bg-[#f6f3ee] px-4 text-[16px] font-semibold outline-none focus:ring-2 focus:ring-[#FD6830]" />
+    <span className="text-[14px] font-bold text-stone-600">{en}</span>
+    <input type={type} inputMode={inputMode} value={value} onChange={e => onChange(e.target.value)} className="h-12 rounded-[18px] bg-[#FFF4D2] border-[1.5px] border-[#1C1916]/30 px-4 text-[16px] font-semibold outline-none focus:ring-2 focus:ring-[#FD6830]" />
   </label>
 )
 
@@ -37,7 +37,7 @@ export default function CheckBill() {
     })
   }, [id])
 
-  if (!bill) return <Page title="Check the bill" hi="" back="/stock">{msg ? <p className="text-[15px] text-[#C94A17]">{msg.text}</p> : <p className="text-[15px] text-[#4f4633]">Loading…</p>}</Page>
+  if (!bill) return <Page title="Check the bill" hi="" back="/stock">{msg ? <p className="text-[15px] text-[#C94A17]">{msg.text}</p> : <p className="text-[15px] text-stone-600">Loading…</p>}</Page>
 
   const added = bill.status === 'added'
   const set = (patch: Partial<Bill>) => setBill({ ...bill, ...patch })
@@ -86,26 +86,26 @@ export default function CheckBill() {
         <div className="flex flex-col gap-2">
           <BigButton onClick={addToStock} disabled={!!busy}><span className="material-symbols-outlined text-[24px]">check_circle</span><Bi en="Add to stock" hi="" size={22} hiSize={17} /></BigButton>
           <div className="flex gap-2">
-            <button onClick={saveOnly} disabled={!!busy} className="flex-1 h-12 rounded-[18px] bg-[#f0ede9] text-[14px] font-bold">Save for later</button>
+            <button onClick={saveOnly} disabled={!!busy} className="flex-1 h-12 rounded-[18px] bg-[#FFF4D2] border-[1.5px] border-[#1C1916] text-[14px] font-bold">Save for later</button>
             <button onClick={remove} disabled={!!busy} className="h-12 px-5 rounded-[18px] text-[14px] font-bold text-[#C94A17]">Delete</button>
           </div>
         </div>
       )}>
       {busy && <Busy en={busy === 'adding' ? 'Adding to stock…' : busy === 'reading' ? 'Reading your bill…' : 'Saving…'} hi="" />}
       {zoom && (
-        <button onClick={() => setZoom(null)} className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-2" aria-label="Close photo">
+        <button onClick={() => setZoom(null)} className="fixed inset-0 z-[400] bg-black/90 flex items-center justify-center p-2" aria-label="Close photo">
           <img src={zoom} alt="Bill" className="max-w-full max-h-full object-contain" />
           <span className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white text-[#1C1916] flex items-center justify-center"><span className="material-symbols-outlined text-[24px]">close</span></span>
         </button>
       )}
 
-      {msg && <p className={'text-[15px] font-bold rounded-2xl px-4 py-3 ' + (msg.tone === 'ok' ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#ffedd5] text-[#C94A17]')}>{msg.text}</p>}
+      {msg && <p className={'text-[15px] font-bold rounded-[14px] px-4 py-3 ' + (msg.tone === 'ok' ? 'bg-[#BFE8C9] text-[#1C1916]' : 'bg-[#FFF1EC] text-[#C94A17]')}>{msg.text}</p>}
 
       {/* Bill photos */}
       {photos.length > 0 && (
         <div className="flex gap-3 overflow-x-auto pb-1">
           {photos.map((u, i) => (
-            <button key={u} onClick={() => setZoom(u)} className="relative shrink-0 w-24 h-28 rounded-[18px] overflow-hidden bg-[#f0ede9] shadow-sm">
+            <button key={u} onClick={() => setZoom(u)} className="relative shrink-0 w-24 h-28 rounded-[18px] overflow-hidden bg-[#FFF4D2] border-[1.5px] border-[#1C1916] wr-stk-sm">
               <img src={u} alt={'Bill photo ' + (i + 1)} className="w-full h-full object-cover" />
               <span className="absolute bottom-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center"><span className="material-symbols-outlined text-[18px]">zoom_in</span></span>
             </button>
@@ -114,11 +114,11 @@ export default function CheckBill() {
       )}
 
       {!added && (
-        <Card className="bg-[#fff8e6]">
+        <Card className="bg-[#FFE08A]">
           <Bi en={bill.readError ? (bill.readError === 'reader_busy' ? 'The reader was busy. Tap “Try reading again”, or type the items.' : 'We could not read this bill. Try again, or type the items.') : 'We read this bill. Please check each line.'} hi="" size={18} />
           {unsureCount > 0 && <p className="mt-2 text-[14px] font-bold text-[#C94A17]">{unsureCount} line{unsureCount > 1 ? 's' : ''} need checking (orange)</p>}
           {photos.length > 0 && (
-            <button onClick={readAgain} disabled={!!busy} className="mt-3 h-12 px-5 rounded-full bg-[#1C1916] text-white text-[15px] font-bold flex items-center gap-2 active:scale-95">
+            <button onClick={readAgain} disabled={!!busy} className="mt-3 h-12 px-5 rounded-full bg-[#1C1916] text-[#FFE08A] text-[15px] font-bold flex items-center gap-2 active:scale-95">
               <span className="material-symbols-outlined text-[20px]">refresh</span>{bill.readError ? 'Try reading again' : 'Read again'}
             </button>
           )}
@@ -130,7 +130,7 @@ export default function CheckBill() {
         {added ? (
           <div className="flex flex-col gap-1">
             <p className="text-[18px] font-extrabold">{bill.supplierName}</p>
-            <p className="text-[14px] text-[#4f4633]">{bill.billNo ? 'Bill #' + bill.billNo + ' · ' : ''}{shortDate(bill.billDate)}{bill.gstin ? ' · GSTIN ' + bill.gstin : ''}</p>
+            <p className="text-[14px] text-stone-600">{bill.billNo ? 'Bill #' + bill.billNo + ' · ' : ''}{shortDate(bill.billDate)}{bill.gstin ? ' · GSTIN ' + bill.gstin : ''}</p>
             <div className="mt-2"><Tag tone="green">✓ Added to stock</Tag></div>
           </div>
         ) : (
@@ -144,7 +144,7 @@ export default function CheckBill() {
               <Field en="Bill total ₹" hi="" inputMode="decimal" value={bill.total == null ? '' : String(bill.total)} onChange={v => set({ total: n(v) })} />
               <Field en="Pay by" hi="" type="date" value={dayStr(bill.dueDate)} onChange={v => set({ dueDate: v || null })} />
             </div>
-            {bill.gstin && <p className="text-[14px] text-[#4f4633]">Supplier GSTIN · {bill.gstin}</p>}
+            {bill.gstin && <p className="text-[14px] text-stone-600">Supplier GSTIN · {bill.gstin}</p>}
           </>
         )}
       </Card>
@@ -153,10 +153,10 @@ export default function CheckBill() {
       <section className="flex flex-col gap-3">
         <div className="flex items-end justify-between px-1">
           <Bi en={`Items (${bill.lines.length})`} hi="" size={20} />
-          <span className="text-[14px] font-bold text-[#4f4633]">Lines total {rupees(linesTotal)}</span>
+          <span className="text-[14px] font-bold text-stone-600">Lines total {rupees(linesTotal)}</span>
         </div>
         {bill.lines.map((l, i) => (
-          <div key={i} className={'rounded-[24px] p-4 shadow-[0_4px_20px_rgba(28,28,25,0.05)] ' + (l.unsure && !added ? 'bg-[#fff1e6] ring-2 ring-[#fdba74]' : 'bg-white')}>
+          <div key={i} className={'rounded-[18px] p-4 wr-stk ' + (l.unsure && !added ? 'bg-[#FFF1EC] border-[1.5px] border-[#1C1916]/40 ring-2 ring-[#fdba74]' : 'bg-white')}>
             {edit === i && !added ? (
               <div className="flex flex-col gap-3">
                 <Field en="Item name" hi="" value={l.name} onChange={v => setLine(i, { name: v })} />
@@ -168,7 +168,7 @@ export default function CheckBill() {
                 </div>
                 <div className="flex gap-2 flex-wrap">
                   {Object.entries(CAT).map(([k, label]) => (
-                    <button key={k} onClick={() => setLine(i, { category: k })} className={'h-12 px-4 rounded-full text-[14px] font-bold ' + (l.category === k ? 'bg-[#1C1916] text-white' : 'bg-[#f0ede9]')}>{label}</button>
+                    <button key={k} onClick={() => setLine(i, { category: k })} className={'h-12 px-4 rounded-full text-[14px] font-bold ' + (l.category === k ? 'bg-[#1C1916] text-[#FFE08A]' : 'bg-[#FFF4D2] border-[1.5px] border-[#1C1916]')}>{label}</button>
                   ))}
                 </div>
                 <div className="flex gap-2">
@@ -180,26 +180,26 @@ export default function CheckBill() {
               <button onClick={() => !added && setEdit(i)} className="w-full text-left flex items-start gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-[16px] font-bold leading-snug">{l.name}</p>
-                  <p className="text-[14px] text-[#4f4633] mt-1">
+                  <p className="text-[14px] text-stone-600 mt-1">
                     Qty <b className="text-[#1C1916] text-[17px]">{l.qty}</b> · Rate {rupees(l.unitPrice)}{l.mrp != null ? ' · MRP ' + rupees(l.mrp) : ''}
                   </p>
                   {l.unsure && !added && <p className="text-[14px] font-bold text-[#C94A17] mt-1">Please check: not clear</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2 shrink-0">
                   <span className="text-[16px] font-extrabold">{rupees(l.amount ?? (l.unitPrice != null ? l.unitPrice * l.qty : null))}</span>
-                  {!added && <span className="w-11 h-11 rounded-full bg-[#f0ede9] flex items-center justify-center"><span className="material-symbols-outlined text-[18px]">edit</span></span>}
+                  {!added && <span className="w-11 h-11 rounded-full bg-[#FFF4D2] border-[1.5px] border-[#1C1916] flex items-center justify-center"><span className="material-symbols-outlined text-[18px]">edit</span></span>}
                 </div>
               </button>
             )}
           </div>
         ))}
         {!added && (
-          <button onClick={() => { set({ lines: [...bill.lines, { name: '', qty: 1, unitPrice: null, mrp: null, gstRate: null, hsn: null, amount: null, category: 'book', unsure: false }] }); setEdit(bill.lines.length) }} className="h-12 rounded-[22px] border-2 border-dashed border-[#d6cfc2] text-[15px] font-bold text-[#C94A17]">
+          <button onClick={() => { set({ lines: [...bill.lines, { name: '', qty: 1, unitPrice: null, mrp: null, gstRate: null, hsn: null, amount: null, category: 'book', unsure: false }] }); setEdit(bill.lines.length) }} className="h-12 rounded-[22px] border-2 border-dashed border-[#1C1916]/40 text-[15px] font-bold text-[#C94A17]">
             + Add a missing item
           </button>
         )}
       </section>
-      <p className="text-[14px] text-[#817661] px-1">Uploaded by {bill.uploadedBy} · {shortDate(bill.createdAt)}</p>
+      <p className="text-[14px] text-stone-500 px-1">Uploaded by {bill.uploadedBy} · {shortDate(bill.createdAt)}</p>
     </Page>
   )
 }
