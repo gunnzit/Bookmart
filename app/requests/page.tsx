@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useUser, useClerk } from '@clerk/nextjs'
 
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 
 const CATEGORIES: { key: string; label: string }[] = [
   { key: 'textbook', label: 'School Textbooks' },
@@ -175,20 +175,20 @@ export default function RequestsPage() {
 
       {toast && (
         <div className="fixed inset-x-0 flex justify-center pointer-events-none px-5" style={{ zIndex: 350, top: 'calc(env(safe-area-inset-top, 0px) + 72px)' }}>
-          <div className="bg-[#1C1916] text-white rounded-full px-4 py-2.5 text-[13px] shadow-[0_10px_28px_rgba(28,28,25,0.28)]">{toast}</div>
+          <div className="bg-[#1C1916] text-white rounded-full px-4 py-2.5 text-[13px] wr-stk">{toast}</div>
         </div>
       )}
 
       {/* Top bar */}
-      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#fcf9f4]/80 backdrop-blur-xl" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
+      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#FFE08A] border-b-2 border-[#1C1916]" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
         <div className="h-16 px-5 flex items-center justify-between max-w-md md:max-w-2xl mx-auto">
           <button aria-label="Go back" onClick={() => (window.history.length > 1 ? router.back() : router.push('/marketplace'))}
-            className={'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#1C1916] active:scale-95 transition-transform'}>
+            className={'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#1C1916] active:scale-95 transition-transform'}>
             <span className="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
-          <h1 className="text-[20px] leading-[26px] font-bold text-[#1C1916] tracking-tight">Book Requests</h1>
+          <h1 className="wr-rubik text-[18px] leading-[24px] text-[#1C1916]">Book requests</h1>
           <div className="flex items-center gap-2">
-            <button aria-label="Share" onClick={share} className={'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#1C1916] active:scale-95 transition-transform'}>
+            <button aria-label="Share" onClick={share} className={'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#1C1916] active:scale-95 transition-transform'}>
               <span className="material-symbols-outlined text-[20px]">share</span>
             </button>
             <button aria-label="Profile" onClick={() => (isSignedIn ? router.push('/profile') : openSignIn())} className="w-8 h-8 rounded-full bg-[#FD6830] flex items-center justify-center active:scale-95 transition-transform">
@@ -217,7 +217,7 @@ export default function RequestsPage() {
           </div>
 
           {/* Request form */}
-          <section className={'bg-white rounded-[2rem] p-5 flex flex-col gap-5 lg:max-w-2xl lg:w-full lg:mx-auto lg:p-8 ' + SHADOW}>
+          <section className={'bg-white rounded-[20px] p-5 flex flex-col gap-5 lg:max-w-2xl lg:w-full lg:mx-auto lg:p-8 ' + SHADOW}>
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-[20px] leading-[26px] font-bold text-[#1C1916] tracking-tight">Request a book</h2>
@@ -271,7 +271,7 @@ export default function RequestsPage() {
                     </button>
                   )}
                   {customOpen ? (
-                    <div className="flex items-center gap-1 bg-[#f0ede9] rounded-full pl-3 pr-1 py-1 focus-within:ring-2 focus-within:ring-[#FFE08A]">
+                    <div className="flex items-center gap-1 bg-white border-2 border-[#1C1916] rounded-full pl-3 pr-1 py-1 focus-within:ring-2 focus-within:ring-[#FFE08A]">
                       <input autoFocus value={customDraft} onChange={e => setCustomDraft(e.target.value)} maxLength={40} placeholder="Type your area"
                         onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomArea() } }}
                         className="w-32 bg-transparent text-[12px] text-[#1C1916] placeholder:text-[#817661] focus:outline-none" />
@@ -299,7 +299,7 @@ export default function RequestsPage() {
 
               <div className="pt-2">
                 <button type="submit" disabled={posting}
-                  className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] rounded-full text-[17px] leading-[22px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-[0_6px_20px_rgba(253,104,48,0.25)] disabled:opacity-60">
+                  className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] rounded-full text-[17px] leading-[22px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform wr-stk disabled:opacity-60">
                   <span>{posting ? 'Posting…' : isSignedIn ? 'Post request' : 'Sign in to post'}</span>
                   {!posting && <span className="material-symbols-outlined text-[20px]">send</span>}
                 </button>
@@ -322,7 +322,7 @@ export default function RequestsPage() {
             </div>
 
             {isSignedIn && (
-              <div className="flex items-center p-1 bg-[#f0ede9] rounded-full self-start shadow-[0_6px_20px_rgba(28,28,25,0.04)]">
+              <div className="flex items-center p-1 bg-white border-2 border-[#1C1916] rounded-full self-start wr-stk">
                 <button onClick={() => setTab('all')} className={'px-3 py-1 rounded-full text-[12px] transition-all ' + (tab === 'all' ? 'font-semibold bg-white text-[#1C1916] shadow-sm' : 'text-[#817661]')}>All ({openRequests.length})</button>
                 <button onClick={() => setTab('mine')} className={'px-3 py-1 rounded-full text-[12px] transition-all ' + (tab === 'mine' ? 'font-semibold bg-white text-[#1C1916] shadow-sm' : 'text-[#817661]')}>My requests ({mine.length})</button>
               </div>
@@ -330,15 +330,15 @@ export default function RequestsPage() {
 
             {loading ? (
               <div className="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-4 lg:items-stretch">
-                {[0, 1].map(i => <div key={i} className="h-[200px] rounded-[2rem] bg-white/70 animate-pulse" />)}
+                {[0, 1].map(i => <div key={i} className="h-[200px] rounded-[20px] bg-white/70 animate-pulse" />)}
               </div>
             ) : loadError ? (
-              <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+              <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
                 <p className="text-[14px] text-[#4f4633] mb-4">{loadError}</p>
-                <button onClick={() => { setLoading(true); load() }} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform">Try again</button>
+                <button onClick={() => { setLoading(true); load() }} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform">Try again</button>
               </div>
             ) : shown.length === 0 ? (
-              <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+              <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
                 <p className="text-[14px] text-[#4f4633]">{tab === 'mine' ? 'You have not posted a request yet.' : 'No open requests yet. Post the first one above.'}</p>
               </div>
             ) : (
@@ -347,7 +347,7 @@ export default function RequestsPage() {
                   const sub = [r.author, categoryLabel(r.category)].filter(Boolean).join(' · ')
                   const found = r.status === 'found'
                   return (
-                    <article key={r.id} className={'bg-white rounded-[2rem] p-4 flex flex-col gap-3.5 transition-all lg:justify-between lg:rounded-2xl lg:border lg:border-stone-200 ' + SHADOW + (found ? ' opacity-75' : '')}>
+                    <article key={r.id} className={'bg-white rounded-[20px] p-4 flex flex-col gap-3.5 transition-all lg:justify-between lg:rounded-2xl lg:border lg:border-stone-200 ' + SHADOW + (found ? ' opacity-75' : '')}>
                       {/* Header row */}
                       <div className="flex items-center justify-between gap-2">
                         {r.mine ? (
@@ -425,7 +425,7 @@ export default function RequestsPage() {
           </section>
 
           {/* How alerts work */}
-          <section className="bg-[#f6f3ee] rounded-[2rem] p-4 flex items-start gap-3.5 lg:max-w-2xl lg:w-full lg:mx-auto">
+          <section className="bg-[#f6f3ee] rounded-[20px] p-4 flex items-start gap-3.5 lg:max-w-2xl lg:w-full lg:mx-auto">
             <div className="w-9 h-9 shrink-0 rounded-full bg-white flex items-center justify-center text-[#C94A17] shadow-sm mt-0.5">
               <span className="material-symbols-outlined text-[20px]">notifications_active</span>
             </div>

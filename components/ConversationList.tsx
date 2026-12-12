@@ -17,7 +17,7 @@ export type Conv = {
 export type ConvStatus = 'loading' | 'ready' | 'error'
 export type ConvTab = 'all' | 'buying' | 'selling'
 
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 
 function when(iso: string) {
   const d = new Date(iso)
@@ -73,7 +73,7 @@ export function ConversationList({ rows, status, reload, tab, setTab, activeId }
   activeId?: string
 }) {
   const router = useRouter()
-  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform'
   const shown = rows.filter(r => tab === 'all' || r.role === tab)
   const chips: { key: ConvTab; label: string }[] = [
     { key: 'all', label: 'All' },
@@ -94,19 +94,19 @@ export function ConversationList({ rows, status, reload, tab, setTab, activeId }
 
       {status === 'loading' && (
         <div className="flex flex-col gap-3" aria-label="Loading messages">
-          {[0, 1, 2].map(i => <div key={i} className="h-[84px] rounded-[2rem] bg-white/70 animate-pulse" />)}
+          {[0, 1, 2].map(i => <div key={i} className="h-[84px] rounded-[20px] bg-white/70 animate-pulse" />)}
         </div>
       )}
 
       {status === 'error' && (
-        <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+        <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
           <p className="text-[14px] text-[#4f4633] mb-4">Could not load your messages.</p>
           <button onClick={() => reload(true)} className={mainBtn}>Try again</button>
         </div>
       )}
 
       {status === 'ready' && shown.length === 0 && (
-        <div className={'bg-white rounded-[2rem] p-8 text-center ' + SHADOW}>
+        <div className={'bg-white rounded-[20px] p-8 text-center ' + SHADOW}>
           <h2 className="text-[15px] font-semibold mb-1">{tab === 'selling' ? 'No buyers yet' : 'No messages yet'}</h2>
           <p className="text-[14px] text-[#4f4633] mb-5">
             {tab === 'selling' ? 'When a buyer messages you about your book, it shows up here.' : 'Open a book in the market and tap Chat to buy.'}
@@ -123,7 +123,7 @@ export function ConversationList({ rows, status, reload, tab, setTab, activeId }
             return (
               <li key={c.id}>
                 <button onClick={() => router.push('/messages/' + c.id)}
-                  className={'w-full text-left bg-white rounded-[2rem] p-3 flex items-center gap-3 active:scale-[0.99] transition-transform lg:rounded-2xl lg:border lg:hover:bg-[#faf7f1] ' + SHADOW + (activeId === c.id ? ' lg:border-[#FFE08A] lg:ring-2 lg:ring-[#FFE08A]/60' : ' lg:border-stone-200')}>
+                  className={'w-full text-left bg-white rounded-[20px] p-3 flex items-center gap-3 active:scale-[0.99] transition-transform lg:rounded-2xl lg:border lg:hover:bg-[#faf7f1] ' + SHADOW + (activeId === c.id ? ' lg:border-[#FFE08A] lg:ring-2 lg:ring-[#FFE08A]/60' : ' lg:border-stone-200')}>
                   <div className="relative w-12 h-14 rounded-[10px] overflow-hidden shrink-0 bg-[#f0ede9] flex items-center justify-center">
                     {img
                       ? <img src={img} alt="" className={'w-full h-full object-cover ' + (sold ? 'opacity-50' : '')} />

@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { schools } from '@/lib/kit-prices'
 
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 const ADMIN_WA = '918872235738'
 const WA_HELP = 'https://wa.me/' + ADMIN_WA + '?text=' + encodeURIComponent('Hi, I need help with my wrap&read order')
 const LOOSE = 'Books and stationery'
@@ -119,13 +119,13 @@ export default function MyOrdersPage() {
 
   const pageCls = "min-h-screen text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
   const pageStyle = { background: '#fcf9f4' }
-  const iconBtn = 'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#4f4633] active:scale-95 transition-transform shrink-0'
-  const chip = (on: boolean) => 'shrink-0 px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (on ? 'bg-[#FD6830] text-[#1C1916] font-semibold shadow-[0_4px_14px_rgba(253,104,48,0.3)]' : 'bg-white text-[#1C1916] font-medium ' + SHADOW)
+  const iconBtn = 'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#4f4633] active:scale-95 transition-transform shrink-0'
+  const chip = (on: boolean) => 'shrink-0 px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (on ? 'bg-[#FD6830] text-[#1C1916] font-semibold wr-stk' : 'bg-white text-[#1C1916] font-medium ' + SHADOW)
   const secondaryBtn = 'h-11 px-3 rounded-full bg-white text-[14px] font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-transform ' + SHADOW
-  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform'
 
   const helpCard = (
-    <section className={'bg-white rounded-[2rem] p-[18px] flex flex-col gap-3 ' + SHADOW}>
+    <section className={'bg-white rounded-[20px] p-[18px] flex flex-col gap-3 ' + SHADOW}>
       <div>
         <h3 className="text-[15px] font-semibold">Need help with an order?</h3>
         <p className="text-[12px] text-[#4f4633] mt-0.5">The Bedi Book Store team is on WhatsApp.</p>
@@ -148,7 +148,7 @@ export default function MyOrdersPage() {
   if (!isSignedIn) {
     return (
       <div className={pageCls + ' flex items-center justify-center p-5'} style={pageStyle}>
-        <div className={'bg-white rounded-[2rem] p-7 max-w-sm w-full text-center ' + SHADOW}>
+        <div className={'bg-white rounded-[20px] p-7 max-w-sm w-full text-center ' + SHADOW}>
           <h1 className="text-[20px] font-bold mb-1">Track your orders</h1>
           <p className="text-[14px] text-[#4f4633] mb-6">Sign in to see your orders and where they are.</p>
           <SignInButton mode="modal">
@@ -168,7 +168,7 @@ export default function MyOrdersPage() {
             {/* Title row */}
             <header className="flex items-center justify-between mb-5 h-12">
               <div>
-                <h1 className="text-[20px] font-bold tracking-tight">My orders</h1>
+                <h1 className="wr-rubik text-[18px]">My orders</h1>
                 <p className="text-[12px] text-[#4f4633] mt-0.5">{activeCount === 0 ? 'Nothing on the way' : activeCount + (activeCount === 1 ? ' order on the way' : ' orders on the way')}</p>
               </div>
               <a aria-label="Chat with the store on WhatsApp" href={WA_HELP} target="_blank" rel="noopener noreferrer" className={iconBtn}>
@@ -187,23 +187,23 @@ export default function MyOrdersPage() {
             <div className="flex flex-col gap-4 pt-4">
 
               {tab === 'chats' ? (
-                <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+                <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
                   <h2 className="text-[15px] font-semibold mb-1">Chats about books you are buying</h2>
                   <p className="text-[13px] text-[#4f4633] mb-4">Marketplace books are arranged directly with the seller in chat.</p>
                   <button onClick={() => router.push('/messages')} className={mainBtn}>Open messages</button>
                 </div>
               ) : loading ? (
                 <div className="flex flex-col gap-3">
-                  {[1, 2].map(i => <div key={i} className="h-48 rounded-[2rem] bg-white/70 animate-pulse" />)}
+                  {[1, 2].map(i => <div key={i} className="h-48 rounded-[20px] bg-white/70 animate-pulse" />)}
                 </div>
               ) : orders.length === 0 ? (
-                <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+                <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
                   <h2 className="text-[15px] font-semibold mb-1">No orders yet</h2>
                   <p className="text-[13px] text-[#4f4633] mb-4">Order a school kit or some stationery and track it here.</p>
                   <button onClick={() => router.push('/school-sets')} className={mainBtn}>Browse school kits</button>
                 </div>
               ) : shown.length === 0 ? (
-                <div className={'bg-white rounded-[2rem] p-6 text-center ' + SHADOW}>
+                <div className={'bg-white rounded-[20px] p-6 text-center ' + SHADOW}>
                   <p className="text-[14px] text-[#4f4633]">No orders in this list.</p>
                 </div>
               ) : (
@@ -222,7 +222,7 @@ export default function MyOrdersPage() {
                   const isLoose = order.school === LOOSE
 
                   return (
-                    <article key={order.id} className={'bg-white rounded-[2rem] p-[18px] flex flex-col gap-3.5 ' + SHADOW}>
+                    <article key={order.id} className={'bg-white rounded-[20px] p-[18px] flex flex-col gap-3.5 ' + SHADOW}>
 
                       {/* Top */}
                       <div className="flex items-start justify-between gap-3">
@@ -345,7 +345,7 @@ export default function MyOrdersPage() {
                             <p className="text-[13px] font-semibold">Finished with these books?</p>
                             <p className="text-[12px] text-[#4f4633]">Juniors are looking for them.</p>
                           </div>
-                          <button onClick={() => router.push('/sell')} className="h-9 px-4 rounded-full bg-white text-[13px] font-semibold text-[#C94A17] shrink-0 active:scale-95 transition-transform shadow-[0_6px_20px_rgba(28,28,25,0.08)]">Sell them</button>
+                          <button onClick={() => router.push('/sell')} className="h-9 px-4 rounded-full bg-white text-[13px] font-semibold text-[#C94A17] shrink-0 active:scale-95 transition-transform wr-stk">Sell them</button>
                         </div>
                       )}
                     </article>

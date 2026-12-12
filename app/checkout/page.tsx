@@ -8,7 +8,7 @@ import { useDeliveryPlace, type Saved } from '@/components/LocationSheet'
 const SCHOOL = 'Shivalik Public School'
 const ADMIN_WA = '918872235738'
 const LOOSE = 'Books and stationery'
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
+const SHADOW = 'wr-stk'
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
 // Turn an item string ("Name ₹165", "Name [Buddy (196pg)] x2 ₹100") into something to show
@@ -241,13 +241,13 @@ function CheckoutInner() {
 
   const page = 'min-h-screen text-[#1C1916] antialiased font-[\'Plus_Jakarta_Sans\',sans-serif]'
   const pageBg = { background: '#fcf9f4' }
-  const iconBtn = 'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#1C1916] active:scale-95 transition-transform shrink-0'
+  const iconBtn = 'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#1C1916] active:scale-95 transition-transform shrink-0'
 
   // ── Order confirmed screen ───────────────────────────────────────────────
   if (ordered) {
     return (
       <div className={page + ' flex items-center justify-center p-5'} style={pageBg}>
-        <div className={'bg-white rounded-[2rem] p-7 max-w-sm w-full text-center ' + SHADOW}>
+        <div className={'bg-white rounded-[20px] p-7 max-w-sm w-full text-center ' + SHADOW}>
           <div className="w-14 h-14 rounded-full bg-[#2E8B57]/10 text-[#2E8B57] flex items-center justify-center mx-auto mb-4">
             <span className="material-symbols-outlined text-[32px]">check_circle</span>
           </div>
@@ -255,7 +255,7 @@ function CheckoutInner() {
           <p className="text-[14px] text-[#4f4633] mb-6">
             Your {orderWord} is confirmed. We have opened WhatsApp to send the details to the store.
           </p>
-          <button onClick={() => router.push('/my-orders')} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform">Track order</button>
+          <button onClick={() => router.push('/my-orders')} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform">Track order</button>
           <button onClick={() => router.push(backPath)} className={'w-full h-11 mt-2.5 bg-white text-[14px] font-semibold rounded-full active:scale-[0.98] transition-transform ' + SHADOW}>Order another</button>
         </div>
       </div>
@@ -265,13 +265,13 @@ function CheckoutInner() {
   // ── Pay button (used in the phone bar and the desktop card) ─────────────
   const payButton = isSignedIn ? (
     <button onClick={startPayment} disabled={ordering}
-      className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(253,104,48,0.25)] active:scale-[0.99] transition-transform disabled:opacity-60 disabled:cursor-not-allowed">
+      className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk flex items-center justify-center gap-2 active:scale-[0.99] transition-transform disabled:opacity-60 disabled:cursor-not-allowed">
       <span>{ordering ? 'Opening payment…' : 'Pay securely'}</span>
       {!ordering && <span className="material-symbols-outlined text-[20px]">lock</span>}
     </button>
   ) : (
     <SignInButton mode="modal">
-      <button className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(253,104,48,0.25)] active:scale-[0.99] transition-transform">
+      <button className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk flex items-center justify-center gap-2 active:scale-[0.99] transition-transform">
         Sign in to pay
       </button>
     </SignInButton>
@@ -280,12 +280,12 @@ function CheckoutInner() {
   const itemCount = allItems.length
   const radio = (on: boolean) => on
     ? <span className="w-5 h-5 rounded-full bg-[#FD6830] flex items-center justify-center shrink-0"><span className="w-2 h-2 rounded-full bg-white" /></span>
-    : <span className="w-5 h-5 rounded-full bg-[#f0ede9] shrink-0" />
+    : <span className="w-5 h-5 rounded-full bg-white border-[1.5px] border-[#1C1916] shrink-0" />
 
 
   const itemsSection = (wrap: string, listCls: string) => (
     <section className={wrap}>
-      <div className={'bg-white rounded-[2rem] p-5 ' + SHADOW}>
+      <div className={'bg-white rounded-[20px] p-5 ' + SHADOW}>
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-baseline gap-1.5">
             <h2 className="text-[20px] font-bold">Items in bag</h2>
@@ -340,12 +340,12 @@ function CheckoutInner() {
     <div className={page} style={pageBg}>
 
       {/* Top bar */}
-      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#fcf9f4]/80 backdrop-blur-xl" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
+      <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#FFE08A] border-b-2 border-[#1C1916]" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
         <div className="h-16 px-5 flex items-center justify-between gap-4 max-w-md mx-auto md:max-w-5xl">
           <button aria-label="Go back" onClick={() => router.push(backPath)} className={iconBtn}>
             <span className="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
-          <h1 className="text-[20px] font-bold text-center flex-1 truncate">Checkout</h1>
+          <h1 className="wr-rubik text-[18px] text-center flex-1 truncate">Checkout</h1>
           <a aria-label="Chat with the store on WhatsApp" href={'https://wa.me/' + ADMIN_WA} target="_blank" rel="noopener noreferrer" className={iconBtn}>
             <span className="material-symbols-outlined text-[20px]">help_outline</span>
           </a>
@@ -361,7 +361,7 @@ function CheckoutInner() {
 
             {/* Delivery mode */}
             <section className="mb-7">
-              <div role="radiogroup" aria-label="Delivery option" className={'bg-white rounded-[2rem] p-1 flex gap-1 ' + SHADOW}>
+              <div role="radiogroup" aria-label="Delivery option" className={'bg-white rounded-[20px] p-1 flex gap-1 ' + SHADOW}>
                 {([
                   { k: 'delivery', title: 'Home delivery', sub: '₹' + DELIVERY_FEE + ' · within 24 hours' },
                   { k: 'pickup', title: 'Store pickup', sub: 'Free · Sector 40-C' },
@@ -383,7 +383,7 @@ function CheckoutInner() {
 
             {/* Your details */}
             <section id="details-card" className="mb-7">
-              <div className={'bg-white rounded-[2rem] p-5 flex flex-col gap-3 ' + SHADOW}>
+              <div className={'bg-white rounded-[20px] p-5 flex flex-col gap-3 ' + SHADOW}>
                 <div className="flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-[18px] text-[#4f4633]">{deliveryMode === 'delivery' ? 'home_pin' : 'storefront'}</span>
                   <h2 className="text-[15px] font-semibold">{deliveryMode === 'delivery' ? 'Delivery details' : 'Pickup details'}</h2>
@@ -417,7 +417,7 @@ function CheckoutInner() {
                               </div>
                               {on
                                 ? <span className="w-5 h-5 rounded-full bg-[#FD6830] flex items-center justify-center shrink-0"><span className="w-2 h-2 rounded-full bg-white" /></span>
-                                : <span className="w-5 h-5 rounded-full bg-[#f0ede9] shrink-0" />}
+                                : <span className="w-5 h-5 rounded-full bg-white border-[1.5px] border-[#1C1916] shrink-0" />}
                             </button>
                           )
                         })}
@@ -441,7 +441,7 @@ function CheckoutInner() {
 
             {/* Payment option */}
             <section className="mb-7 lg:mb-0">
-              <div className={'bg-white rounded-[2rem] p-5 flex flex-col gap-4 ' + SHADOW}>
+              <div className={'bg-white rounded-[20px] p-5 flex flex-col gap-4 ' + SHADOW}>
                 <div className="flex items-center justify-between">
                   <h2 className="text-[20px] font-bold">Payment</h2>
                   <span className="text-[12px] text-[#2E8B57] flex items-center gap-1">
@@ -481,7 +481,7 @@ function CheckoutInner() {
           <aside className="lg:col-span-5 lg:sticky lg:top-24 self-start">
             {itemsSection('hidden lg:block mb-5', 'lg:max-h-[300px] lg:overflow-y-auto lg:pr-1')}
             <section className="mb-7">
-              <div className={'bg-white rounded-[2rem] p-5 flex flex-col gap-2 ' + SHADOW}>
+              <div className={'bg-white rounded-[20px] p-5 flex flex-col gap-2 ' + SHADOW}>
                 <h2 className="text-[20px] font-bold mb-1">Bill details</h2>
                 <div className="flex justify-between items-center text-[14px] text-[#4f4633]">
                   <span>{isLoose ? 'Items' : hasLoose ? 'Bag' : isMultiKit ? kits.length + ' kits' : 'Kit'} ({itemCount} {itemCount === 1 ? 'item' : 'items'})</span>
@@ -526,7 +526,7 @@ function CheckoutInner() {
       </main>
 
       {/* Bottom pay bar (phone and tablet) */}
-      <footer className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl shadow-[0_-6px_20px_rgba(28,28,25,0.08)]" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+      <footer className="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl border-t-2 border-[#1C1916]" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <div className="px-5 py-4 flex flex-col gap-2 max-w-md mx-auto">
           <div className="flex items-center justify-between px-1">
             <span className="text-[14px] text-[#4f4633]">{paymentMode === 'full' ? 'Total payable' : 'Pay now (30%)'}</span>

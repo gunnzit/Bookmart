@@ -8,9 +8,9 @@ import { DesktopConversationPane } from '@/components/ConversationList'
 
 type Msg = { id: string; senderId: string; body: string; createdAt: string; pending?: boolean; failed?: boolean }
 
-const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
-const BUBBLE_MINE = 'bg-[#FD6830] text-[#261a00] rounded-[2rem] rounded-br-[6px] shadow-[0_4px_14px_rgba(28,28,25,0.06)]'
-const BUBBLE_THEIRS = 'bg-white text-[#1C1916] rounded-[2rem] rounded-bl-[6px] shadow-[0_6px_20px_rgba(28,28,25,0.07)]'
+const SHADOW = 'wr-stk'
+const BUBBLE_MINE = 'bg-[#FD6830] text-[#261a00] rounded-[18px] rounded-br-[6px] border-[1.5px] border-[#1C1916]'
+const BUBBLE_THEIRS = 'bg-white text-[#1C1916] rounded-[18px] rounded-bl-[6px] border-[1.5px] border-[#1C1916]'
 
 function mergeMsgs(prev: Msg[], incoming: Msg[]): Msg[] {
   const map = new Map<string, Msg>()
@@ -166,18 +166,18 @@ export default function ChatPage() {
 
   const pageCls = "text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
   const pageStyle = { background: '#fcf9f4' }
-  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk rounded-full active:scale-[0.98] transition-transform'
 
   if (status !== 'ready') {
     return (
       <div className={pageCls + ' min-h-screen flex items-center justify-center p-5'} style={pageStyle}>
-        <div className={'bg-white rounded-[2rem] p-7 max-w-sm w-full text-center ' + SHADOW}>
+        <div className={'bg-white rounded-[20px] p-7 max-w-sm w-full text-center ' + SHADOW}>
           {status === 'loading' && (
             <div className="flex flex-col gap-3 animate-pulse" aria-label="Loading chat">
               <div className="h-16 rounded-[1rem] bg-[#f6f3ee]" />
-              <div className="h-10 w-3/4 rounded-[2rem] bg-[#f6f3ee] self-end" />
-              <div className="h-10 w-2/3 rounded-[2rem] bg-[#f0ede9]" />
-              <div className="h-10 w-1/2 rounded-[2rem] bg-[#f6f3ee] self-end" />
+              <div className="h-10 w-3/4 rounded-[20px] bg-[#f6f3ee] self-end" />
+              <div className="h-10 w-2/3 rounded-[20px] bg-[#f0ede9]" />
+              <div className="h-10 w-1/2 rounded-[20px] bg-[#f6f3ee] self-end" />
             </div>
           )}
           {status === 'signin' && (
@@ -266,7 +266,7 @@ export default function ChatPage() {
       {/* Make an offer sheet */}
       {offerOpen && (
         <div className="fixed inset-0 z-[400] bg-[#1C1916]/40 flex items-end md:items-center justify-center" onClick={() => setOfferOpen(false)}>
-          <div className="bg-white rounded-t-[2rem] md:rounded-[2rem] px-5 pt-3 w-full max-w-lg shadow-[0_-10px_35px_rgba(28,28,25,0.18)] flex flex-col gap-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 20px)' }} onClick={e => e.stopPropagation()}>
+          <div className="bg-white rounded-t-[2rem] md:rounded-[20px] px-5 pt-3 w-full max-w-lg border-t-2 border-[#1C1916] flex flex-col gap-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 20px)' }} onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-[#e5e2dd] rounded-full mx-auto" />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -277,7 +277,7 @@ export default function ChatPage() {
                 <span className="material-symbols-outlined text-[18px]">close</span>
               </button>
             </div>
-            <div className="bg-[#f0ede9] rounded-[2rem] p-4 flex flex-col items-center text-center gap-1">
+            <div className="bg-[#f0ede9] rounded-[20px] p-4 flex flex-col items-center text-center gap-1">
               <span className="text-[12px] text-[#817661]">Your price</span>
               <div className="flex items-center justify-center gap-1 text-[#C94A17]">
                 <span className="text-[28px] font-bold">₹</span>
@@ -303,9 +303,9 @@ export default function ChatPage() {
       )}
 
       {/* Top bar */}
-      <header className="fixed top-0 inset-x-0 z-50 lg:sticky lg:top-[68px] lg:inset-x-auto lg:rounded-3xl lg:border lg:border-stone-200 bg-[#fcf9f4]/85 backdrop-blur-xl shadow-[0_6px_20px_rgba(28,28,25,0.06)]" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
+      <header className="fixed top-0 inset-x-0 z-50 lg:sticky lg:top-[68px] lg:inset-x-auto lg:rounded-3xl lg:border-2 bg-[#FFE08A] border-b-2 border-[#1C1916]" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
         <div className="h-16 px-5 flex items-center justify-between gap-4 max-w-xl mx-auto lg:max-w-none">
-          <button aria-label="Back to messages" onClick={() => router.push('/messages')} className={'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center active:scale-95 transition-transform shrink-0 lg:hidden'}>
+          <button aria-label="Back to messages" onClick={() => router.push('/messages')} className={'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center active:scale-95 transition-transform shrink-0 lg:hidden'}>
             <span className="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
           <div className="flex-1 min-w-0 flex flex-col items-center text-center">
@@ -313,7 +313,7 @@ export default function ChatPage() {
             <span className="text-[12px] text-[#817661]">{info.isBuyer ? 'Seller' : 'Buyer'}</span>
           </div>
           <div className="flex items-center gap-1 shrink-0 relative">
-            <button aria-label="More" onClick={() => setMenuOpen(o => !o)} className={'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center active:scale-95 transition-transform'}>
+            <button aria-label="More" onClick={() => setMenuOpen(o => !o)} className={'wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center active:scale-95 transition-transform'}>
               <span className="material-symbols-outlined text-[20px]">more_vert</span>
             </button>
             <div className="w-8 h-8 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center ml-1 text-[14px] font-semibold">{initial}</div>
@@ -335,7 +335,7 @@ export default function ChatPage() {
 
           {/* Pinned book card */}
           <div className="sticky z-30 px-5 pt-1 pb-2 lg:top-[140px]! bg-gradient-to-b from-[#fcf9f4] via-[#fcf9f4]/95 to-transparent backdrop-blur-sm" style={{ top: 'calc(env(safe-area-inset-top, 0px) + 64px)' }}>
-            <div className={'bg-white rounded-[2rem] p-2 flex flex-col gap-1 ' + SHADOW}>
+            <div className={'bg-white rounded-[20px] p-2 flex flex-col gap-1 ' + SHADOW}>
               <div className="flex items-center gap-2">
                 <div className="relative w-12 h-14 rounded-[10px] overflow-hidden bg-[#f0ede9] shrink-0 flex items-center justify-center">
                   {img
@@ -365,7 +365,7 @@ export default function ChatPage() {
                   <span>{sold ? (info.isBuyer ? 'This book has been sold' : 'You marked this as sold') : 'Available'}</span>
                 </div>
                 {canOffer && (
-                  <button onClick={openOffer} className="bg-[#f6f3ee] text-[#C94A17] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform shadow-[0_2px_8px_rgba(28,28,25,0.06)]">
+                  <button onClick={openOffer} className="bg-[#f6f3ee] text-[#C94A17] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform wr-stk">
                     <span className="material-symbols-outlined text-[16px]">local_offer</span><span>Make an offer</span>
                   </button>
                 )}
@@ -373,7 +373,7 @@ export default function ChatPage() {
                   <button onClick={() => router.push('/marketplace')} className="text-[#C94A17] text-[13px] font-semibold active:opacity-70">Find similar</button>
                 )}
                 {!info.isBuyer && !sold && (!l?.status || l.status === 'active') && (
-                  <button onClick={() => toggleSold(true)} disabled={soldBusy} className="bg-[#f6f3ee] text-[#C94A17] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform disabled:opacity-60 shadow-[0_2px_8px_rgba(28,28,25,0.06)]">
+                  <button onClick={() => toggleSold(true)} disabled={soldBusy} className="bg-[#f6f3ee] text-[#C94A17] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform disabled:opacity-60 wr-stk">
                     <span className="material-symbols-outlined text-[16px]">sell</span><span>{soldBusy ? 'Saving…' : 'Mark as sold'}</span>
                   </button>
                 )}
@@ -386,7 +386,7 @@ export default function ChatPage() {
 
           {/* Safety note */}
           <div className="px-5 my-1">
-            <div className="bg-[#f6f3ee]/80 rounded-full px-4 py-2 flex items-center justify-center gap-2 text-center shadow-[0_2px_10px_rgba(28,28,25,0.04)]">
+            <div className="bg-[#f6f3ee]/80 rounded-full px-4 py-2 flex items-center justify-center gap-2 text-center wr-stk">
               <span className="material-symbols-outlined text-[#C94A17] text-[17px] shrink-0">verified_user</span>
               <p className="text-[12px] text-[#4f4633]">Meet in daylight at school gates or market hubs · Never share OTPs</p>
             </div>
@@ -416,7 +416,7 @@ export default function ChatPage() {
                   {mine ? (
                     <div className={'flex flex-col items-end self-end gap-1 ' + (amt ? 'max-w-[86%] w-full' : 'max-w-[84%]')}>
                       {amt ? (
-                        <div className="bg-gradient-to-br from-white to-[#f6f3ee] rounded-[2rem] rounded-br-[6px] p-4 shadow-[0_6px_22px_rgba(28,28,25,0.1)] w-full">
+                        <div className="bg-gradient-to-br from-white to-[#f6f3ee] rounded-[20px] rounded-br-[6px] p-4 wr-stk w-full">
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-1.5">
                               <span className="w-6 h-6 rounded-full bg-[#FFE08A] text-[#C94A17] flex items-center justify-center">
@@ -458,7 +458,7 @@ export default function ChatPage() {
                     <div className={'flex flex-col items-start self-start gap-1 ' + (amt ? 'max-w-[86%] w-full' : 'max-w-[85%]')}>
                       {firstOfRun && <span className="text-[12px] font-semibold text-[#4f4633] pl-1">{info.otherName}</span>}
                       {amt ? (
-                        <div className="bg-gradient-to-br from-white to-[#f6f3ee] rounded-[2rem] rounded-bl-[6px] p-4 shadow-[0_6px_22px_rgba(28,28,25,0.1)] w-full">
+                        <div className="bg-gradient-to-br from-white to-[#f6f3ee] rounded-[20px] rounded-bl-[6px] p-4 wr-stk w-full">
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-1.5">
                               <span className="w-6 h-6 rounded-full bg-[#FFE08A] text-[#C94A17] flex items-center justify-center">
@@ -492,12 +492,12 @@ export default function ChatPage() {
               <div role="toolbar" aria-label="Suggested replies" className="px-5 mb-2 overflow-x-auto flex items-center gap-2" style={{ scrollbarWidth: 'none' }}>
                 {quick.map(q => (
                   <button key={q} type="button" onClick={() => { setText(q); inputRef.current?.focus() }}
-                    className="bg-white whitespace-nowrap text-[#1C1916] text-[13px] font-semibold px-3.5 py-1.5 rounded-full shadow-[0_4px_12px_rgba(28,28,25,0.06)] active:scale-95 transition-transform shrink-0">{q}</button>
+                    className="bg-white whitespace-nowrap text-[#1C1916] text-[13px] font-semibold px-3.5 py-1.5 rounded-full wr-stk active:scale-95 transition-transform shrink-0">{q}</button>
                 ))}
               </div>
             )}
             <div className="px-5">
-              <form className="bg-white rounded-full shadow-[0_6px_24px_rgba(28,28,25,0.1)] p-1.5 flex items-center gap-2" onSubmit={e => { e.preventDefault(); send(text) }}>
+              <form className="bg-white rounded-full wr-stk p-1.5 flex items-center gap-2" onSubmit={e => { e.preventDefault(); send(text) }}>
                 {canOffer ? (
                   <button type="button" aria-label="Make an offer" onClick={openOffer}
                     className="w-10 h-10 rounded-full bg-[#f6f3ee] text-[#C94A17] flex items-center justify-center font-bold text-[16px] active:scale-95 transition-transform shrink-0">₹</button>
@@ -506,7 +506,7 @@ export default function ChatPage() {
                   placeholder={'Type a message to ' + info.otherName + '…'}
                   className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1C1916] placeholder:text-[#817661] focus:outline-none px-1" />
                 <button type="submit" aria-label="Send message" disabled={!text.trim()}
-                  className="w-10 h-10 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center active:scale-95 transition-transform shrink-0 shadow-[0_4px_14px_rgba(253,104,48,0.35)] disabled:opacity-40 disabled:shadow-none">
+                  className="w-10 h-10 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center active:scale-95 transition-transform shrink-0 wr-stk disabled:opacity-40 disabled:shadow-none">
                   <span className="material-symbols-outlined text-[20px]">arrow_upward</span>
                 </button>
               </form>
