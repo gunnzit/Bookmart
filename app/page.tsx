@@ -24,6 +24,20 @@ const HOME_CATS = [
   { key: 'stationery', label: 'Stationery', icon: 'fa-pen-ruler' },
 ]
 
+
+// Brand-book book stack (used on the "Sell a book" cards)
+function BrandStack({ w = 124 }: { w?: number }) {
+  return (
+    <svg aria-hidden="true" width={w} height={Math.round(w * 0.9)} viewBox="0 0 220 200">
+      <rect x="20" y="150" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#1C1916" strokeWidth="7" />
+      <rect x="36" y="110" width="160" height="40" rx="8" fill="#FFE08A" stroke="#1C1916" strokeWidth="7" />
+      <rect x="14" y="70" width="170" height="40" rx="8" fill="#FFFFFF" stroke="#1C1916" strokeWidth="7" />
+      <rect x="44" y="30" width="140" height="40" rx="8" fill="#1C1916" stroke="#1C1916" strokeWidth="7" />
+      <rect x="60" y="42" width="70" height="8" rx="4" fill="#FFE08A" />
+    </svg>
+  )
+}
+
 // Soft colours for books that have no photo yet (they rotate)
 const TINTS = [
   { bg: 'bg-orange-50/60', bd: 'border-orange-100', tx: 'text-amber-900' },
@@ -435,32 +449,17 @@ export default function HomePage() {
         <main className="px-3.5 pt-4 space-y-4">
 
           {/* Sell a book banner */}
-          <section data-pop className="wr-pre bg-gradient-to-r from-[#FDEEAB] via-[#FCE99B] to-[#FCE389] p-4 rounded-2xl shadow-sm border border-amber-200 relative overflow-hidden flex items-center justify-between">
-            <div className="z-10 max-w-[55%]">
-              <h2 className="text-lg font-black text-stone-900 leading-tight">Sell a book</h2>
-              <p className="text-[13px] text-stone-700 mt-1 font-medium leading-snug">Give your books a second life.</p>
-              <button type="button" onClick={goSell} className="wr-btn inline-flex items-center space-x-1.5 bg-stone-900 text-white text-[12px] font-bold px-3.5 py-1.5 rounded-full mt-3 shadow hover:bg-black transition">
+          <section data-pop className="wr-pre wr-stk relative overflow-hidden bg-[#FD6830] p-5 rounded-[26px] min-h-[176px]">
+            <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute right-[120px] -top-3 w-16 opacity-25 -rotate-12" />
+            <div className="relative z-10 max-w-[60%]">
+              <h2 className="wr-stk-text text-[36px]">sell a<br />book.</h2>
+              <p className="text-[14px] text-[#1C1916] mt-2.5 font-bold leading-snug">Give your books a second chapter. Listing takes 60 seconds.</p>
+              <button type="button" onClick={goSell} className="wr-btn mt-3.5 inline-flex items-center gap-1.5 h-11 px-[18px] rounded-full bg-[#1C1916] text-white text-[15px] font-extrabold" style={{ boxShadow: '3px 4px 0 #FFFFFF' }}>
                 <span>Start selling</span>
-                <i className="fa-solid fa-arrow-right text-[11px]" />
+                <i className="fa-solid fa-arrow-right text-[12px]" />
               </button>
             </div>
-            <div className="relative w-36 h-24 flex items-end justify-center pr-1">
-              <div className="absolute top-2 left-2 flex space-x-1 text-stone-700 font-bold opacity-60">
-                <span className="block w-2.5 h-0.5 bg-stone-700 rotate-[-30deg]" />
-                <span className="block w-3 h-0.5 bg-stone-700" />
-                <span className="block w-2.5 h-0.5 bg-stone-700 rotate-[30deg]" />
-              </div>
-              <div className="wr-float relative flex flex-col items-center">
-                <div className="w-20 h-4 bg-teal-600 rounded shadow-sm border-t border-teal-400 flex items-center px-1"><span className="w-full h-0.5 bg-white/40 rounded" /></div>
-                <div className="w-24 h-5 bg-amber-600 rounded shadow-sm -mt-0.5 border-t border-amber-400 flex items-center px-1"><span className="w-full h-0.5 bg-white/40 rounded" /></div>
-                <div className="w-28 h-6 bg-blue-700 rounded shadow border-t border-blue-400 flex items-center px-1"><span className="w-full h-1 bg-white/30 rounded" /></div>
-              </div>
-              <div className="wr-float2 w-7 h-10 bg-stone-900 rounded-b-md ml-2 flex items-start justify-center pt-0.5 space-x-0.5 relative shadow">
-                <div className="w-1 h-6 bg-red-500 rounded-full transform -rotate-12" />
-                <div className="w-1.5 h-7 bg-amber-400 rounded-full transform rotate-3" />
-                <div className="w-1 h-5 bg-blue-400 rounded-full" />
-              </div>
-            </div>
+            <div className="wr-float absolute right-2 bottom-3 rotate-6"><BrandStack w={118} /></div>
           </section>
 
           {/* Complete school sets (only while sets are open) */}
@@ -547,27 +546,27 @@ export default function HomePage() {
                 <h2 className="text-base font-black text-stone-900">Featured Books</h2>
                 {seeAll('/marketplace')}
               </div>
-              <div className={'wr-snap flex space-x-2.5 overflow-x-auto pb-1' + (previewId ? ' pt-3' : '')} style={{ scrollbarWidth: 'none' }}>
+              <div className={'wr-snap flex space-x-3 overflow-x-auto pb-2.5 pr-1' + (previewId ? ' pt-3' : '')} style={{ scrollbarWidth: 'none' }}>
                 {featured.map((l, i) => {
                   const t = TINTS[i % TINTS.length]
                   const off = Number(l.origPrice) > Number(l.price) ? Math.round((1 - Number(l.price) / Number(l.origPrice)) * 100) : 0
                   const sub = l.author || l.subtitle || l.condition || ''
                   return (
-                    <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-snap-item w-36 flex-shrink-0 bg-white p-2 rounded-2xl border-2 border-[#FD6830] shadow-2xs relative flex flex-col justify-between cursor-pointer">
+                    <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk !shadow-[3px_4px_0_#FD6830] wr-snap-item w-40 flex-shrink-0 bg-white p-2.5 rounded-[20px] relative flex flex-col justify-between cursor-pointer">
                       {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
-                      <div className={'relative rounded-xl p-1 mb-1.5 aspect-[3/4] flex items-center justify-center overflow-hidden border ' + t.bg + ' ' + t.bd}>
+                      <div className={'relative rounded-xl p-1 mb-1.5 aspect-[3/4] flex items-center justify-center overflow-hidden border-2 border-[#1C1916] ' + t.bg}>
                         {l.images?.[0]
                           ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                           : <div className="text-center p-1"><span className={'block text-[12px] font-black tracking-tight leading-tight line-clamp-3 ' + t.tx}>{l.title}</span></div>}
-                        {off > 0 && <span className="absolute top-1 left-1 bg-[#C94A17] text-white text-[9px] font-black px-1 py-0.5 rounded z-10">{off}% OFF</span>}
+                        {off > 0 && <span className="absolute top-1.5 -left-1 z-10 px-2 py-0.5 bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">{off}% off</span>}
                         {heart(l, 'absolute top-1 right-1 w-5 h-5 bg-white/80 rounded-full flex items-center justify-center text-stone-400 hover:text-red-500 z-10', 'text-[11px]')}
-                        <span className="absolute bottom-1 left-1 bg-[#FD6830] text-stone-900 text-[9px] font-black px-1.5 py-0.5 rounded flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>
+                        <span className="absolute bottom-1.5 left-1.5 bg-[#FFE08A] text-[#1C1916] text-[10px] font-extrabold px-1.5 py-0.5 rounded-lg border-2 border-[#1C1916] flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>
                       </div>
                       <div>
                         <h3 className="text-[13px] font-bold text-stone-900 leading-snug line-clamp-2 min-h-[2.6em]">{l.title}</h3>
                         {sub && <p className="text-[11px] text-stone-500 truncate">{sub}</p>}
                         <div className="flex items-baseline space-x-1 mt-1">
-                          <span className="text-[13px] font-black text-[#C94A17]">{priceText(l.price)}</span>
+                          <span className="wr-rubik text-[20px] text-[#1C1916]">{priceText(l.price)}</span>
                           {Number(l.origPrice) > Number(l.price) && <span className="text-[10px] text-stone-400 line-through">₹{l.origPrice}</span>}
                         </div>
                       </div>
@@ -605,9 +604,9 @@ export default function HomePage() {
                 ))}
               </div>
             ) : listings.length === 0 ? (
-              <div className="bg-white p-4 rounded-2xl border border-stone-200 shadow-2xs text-center">
+              <div className="wr-stk bg-white p-5 rounded-[20px] text-center">
                 <p className="text-[13px] text-stone-600 mb-3">No books listed yet. Be the first to sell yours.</p>
-                <button type="button" onClick={goSell} className="bg-[#FFF4D2] hover:bg-amber-200 text-stone-900 text-[12px] font-bold px-4 py-1.5 rounded-lg border border-amber-300 transition">Sell a book</button>
+                <button type="button" onClick={goSell} className="wr-stk-sm bg-[#FD6830] text-[#1C1916] text-[14px] font-extrabold h-10 px-5 rounded-full">Sell a book</button>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-3">
@@ -617,13 +616,13 @@ export default function HomePage() {
                   const who = [first(l.seller?.name), l.location].filter(Boolean).join(' • ')
                   const author = l.author || ''
                   return (
-                    <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card bg-white p-2.5 rounded-2xl border border-stone-200 shadow-2xs flex flex-col justify-between cursor-pointer">
+                    <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk bg-white p-3 rounded-[20px] flex flex-col justify-between cursor-pointer">
                       <div className="flex space-x-2">
-                        <div className={'relative w-24 h-32 rounded-lg flex-shrink-0 flex items-center justify-center p-1 overflow-hidden border ' + t.bg + ' ' + t.bd}>
+                        <div className={'relative w-24 h-32 rounded-lg flex-shrink-0 flex items-center justify-center p-1 overflow-hidden border-2 border-[#1C1916] ' + t.bg}>
                           {l.images?.[0]
                             ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                             : <div className={'text-center text-[11px] font-black line-clamp-4 ' + t.tx}>{l.title}</div>}
-                          {pct > 0 && <span className={'absolute top-0.5 left-0.5 text-white text-[8px] font-bold px-1 rounded z-10 whitespace-nowrap leading-tight ' + t.tag}>{pct}% of MRP</span>}
+                          {pct > 0 && <span className="absolute top-1.5 -left-1 z-10 px-1.5 py-0.5 leading-tight bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">{pct}% of MRP</span>}
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between">
@@ -635,12 +634,12 @@ export default function HomePage() {
                           {l.condition && <span className={'inline-block mt-1 text-[9px] font-bold px-1.5 py-0.5 rounded border ' + condCls(String(l.condition))}>{l.condition}</span>}
                         </div>
                       </div>
-                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-stone-100">
-                        <div className="flex items-baseline space-x-1 min-w-0">
-                          <span className="text-[13px] font-black text-amber-700">{priceText(l.price)}</span>
+                      <div className="flex items-center justify-between mt-2.5 pt-2.5 border-t-2 border-dashed border-[#1C1916]/15">
+                        <div className="flex items-baseline space-x-1.5 min-w-0">
+                          <span className="wr-rubik text-[20px] text-[#1C1916]">{priceText(l.price)}</span>
                           {Number(l.origPrice) > Number(l.price) && <span className="text-[10px] text-stone-400 line-through">₹{l.origPrice}</span>}
                         </div>
-                        <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="bg-[#FFF4D2] hover:bg-amber-200 text-stone-900 text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center space-x-1 border border-amber-300 transition disabled:opacity-60">
+                        <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="wr-stk-sm bg-[#FFE08A] text-[#1C1916] text-[13px] font-extrabold h-9 px-3.5 rounded-full flex items-center gap-1.5 disabled:opacity-60">
                           <i className={(chatBusy === l.id ? 'fa-solid fa-spinner fa-spin' : 'fa-regular fa-comment') + ' text-[10px]'} />
                           <span>Chat</span>
                         </button>
@@ -659,21 +658,21 @@ export default function HomePage() {
                 <h2 className="text-base font-black text-stone-900">People are looking for</h2>
                 {seeAll('/requests')}
               </div>
-              <div className="wr-snap flex space-x-2.5 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
+              <div className="wr-snap flex space-x-3 overflow-x-auto pb-2.5 pr-1" style={{ scrollbarWidth: 'none' }}>
                 {reqs.map((r, i) => {
                   const t = REQ_TINTS[i % REQ_TINTS.length]
                   const subject = String(r.title || '').split(/\s+/)[0]
                   const who = r.mine ? r.location : [first(r.name), r.location].filter(Boolean).join(' • ')
                   const when = ago(r.createdAt)
                   return (
-                    <div key={r.id} data-pop className="wr-pre wr-card wr-snap-item w-40 flex-shrink-0 bg-white p-2.5 rounded-2xl border border-stone-200 shadow-2xs flex flex-col justify-between">
+                    <div key={r.id} data-pop className="wr-pre wr-card wr-stk wr-snap-item w-44 flex-shrink-0 bg-white p-3 rounded-[20px] flex flex-col justify-between">
                       <div className="flex items-start space-x-2">
                         <div className={'relative w-10 h-14 rounded flex-shrink-0 flex items-center justify-center text-[8px] font-bold border ' + t.bg + ' ' + t.bd + ' ' + t.tx}>
                           {r.mine && <span className="absolute -top-1 -left-1 bg-[#C94A17] text-white text-[8px] font-black px-1 rounded-full">You</span>}
                           <span className="truncate px-0.5">{subject}</span>
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-[11px] font-bold text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
+                          <h3 className="text-[13px] font-extrabold text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
                           {r.maxPrice ? <span className="text-[10px] text-stone-500">Up to ₹{r.maxPrice}</span> : null}
                           {r.mine
                             ? <div className="mt-1"><span className="inline-block bg-amber-100 text-amber-800 text-[9px] font-bold px-1.5 py-0.5 rounded">Awaiting offers</span></div>
@@ -683,7 +682,7 @@ export default function HomePage() {
                       {r.mine ? (
                         when ? <p className="text-[9px] text-stone-400 mt-2 font-medium">{when}</p> : null
                       ) : (
-                        <button type="button" onClick={goSell} className="wr-btn wr-btn2 mt-2 w-full bg-[#FCE389] hover:bg-amber-300 text-stone-900 text-[10px] font-bold py-1 rounded-lg border border-amber-300 transition">
+                        <button type="button" onClick={goSell} className="wr-stk-sm mt-2.5 w-full bg-[#FFE08A] text-[#1C1916] text-[13px] font-extrabold h-9 rounded-full">
                           I have this
                         </button>
                       )}
@@ -701,19 +700,19 @@ export default function HomePage() {
                 <h2 className="text-base font-black text-stone-900">Free community books</h2>
                 {seeAll('/marketplace')}
               </div>
-              <div className="wr-snap flex space-x-2 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
+              <div className="wr-snap flex space-x-3 overflow-x-auto pb-2.5 pr-1" style={{ scrollbarWidth: 'none' }}>
                 {free.map(l => (
-                  <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-snap-item w-24 flex-shrink-0 bg-white p-1.5 rounded-xl border border-stone-200 shadow-2xs flex flex-col justify-between cursor-pointer">
-                    <div className="relative bg-emerald-50 rounded-lg p-1 aspect-[3/4] flex items-center justify-center border border-emerald-100 overflow-hidden">
+                  <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-stk-sm wr-snap-item w-28 flex-shrink-0 bg-white p-2 rounded-2xl flex flex-col justify-between cursor-pointer">
+                    <div className="relative bg-[#FFF4D2] rounded-lg p-1 aspect-[3/4] flex items-center justify-center border-2 border-[#1C1916] overflow-hidden">
                       {l.images?.[0]
                         ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                         : <span className="text-[9px] font-bold text-emerald-950 text-center line-clamp-3">{l.title}</span>}
-                      <span className="absolute top-1 left-1 bg-emerald-600 text-white text-[8px] font-black px-1 rounded z-10">FREE</span>
+                      <span className="absolute top-1 -left-1 z-10 px-1.5 bg-[#FFE08A] text-[#1C1916] -rotate-[4deg] rounded-lg border-2 border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap">FREE</span>
                       {heart(l, 'absolute top-1 right-1 z-10 text-stone-400', 'text-[9px]')}
                     </div>
-                    <h3 className="text-[10px] font-bold text-stone-900 mt-1 truncate">{l.title}</h3>
+                    <h3 className="text-[12px] font-extrabold text-stone-900 mt-1.5 truncate">{l.title}</h3>
                     <span className="text-[9px] text-stone-400 truncate">{l.author || l.subtitle || cap(l.category || '')}</span>
-                    <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="mt-1 w-full bg-[#FCE389] hover:bg-amber-300 text-stone-900 text-[10px] font-bold py-0.5 rounded border border-amber-300 disabled:opacity-60">
+                    <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="wr-stk-sm mt-1.5 w-full bg-[#FD6830] text-[#1C1916] text-[12px] font-extrabold h-8 rounded-full disabled:opacity-60">
                       {chatBusy === l.id ? 'Opening…' : 'Claim'}
                     </button>
                   </div>
