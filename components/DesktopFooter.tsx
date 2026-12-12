@@ -13,7 +13,7 @@ export default function DesktopFooter() {
       <div className="max-w-[1200px] mx-auto px-6 pt-14 pb-8">
         <div className="grid grid-cols-[1.4fr_1fr_1fr_1.4fr] gap-10">
           <div>
-            <span className="inline-block rounded-xl bg-[#fcf9f4] px-3 py-2"><Logo height={26} /></span>
+            <Logo height={30} />
             <p className="text-[13px] text-stone-300 leading-relaxed mt-4 max-w-[300px]">Buy, sell and exchange school books with students and families near you.</p>
             <p className="text-[12px] text-stone-400 mt-4"><i className="fa-solid fa-location-dot mr-1.5" />Chandigarh, Mohali and Panchkula</p>
           </div>

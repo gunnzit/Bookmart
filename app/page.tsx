@@ -809,16 +809,17 @@ export default function HomePage() {
         <main className="max-w-[1200px] mx-auto px-6 pt-8">
 
           {/* Hero */}
-          <section className="rounded-[2rem] bg-gradient-to-br from-[#FFE08A] via-[#FFE08A] to-[#FFD15C] p-10 grid grid-cols-[1.15fr_1fr] gap-10 items-center shadow-sm">
-            <div>
-              <h1 className="text-[52px] leading-[1.05] font-black tracking-tight text-stone-900">Sell a book.<br />Give it a second life.</h1>
+          <section className="wr-stk relative overflow-hidden rounded-[28px] bg-[#FFE08A] p-10 grid grid-cols-[1.15fr_1fr] gap-10 items-center">
+            <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute left-[46%] -bottom-10 w-48 opacity-[0.14] rotate-12" />
+            <div className="relative z-10">
+              <h1 className="wr-stk-text text-[58px] leading-[1.02]" style={{ WebkitTextStrokeWidth: '6px', textShadow: '3px 4px 0 #1C1916' }}>sell a book.<br />give it a second chapter.</h1>
               <p className="text-[17px] text-stone-800 font-medium leading-snug mt-4 max-w-[480px]">Find school books near you in Chandigarh, Mohali and Panchkula, and list your own in under 60 seconds.</p>
               <div className="flex items-center gap-3 mt-7">
-                <button type="button" onClick={goSell} className="wr-btn inline-flex items-center gap-2 bg-stone-900 hover:bg-black text-white text-[14px] font-bold px-6 py-3 rounded-full shadow transition">
+                <button type="button" onClick={goSell} className="wr-btn inline-flex items-center gap-2 bg-stone-900 hover:bg-black text-white text-[14px] font-bold px-6 py-3 rounded-full border-2 border-[#1C1916] shadow-[2px_3px_0_#fff] transition">
                   <span>Start selling</span>
                   <i className="fa-solid fa-arrow-right text-[12px]" />
                 </button>
-                <button type="button" onClick={() => router.push('/marketplace')} className="bg-white hover:bg-stone-50 text-stone-900 text-[14px] font-bold px-6 py-3 rounded-full shadow-sm transition">Browse market</button>
+                <button type="button" onClick={() => router.push('/marketplace')} className="wr-stk bg-white text-stone-900 text-[14px] font-bold px-6 py-3 rounded-full">Browse market</button>
               </div>
               <div className="flex items-center gap-6 mt-8 pt-5 border-t border-stone-900/10 text-[13px] font-semibold text-stone-800">
                 <span className="flex items-center gap-2"><i className="fa-solid fa-store text-[13px]" />Bedi Book Store, Sector 40-C</span>
@@ -827,25 +828,25 @@ export default function HomePage() {
             </div>
 
             {SETS_OPEN ? (
-              <div className="bg-white rounded-[2rem] p-6 shadow-lg">
-                <span className="inline-block bg-[#FBD65B] border border-amber-400/80 px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wider uppercase text-stone-900 mb-2">School Sets</span>
+              <div className="relative z-10 wr-stk bg-white rounded-[22px] p-6">
+                <span className="inline-block bg-[#FD6830] text-[#1C1916] px-2 py-0.5 mb-2 uppercase tracking-wider rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap -rotate-[4deg]">School sets</span>
                 <h2 className="text-[20px] font-black text-stone-900 leading-tight">Complete school sets delivered to your door</h2>
                 <p className="text-[12px] text-stone-600 font-semibold mt-1">Books + Notebooks + Stationery</p>
                 <div className="grid grid-cols-2 gap-3 mt-4">
                   <div>
                     <label className="block text-[11px] font-bold text-stone-500 mb-1">Select your school</label>
-                    <select value={school} onChange={e => pickSchool(e.target.value)} className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl text-[13px] font-bold text-stone-800 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-stone-800 truncate">
+                    <select value={school} onChange={e => pickSchool(e.target.value)} className="w-full bg-white border-[1.5px] border-[#1C1916] rounded-xl text-[13px] font-bold text-stone-800 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-stone-800 truncate">
                       {schoolNames.map(n => <option key={n} value={n}>{n}</option>)}
                     </select>
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-stone-500 mb-1">Select class</label>
-                    <select value={cls} onChange={e => setCls(Number(e.target.value))} className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl text-[13px] font-bold text-stone-800 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-stone-800">
+                    <select value={cls} onChange={e => setCls(Number(e.target.value))} className="w-full bg-white border-[1.5px] border-[#1C1916] rounded-xl text-[13px] font-bold text-stone-800 py-2 px-3 focus:outline-none focus:ring-1 focus:ring-stone-800">
                       {classes.map(c => <option key={c} value={c}>Class {c}</option>)}
                     </select>
                   </div>
                 </div>
-                <div className="bg-[#FFF4D2] border border-amber-300 rounded-xl p-3 mt-3 flex items-center justify-between gap-3">
+                <div className="bg-[#FFF4D2] border-[1.5px] border-dashed border-[#1C1916] rounded-xl p-3 mt-3 flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <h4 className="text-[14px] font-bold text-stone-900 truncate">Class {cls} Complete Set</h4>
                     <p className="text-[11px] text-stone-600 font-medium truncate">{setLine}</p>
@@ -855,18 +856,18 @@ export default function HomePage() {
                     <span className="block text-[18px] font-black text-stone-900 mt-1">₹{summary.total.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
-                <button type="button" onClick={() => router.push('/school-sets?school=' + encodeURIComponent(school) + '&class=' + cls)} className="wr-btn wr-btn2 mt-4 w-full bg-[#FFE08A] hover:bg-[#FFD15C] text-stone-900 text-[14px] font-bold py-3 rounded-full flex items-center justify-center gap-2 transition">
+                <button type="button" onClick={() => router.push('/school-sets?school=' + encodeURIComponent(school) + '&class=' + cls)} className="wr-stk mt-4 w-full bg-[#FFE08A] text-stone-900 text-[14px] font-bold py-3 rounded-full flex items-center justify-center gap-2">
                   <span>View set</span>
                   <i className="fa-solid fa-arrow-right text-[11px]" />
                 </button>
               </div>
             ) : (
-              <div className="bg-white rounded-[2rem] p-6 shadow-lg">
+              <div className="relative z-10 wr-stk bg-white rounded-[22px] p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-24 h-20 bg-stone-800 rounded-xl relative overflow-hidden flex flex-col justify-end p-1.5 border border-stone-300 shrink-0">
+                  <div className="w-24 h-20 bg-[#1C1916] rounded-xl relative overflow-hidden flex flex-col justify-end p-1.5 border-[1.5px] border-[#1C1916] shrink-0">
                     {storeOk
                       ? <img src={STORE_PHOTO} alt="Bedi Book Store" className="absolute inset-0 w-full h-full object-cover" onError={() => setStoreOk(false)} />
-                      : <span className="relative z-10 text-[10px] font-black text-amber-300 leading-tight">Bedi Book Store</span>}
+                      : <img src="/brand/ampersand.png" alt="" className="absolute inset-0 m-auto w-12" />}
                   </div>
                   <div className="min-w-0">
                     <span className="text-[10px] text-stone-500 uppercase tracking-wider font-bold">Visit our store</span>
@@ -875,11 +876,11 @@ export default function HomePage() {
                   </div>
                 </div>
                 <p className="text-[13px] text-stone-600 mt-4">Complete school sets, books and stationery.</p>
-                <div className="bg-[#FFF9EA] border border-amber-200 rounded-xl p-3 mt-4">
+                <div className="bg-[#FFF4D2] border-[1.5px] border-dashed border-[#1C1916] rounded-xl p-3 mt-4">
                   <h3 className="text-[13px] font-black text-stone-900">School sets and customised kits · Coming soon</h3>
                   <p className="text-[12px] text-stone-600 mt-0.5">Curated book sets for DPS Sector 40-C and Shivalik Public School.</p>
                 </div>
-                <a href={WA_HELP_LINK} target="_blank" rel="noopener noreferrer" className="wr-btn wr-btn2 mt-4 w-full bg-[#25D366] hover:bg-emerald-600 text-white text-[14px] font-bold py-3 rounded-full flex items-center justify-center gap-2 transition">
+                <a href={WA_HELP_LINK} target="_blank" rel="noopener noreferrer" className="wr-stk mt-4 w-full bg-[#25D366] text-[#1C1916] text-[14px] font-bold py-3 rounded-full flex items-center justify-center gap-2">
                   <i className="fa-brands fa-whatsapp text-[16px]" />
                   <span>Chat on WhatsApp</span>
                 </a>
@@ -891,7 +892,7 @@ export default function HomePage() {
           <nav aria-label="Categories" className="flex items-center gap-2.5 mt-8 flex-wrap">
             {[{ key: 'all', label: 'All categories' }, ...HOME_CATS].map(c => (
               <button key={c.key} type="button" onClick={() => setDcat(c.key)}
-                className={'px-5 py-2.5 rounded-full text-[13px] transition-colors ' + (dcat === c.key ? 'bg-[#FFE08A] text-stone-900 font-bold shadow-sm' : 'bg-white text-stone-800 font-semibold border border-stone-200 hover:bg-stone-50')}>
+                className={'wr-stk-sm px-5 h-10 rounded-full text-[13px] transition-colors ' + (dcat === c.key ? 'bg-[#1C1916] text-[#FFE08A] font-bold' : 'bg-white text-[#1C1916] font-semibold hover:bg-[#FFF4D2]')}>
                 {c.label}
               </button>
             ))}
@@ -901,7 +902,7 @@ export default function HomePage() {
           <section className="mt-10">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="text-[28px] font-black tracking-tight text-stone-900">Books at Bedi Book Store</h2>
+                <h2 className="wr-stk-text text-[32px] lowercase">Books at Bedi Book Store</h2>
                 <p className="text-[14px] text-stone-600 font-medium mt-0.5">Pre-loved books from our community, ready for pickup.</p>
               </div>
               {seeAll('/marketplace', 'See all')}
@@ -909,7 +910,7 @@ export default function HomePage() {
             {!loaded ? (
               <div className="grid grid-cols-5 gap-4" aria-busy="true">
                 {[0, 1, 2, 3, 4].map(k => (
-                  <div key={k} className="bg-white rounded-2xl p-3 border border-stone-200 shadow-2xs">
+                  <div key={k} className="bg-white rounded-2xl p-3 wr-stk">
                     <div className="aspect-[3/4] rounded-xl wr-skel" />
                     <div className="h-4 rounded wr-skel mt-3" />
                     <div className="h-3 w-2/3 rounded wr-skel mt-2" />
@@ -918,9 +919,9 @@ export default function HomePage() {
                 ))}
               </div>
             ) : deskList.length === 0 ? (
-              <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-2xs text-center">
+              <div className="bg-white p-8 rounded-2xl wr-stk text-center">
                 <p className="text-[14px] text-stone-600 mb-4">{listings.length === 0 ? 'No books listed yet. Be the first to sell yours.' : 'No books in this category yet.'}</p>
-                <button type="button" onClick={goSell} className="bg-[#FFF4D2] hover:bg-amber-200 text-stone-900 text-[13px] font-bold px-5 py-2 rounded-lg border border-amber-300 transition">Sell a book</button>
+                <button type="button" onClick={goSell} className="wr-stk-sm bg-[#FD6830] text-[#1C1916] text-[13px] font-bold px-5 h-10 rounded-full">Sell a book</button>
               </div>
             ) : (
               <div className="grid grid-cols-5 gap-4">
@@ -929,28 +930,28 @@ export default function HomePage() {
                   const off = Number(l.origPrice) > Number(l.price) && Number(l.price) > 0 ? Math.round((1 - Number(l.price) / Number(l.origPrice)) * 100) : 0
                   const sub = l.author || l.subtitle || ''
                   return (
-                    <div key={l.id} data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={'wr-card relative bg-white p-3 rounded-2xl shadow-2xs flex flex-col justify-between cursor-pointer ' + (l.featured ? 'border-2 border-[#FD6830]' : 'border border-stone-200')}>
+                    <div key={l.id} data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={'wr-card wr-stk relative bg-white p-3 rounded-[18px] flex flex-col justify-between cursor-pointer' + (l.featured ? ' !shadow-[2px_3px_0_#FD6830]' : '')}>
                       {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
                       <div>
-                        <div className={'relative rounded-xl aspect-[3/4] flex items-center justify-center overflow-hidden border ' + t.bg + ' ' + t.bd}>
+                        <div className={'relative rounded-xl aspect-[3/4] flex items-center justify-center overflow-hidden border-[1.5px] border-[#1C1916] ' + t.bg}>
                           {l.images?.[0]
                             ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                             : <div className={'text-center p-2 text-[13px] font-black line-clamp-4 ' + t.tx}>{l.title}</div>}
-                          {off > 0 && <span className="absolute bottom-2 right-2 bg-[#C94A17] text-white text-[10px] font-black px-1.5 py-0.5 rounded z-10">{off}% off</span>}
-                          {l.featured && <span className="absolute bottom-2 left-2 bg-[#FD6830] text-stone-900 text-[10px] font-black px-1.5 py-0.5 rounded flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>}
+                          {off > 0 && <span className="absolute bottom-2 right-2 z-10 px-2 py-0.5 bg-[#FD6830] text-[#1C1916] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[11px] whitespace-nowrap -rotate-[4deg]">{off}% off</span>}
+                          {l.featured && <span className="absolute bottom-2 left-2 bg-[#FFE08A] text-[#1C1916] text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border-[1.5px] border-[#1C1916] flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>}
                           {l.condition && <span className={'absolute top-2 left-2 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-white/90 z-10 ' + condCls(String(l.condition))}>{l.condition}</span>}
-                          {heart(l, 'absolute top-2 right-2 w-7 h-7 bg-white/90 rounded-full flex items-center justify-center text-stone-400 hover:text-red-500 z-10', 'text-[12px]')}
+                          {heart(l, 'absolute top-2 right-2 w-8 h-8 bg-white border-[1.5px] border-[#1C1916] rounded-full flex items-center justify-center text-[#1C1916] z-10', 'text-[13px]')}
                         </div>
                         <h3 className="text-[14px] font-bold text-stone-900 leading-snug line-clamp-2 min-h-[2.6em] mt-3">{l.title}</h3>
                         {sub && <p className="text-[12px] text-stone-500 truncate">{sub}</p>}
                       </div>
                       <div className="mt-2">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-[17px] font-black text-stone-900">{priceText(l.price)}</span>
+                          <span className="wr-rubik text-[18px] text-[#1C1916]">{priceText(l.price)}</span>
                           {Number(l.origPrice) > Number(l.price) && <span className="text-[11px] text-stone-400 line-through">₹{l.origPrice}</span>}
                         </div>
                         {l.location && <p className="text-[11px] text-stone-500 truncate mt-1"><i className="fa-solid fa-location-dot text-[9px] mr-1" />{l.location}</p>}
-                        <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="mt-3 w-full bg-[#FFF4D2] hover:bg-amber-200 text-stone-900 text-[12px] font-bold py-2 rounded-full flex items-center justify-center gap-1.5 border border-amber-300 transition disabled:opacity-60">
+                        <button type="button" disabled={!!chatBusy} onClick={e => openChat(l, e)} className="wr-stk-sm mt-3 w-full bg-[#FFE08A] text-[#1C1916] text-[13px] font-bold h-9 rounded-full flex items-center justify-center gap-1.5 disabled:opacity-60">
                           <i className={(chatBusy === l.id ? 'fa-solid fa-spinner fa-spin' : 'fa-regular fa-comment') + ' text-[11px]'} />
                           <span>Chat</span>
                         </button>
@@ -967,7 +968,7 @@ export default function HomePage() {
             <section className="mt-14">
               <div className="flex items-end justify-between mb-5">
                 <div>
-                  <h2 className="text-[28px] font-black tracking-tight text-stone-900">People are looking for</h2>
+                  <h2 className="wr-stk-text text-[32px] lowercase">People are looking for</h2>
                   <p className="text-[14px] text-stone-600 font-medium mt-0.5">Have one of these books? Sell it directly.</p>
                 </div>
                 <div className="flex items-center gap-5">
@@ -981,7 +982,7 @@ export default function HomePage() {
                   const who = r.mine ? r.location : [first(r.name), r.location].filter(Boolean).join(' • ')
                   const when = ago(r.createdAt)
                   return (
-                    <div key={r.id} className="wr-card bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs flex flex-col justify-between">
+                    <div key={r.id} className="wr-card bg-white p-5 rounded-2xl wr-stk flex flex-col justify-between">
                       <div className="flex items-start gap-4">
                         <div className={'relative w-14 h-20 rounded flex-shrink-0 flex items-center justify-center text-[10px] font-bold border ' + t.bg + ' ' + t.bd + ' ' + t.tx}>
                           {r.mine && <span className="absolute -top-1.5 -left-1.5 bg-[#C94A17] text-white text-[9px] font-black px-1.5 rounded-full">You</span>}
@@ -997,7 +998,7 @@ export default function HomePage() {
                         <span className="text-[11px] text-stone-400 font-medium">{when}</span>
                         {r.mine
                           ? <span className="inline-block bg-amber-100 text-amber-800 text-[12px] font-bold px-3 py-1.5 rounded-full">Awaiting offers</span>
-                          : <button type="button" onClick={goSell} className="wr-btn wr-btn2 bg-[#FFE08A] hover:bg-[#FFD15C] text-stone-900 text-[13px] font-bold px-5 py-2 rounded-full transition">I have this</button>}
+                          : <button type="button" onClick={goSell} className="wr-stk-sm bg-[#FFE08A] text-[#1C1916] text-[13px] font-bold px-5 h-9 rounded-full">I have this</button>}
                       </div>
                     </div>
                   )
@@ -1006,17 +1007,24 @@ export default function HomePage() {
             </section>
           )}
 
+          {/* Brand band */}
+          <div aria-hidden="true" className="mt-14 -mx-6 overflow-hidden py-4">
+            <div className="w-[106%] -ml-[3%] -rotate-[1.5deg] bg-[#1C1916] py-4 text-center">
+              <span className="wr-stk-text text-[30px]" style={{ textShadow: '3px 4px 0 #FD6830' }}>sell it. swap it. read it!</span>
+            </div>
+          </div>
+
           {/* How it works */}
-          <section className="mt-14">
-            <h2 className="text-[28px] font-black tracking-tight text-stone-900 mb-5">How it works</h2>
+          <section className="mt-10">
+            <h2 className="wr-stk-text text-[32px] lowercase mb-5">How it works</h2>
             <div className="grid grid-cols-3 gap-5">
               {[
                 { n: 1, icon: 'fa-magnifying-glass', t: 'Find what you need', d: 'Search books, school sets or stationery.' },
                 { n: 2, icon: 'fa-cart-shopping', t: 'Buy or get it free', d: 'Chat with the seller and get the best deals.' },
                 { n: 3, icon: 'fa-book-bookmark', t: 'Sell your books', d: 'List your old books in minutes and help other students.' },
               ].map(st => (
-                <div key={st.n} className="bg-[#FFF9EA] border border-amber-200 rounded-2xl p-5 flex items-start gap-4">
-                  <span className="w-11 h-11 rounded-full bg-[#FFE08A] text-stone-900 flex items-center justify-center shrink-0"><i className={'fa-solid ' + st.icon + ' text-[16px]'} /></span>
+                <div key={st.n} className="wr-stk bg-white rounded-[20px] p-5 flex items-start gap-4">
+                  <span className="w-11 h-11 rounded-full bg-[#FFE08A] border-[1.5px] border-[#1C1916] text-stone-900 flex items-center justify-center shrink-0"><i className={'fa-solid ' + st.icon + ' text-[16px]'} /></span>
                   <div>
                     <h3 className="text-[15px] font-bold text-stone-900">{st.n}. {st.t}</h3>
                     <p className="text-[13px] text-stone-600 mt-0.5 leading-snug">{st.d}</p>
