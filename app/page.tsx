@@ -342,14 +342,14 @@ export default function HomePage() {
     const on = saved.has(l.id)
     return (
       <button aria-label={on ? 'Remove from saved' : 'Save book'} onClick={e => toggleHeart(l, e)} className={cls}>
-        <i className={(on ? 'fa-solid text-red-500 ' : 'fa-regular ') + 'fa-heart ' + size + (popId === l.id ? ' wr-heart' : '')} />
+        <i className={(on ? 'fa-solid text-[#FD6830] ' : 'fa-regular ') + 'fa-heart ' + size + (popId === l.id ? ' wr-heart' : '')} />
       </button>
     )
   }
 
   function seeAll(href: string, label = 'See all') {
     return (
-      <button onClick={() => router.push(href)} className="text-[13px] font-bold text-stone-700 hover:text-black flex items-center space-x-1">
+      <button onClick={() => router.push(href)} className="text-[13px] font-bold text-[#C94A17] hover:text-[#1C1916] flex items-center space-x-1">
         <span>{label}</span>
         <i className="fa-solid fa-arrow-right text-[11px]" />
       </button>
@@ -464,11 +464,11 @@ export default function HomePage() {
 
           {/* Complete school sets (only while sets are open) */}
           {SETS_OPEN && (
-            <section data-pop className="wr-pre bg-gradient-to-br from-[#FEF7D9] via-[#FDF1BF] to-[#FCE59F] p-4 rounded-3xl border border-amber-300/70 shadow-sm relative">
-              <span className="inline-block bg-[#FBD65B] border border-amber-400/80 px-2 py-0.5 rounded-md text-[10px] font-extrabold tracking-wider uppercase text-stone-900 mb-1.5">School Sets</span>
+            <section data-pop className="wr-pre wr-stk bg-[#FFE08A] p-4 rounded-[22px] relative">
+              <span className="inline-block -rotate-[3deg] px-2 py-0.5 mb-2 bg-[#FD6830] text-[#1C1916] uppercase tracking-wider rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">School sets</span>
               <div className="flex justify-between items-start">
                 <div className="max-w-[58%]">
-                  <h2 className="text-xl font-black text-stone-900 leading-tight">Complete School Sets Delivered to Your Door</h2>
+                  <h2 className="wr-rubik text-[19px] text-[#1C1916] leading-tight">Complete school sets, delivered to your door</h2>
                   <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mt-2.5 text-[12px] font-semibold text-stone-700">
                     <span className="flex items-center"><i className="fa-solid fa-bag-shopping text-stone-700 mr-1 text-[11px]" />Books</span>
                     <span className="text-stone-400">+</span>
@@ -476,7 +476,7 @@ export default function HomePage() {
                     <span className="text-stone-400">+</span>
                     <span className="flex items-center"><i className="fa-solid fa-pen-fancy text-stone-700 mr-1 text-[11px]" />Stationery</span>
                   </div>
-                  <button type="button" onClick={() => pickerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="wr-btn mt-3.5 bg-stone-900 text-white text-[12px] font-bold px-3.5 py-1.5 rounded-full inline-flex items-center space-x-1 shadow hover:bg-black transition">
+                  <button type="button" onClick={() => pickerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="wr-btn mt-3 h-9 bg-[#1C1916] text-white text-[13px] font-bold px-4 rounded-full inline-flex items-center gap-1.5" style={{ boxShadow: '2px 3px 0 #FFFFFF' }}>
                     <span>Find your set</span>
                     <i className="fa-solid fa-arrow-down text-[11px]" />
                   </button>
@@ -496,12 +496,12 @@ export default function HomePage() {
               </div>
 
               {/* School and class selector card */}
-              <div ref={pickerRef} className="bg-white p-3.5 rounded-2xl mt-4 shadow-sm border border-amber-200/70 space-y-3">
+              <div ref={pickerRef} className="wr-stk-sm bg-white p-3 rounded-[16px] mt-4 space-y-3">
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block text-[11px] font-bold text-stone-500 mb-1">Select your school</label>
                     <div className="relative">
-                      <select value={school} onChange={e => pickSchool(e.target.value)} className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl text-[13px] font-bold text-stone-800 py-1.5 pl-2.5 pr-6 appearance-none focus:outline-none focus:ring-1 focus:ring-stone-800 truncate">
+                      <select value={school} onChange={e => pickSchool(e.target.value)} className="w-full bg-white border-[1.5px] border-[#1C1916] rounded-xl text-[13px] font-bold text-stone-800 py-1.5 pl-2.5 pr-6 appearance-none focus:outline-none focus:ring-1 focus:ring-stone-800 truncate">
                         {schoolNames.map(n => <option key={n} value={n}>{n}</option>)}
                       </select>
                       <i className="fa-solid fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-stone-500 pointer-events-none" />
@@ -510,7 +510,7 @@ export default function HomePage() {
                   <div>
                     <label className="block text-[11px] font-bold text-stone-500 mb-1">Select class</label>
                     <div className="relative">
-                      <select value={cls} onChange={e => setCls(Number(e.target.value))} className="w-full bg-[#FAF9F5] border border-stone-200 rounded-xl text-[13px] font-bold text-stone-800 py-1.5 pl-2.5 pr-6 appearance-none focus:outline-none focus:ring-1 focus:ring-stone-800">
+                      <select value={cls} onChange={e => setCls(Number(e.target.value))} className="w-full bg-white border-[1.5px] border-[#1C1916] rounded-xl text-[13px] font-bold text-stone-800 py-1.5 pl-2.5 pr-6 appearance-none focus:outline-none focus:ring-1 focus:ring-stone-800">
                         {classes.map(c => <option key={c} value={c}>Class {c}</option>)}
                       </select>
                       <i className="fa-solid fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-stone-500 pointer-events-none" />
@@ -518,7 +518,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="bg-[#FFF4D2] border border-amber-300 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <div className="bg-[#FFF4D2] border-[1.5px] border-dashed border-[#1C1916] rounded-xl p-2.5 flex items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <h4 className="text-[13px] font-bold text-stone-900 truncate">Class {cls} Complete Set</h4>
                     <p className="text-[10px] text-stone-600 font-medium truncate">{setLine}</p>
@@ -543,7 +543,7 @@ export default function HomePage() {
           {featured.length > 0 && (
             <section>
               <div className="flex items-center justify-between mb-2.5">
-                <h2 className="text-base font-black text-stone-900">Featured Books</h2>
+                <h2 className="wr-stk-text wr-sm text-[21px] lowercase">Featured Books</h2>
                 {seeAll('/marketplace')}
               </div>
               <div className={'wr-snap flex space-x-2.5 overflow-x-auto pb-2 pr-1' + (previewId ? ' pt-3' : '')} style={{ scrollbarWidth: 'none' }}>
@@ -559,7 +559,7 @@ export default function HomePage() {
                           ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                           : <div className="text-center p-1"><span className={'block text-[12px] font-black tracking-tight leading-tight line-clamp-3 ' + t.tx}>{l.title}</span></div>}
                         {off > 0 && <span className="absolute top-1.5 -left-1 z-10 px-2 py-0.5 bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">{off}% off</span>}
-                        {heart(l, 'absolute top-1 right-1 w-5 h-5 bg-white/80 rounded-full flex items-center justify-center text-stone-400 hover:text-red-500 z-10', 'text-[11px]')}
+                        {heart(l, 'absolute top-1.5 right-1.5 w-7 h-7 bg-white border-[1.5px] border-[#1C1916] rounded-full flex items-center justify-center text-[#1C1916] z-10', 'text-[12px]')}
                         <span className="absolute bottom-1.5 left-1.5 bg-[#FFE08A] text-[#1C1916] text-[10px] font-extrabold px-1.5 py-0.5 rounded-lg border-2 border-[#1C1916] flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>
                       </div>
                       <div>
@@ -581,7 +581,7 @@ export default function HomePage() {
           {/* TODO: go back to a students wording once other sellers join */}
           <section>
             <div className="flex items-center justify-between mb-2.5">
-              <h2 className="text-base font-black text-stone-900">Books at Bedi Book Store</h2>
+              <h2 className="wr-stk-text wr-sm text-[21px] lowercase">Books at Bedi Book Store</h2>
               {seeAll('/marketplace')}
             </div>
             {!loaded ? (
@@ -627,7 +627,7 @@ export default function HomePage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between">
                             <h3 className="text-[14px] font-bold text-stone-900 leading-snug line-clamp-2">{l.title}</h3>
-                            {heart(l, 'ml-1 shrink-0', 'text-[11px] ' + (saved.has(l.id) ? '' : 'text-stone-300'))}
+                            {heart(l, 'ml-1.5 shrink-0 w-7 h-7 bg-white border-[1.5px] border-[#1C1916] rounded-full flex items-center justify-center text-[#1C1916]', 'text-[12px]')}
                           </div>
                           {author && <p className="text-[12px] text-stone-500 truncate">{author}</p>}
                           {who && <p className="text-[12px] text-stone-500 truncate"><i className="fa-solid fa-user text-[8px] mr-1" />{who}</p>}
@@ -655,7 +655,7 @@ export default function HomePage() {
           {reqs.length > 0 && (
             <section>
               <div className="flex items-center justify-between mb-2.5">
-                <h2 className="text-base font-black text-stone-900">People are looking for</h2>
+                <h2 className="wr-stk-text wr-sm text-[21px] lowercase">People are looking for</h2>
                 {seeAll('/requests')}
               </div>
               <div className="wr-snap flex space-x-2.5 overflow-x-auto pb-2 pr-1" style={{ scrollbarWidth: 'none' }}>
@@ -697,7 +697,7 @@ export default function HomePage() {
           {free.length > 0 && (
             <section>
               <div className="flex items-center justify-between mb-2.5">
-                <h2 className="text-base font-black text-stone-900">Free community books</h2>
+                <h2 className="wr-stk-text wr-sm text-[21px] lowercase">Free community books</h2>
                 {seeAll('/marketplace')}
               </div>
               <div className="wr-snap flex space-x-2.5 overflow-x-auto pb-2 pr-1" style={{ scrollbarWidth: 'none' }}>
@@ -708,7 +708,7 @@ export default function HomePage() {
                         ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                         : <span className="text-[9px] font-bold text-emerald-950 text-center line-clamp-3">{l.title}</span>}
                       <span className="absolute top-1 -left-1 z-10 px-1.5 bg-[#FFE08A] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">FREE</span>
-                      {heart(l, 'absolute top-1 right-1 z-10 text-stone-400', 'text-[9px]')}
+                      {heart(l, 'absolute top-1 right-1 z-10 w-6 h-6 bg-white border-[1.5px] border-[#1C1916] rounded-full flex items-center justify-center text-[#1C1916]', 'text-[10px]')}
                     </div>
                     <h3 className="text-[11px] font-bold text-stone-900 mt-1 truncate">{l.title}</h3>
                     <span className="text-[9px] text-stone-400 truncate">{l.author || l.subtitle || cap(l.category || '')}</span>
@@ -721,37 +721,41 @@ export default function HomePage() {
             </section>
           )}
 
+          {/* Brand band */}
+          <div aria-hidden="true" className="-mx-3.5 overflow-hidden py-3">
+            <div className="w-[112%] -ml-[6%] -rotate-2 bg-[#1C1916] py-3 text-center">
+              <span className="wr-stk-text text-[22px]" style={{ textShadow: '2px 3px 0 #FD6830' }}>sell it. swap it. read it!</span>
+            </div>
+          </div>
+
           {/* How it works and trust */}
           <section className="space-y-3">
-            <h2 className="text-base font-black text-stone-900">How it works</h2>
-            <div className="grid grid-cols-3 gap-2">
+            <h2 className="wr-stk-text wr-sm text-[21px] lowercase">How it works</h2>
+            <div className="grid grid-cols-3 gap-2.5">
               {[
-                { n: 1, icon: 'fa-magnifying-glass', t: 'Find what you need', d: 'Search books, school sets or stationery.', arrow: true },
-                { n: 2, icon: 'fa-cart-shopping', t: 'Buy or get it free', d: 'Chat with verified students and get the best deals.', arrow: true },
-                { n: 3, icon: 'fa-book-bookmark', t: 'Sell your books', d: 'List your old books in minutes and help other students.', arrow: false },
+                { n: 1, icon: 'fa-magnifying-glass', t: 'Find what you need', d: 'Search books, school sets or stationery.', bg: 'bg-[#FFE08A]' },
+                { n: 2, icon: 'fa-comments', t: 'Buy or get it free', d: 'Chat with verified students and agree a deal.', bg: 'bg-[#FD6830]' },
+                { n: 3, icon: 'fa-book-bookmark', t: 'Sell your books', d: 'List old books in minutes and help the next reader.', bg: 'bg-white' },
               ].map(st => (
-                <div key={st.n} data-pop className="wr-pre wr-card bg-[#FFF9EA] border border-amber-200 rounded-xl p-2.5 flex flex-col justify-between relative">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="w-4 h-4 rounded-full bg-amber-500 text-white text-[10px] font-extrabold flex items-center justify-center">{st.n}</span>
-                      {st.arrow && <i className="fa-solid fa-arrow-right text-[10px] text-stone-400" />}
-                    </div>
-                    <div className="my-2 text-center"><i className={'fa-solid ' + st.icon + ' text-stone-800 text-lg'} /></div>
-                    <h4 className="text-[11px] font-bold text-stone-900">{st.t}</h4>
-                    <p className="text-[9px] text-stone-500 mt-0.5 leading-snug">{st.d}</p>
+                <div key={st.n} data-pop className="wr-pre wr-card wr-stk bg-white rounded-[16px] p-2.5 flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <span className={'wr-rubik w-6 h-6 rounded-full border-[1.5px] border-[#1C1916] text-[12px] text-[#1C1916] flex items-center justify-center ' + st.bg}>{st.n}</span>
+                    <i className={'fa-solid ' + st.icon + ' text-[#1C1916] text-[15px]'} />
                   </div>
+                  <h4 className="text-[12px] font-bold text-[#1C1916] leading-snug mt-2">{st.t}</h4>
+                  <p className="text-[11px] text-stone-600 mt-0.5 leading-snug">{st.d}</p>
                 </div>
               ))}
             </div>
-            <div data-pop className="wr-pre bg-[#FFFBEB] border border-amber-200/90 rounded-2xl p-3 flex items-start space-x-3">
-              <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <i className="fa-solid fa-shield-halved text-sm" />
+            <div data-pop className="wr-pre wr-stk bg-white rounded-[18px] p-3 flex items-start gap-3">
+              <div className="w-9 h-9 rounded-full bg-[#FFE08A] border-[1.5px] border-[#1C1916] text-[#1C1916] flex items-center justify-center flex-shrink-0">
+                <i className="fa-solid fa-shield-halved text-[14px]" />
               </div>
-              <div className="flex-1">
-                <h4 className="text-[13px] font-bold text-stone-900">Safe &amp; trusted</h4>
-                <div className="grid grid-cols-2 gap-x-2 gap-y-1 mt-1.5 text-[10px] text-stone-600 font-medium">
+              <div className="flex-1 min-w-0">
+                <h4 className="text-[14px] font-bold text-[#1C1916]">Safe &amp; trusted</h4>
+                <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 mt-1.5 text-[11px] text-stone-700 font-medium">
                   {['Verified student community', 'Chat before buying', 'Report and get support', 'Keep our community safe'].map(x => (
-                    <span key={x} className="flex items-center"><i className="fa-solid fa-check text-emerald-600 text-[9px] mr-1" />{x}</span>
+                    <span key={x} className="flex items-start leading-snug"><i className="fa-solid fa-check text-[#C94A17] text-[10px] mr-1.5 mt-[3px]" />{x}</span>
                   ))}
                 </div>
               </div>
@@ -760,40 +764,39 @@ export default function HomePage() {
 
           {/* Sets coming soon (when sets are not open yet) */}
           {!SETS_OPEN && (
-            <section data-pop className="wr-pre bg-[#FFF9EA] border border-amber-200 rounded-2xl p-3 shadow-2xs flex items-center justify-between gap-3">
+            <section data-pop className="wr-pre wr-stk bg-white rounded-[18px] p-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="text-[13px] font-black text-stone-900">School sets and customised kits · Coming soon</h3>
-                <p className="text-[10px] text-stone-600 mt-0.5">Curated book sets for DPS Sector 40-C and Shivalik Public School.</p>
+                <span className={'inline-block -rotate-[3deg] px-2 py-0.5 mb-1.5 bg-[#FD6830] text-[#1C1916] ' + 'rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap'}>Coming soon</span>
+                <h3 className="text-[14px] font-bold text-[#1C1916] leading-snug">School sets and customised kits</h3>
+                <p className="text-[12px] text-stone-600 mt-0.5 leading-snug">Curated book sets for DPS Sector 40-C and Shivalik Public School.</p>
               </div>
-              <div className="w-9 h-9 rounded-full bg-white border border-amber-200 flex items-center justify-center text-stone-800 shrink-0">
-                <i className="fa-solid fa-bag-shopping text-[14px]" />
+              <div className="w-11 h-11 rounded-full bg-[#FFE08A] border-[1.5px] border-[#1C1916] flex items-center justify-center text-[#1C1916] shrink-0">
+                <i className="fa-solid fa-bag-shopping text-[16px]" />
               </div>
             </section>
           )}
 
           {/* Local store card */}
-          <section data-pop className="wr-pre bg-[#FFF9EA] border border-amber-200 rounded-2xl p-3 shadow-2xs flex items-center justify-between">
-            <div className="flex items-center space-x-2.5 min-w-0">
-              <div className="w-16 h-14 bg-stone-800 rounded-xl relative overflow-hidden flex flex-col justify-end p-1 border border-stone-300 shrink-0">
+          <section data-pop className="wr-pre wr-stk bg-[#FFE08A] rounded-[20px] p-3.5 relative overflow-hidden">
+            <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute right-3 top-3 w-10 opacity-60 rotate-12" />
+            <div className="relative flex items-center gap-3 min-w-0 pr-10">
+              <div className="w-14 h-14 bg-[#1C1916] rounded-xl relative overflow-hidden flex flex-col justify-end p-1 border-[1.5px] border-[#1C1916] shrink-0">
                 {storeOk
                   ? <img src={STORE_PHOTO} alt="Bedi Book Store" className="absolute inset-0 w-full h-full object-cover" onError={() => setStoreOk(false)} />
-                  : (<>
-                      <div className="absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(#FCD34D 1px, transparent 1px)', backgroundSize: '6px 6px' }} />
-                      <span className="relative z-10 text-[9px] font-black text-amber-300 leading-tight">Bedi Book Store</span>
-                    </>)}
+                  : <img src="/brand/ampersand.png" alt="" className="absolute inset-0 m-auto w-9" />}
               </div>
               <div className="min-w-0">
-                <span className="text-[9px] text-stone-500 uppercase tracking-wider font-bold">Visit our store</span>
-                <h3 className="text-[13px] font-black text-stone-900 leading-tight">Bedi Book Store</h3>
-                <p className="text-[10px] text-stone-600 flex items-center mt-0.5">
-                  <i className="fa-solid fa-location-dot text-[9px] mr-1 text-stone-400" />
+                <span className="text-[10px] text-[#C94A17] uppercase tracking-wider font-extrabold">Visit our store</span>
+                <h3 className="wr-rubik text-[17px] text-[#1C1916] leading-tight">Bedi Book Store</h3>
+                <p className="text-[12px] text-stone-700 flex items-center mt-0.5">
+                  <i className="fa-solid fa-location-dot text-[11px] mr-1 text-[#C94A17]" />
                   Booth 48, Sector 40-C, Chandigarh
                 </p>
-                <p className="text-[9px] text-stone-500 mt-0.5">Complete school sets, books and stationery.</p>
               </div>
             </div>
-            <a href={WA_HELP_LINK} target="_blank" rel="noopener noreferrer" className="wr-btn wr-btn2 bg-[#25D366] hover:bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl flex items-center space-x-1 shrink-0 shadow-xs transition ml-2">
-              <i className="fa-brands fa-whatsapp text-[13px]" />
+            <p className="relative text-[12px] text-stone-700 mt-2">Complete school sets, books and stationery.</p>
+            <a href={WA_HELP_LINK} target="_blank" rel="noopener noreferrer" className="wr-stk-sm relative mt-3 h-10 bg-[#25D366] text-[#1C1916] text-[13px] font-bold rounded-full flex items-center justify-center gap-2">
+              <i className="fa-brands fa-whatsapp text-[16px]" />
               <span>Chat on WhatsApp</span>
             </a>
           </section>

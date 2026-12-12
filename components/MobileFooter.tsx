@@ -12,7 +12,7 @@ export default function MobileFooter({ className = '' }: { className?: string })
   const a = 'text-[13px] text-stone-300 active:text-white'
   return (
     <footer className={'lg:hidden bg-[#1C1916] text-white mt-8 rounded-t-[1.75rem] px-5 pt-7 font-[\'Plus_Jakarta_Sans\',sans-serif] ' + className} style={{ paddingBottom: 'calc(110px + env(safe-area-inset-bottom, 0px))' }}>
-      <span className="inline-block rounded-lg bg-[#fcf9f4] px-2.5 py-1.5"><Logo height={22} /></span>
+      <Logo height={26} />
       <p className="text-[12px] text-stone-300 mt-3">Buy, sell and exchange school books near you.</p>
       <div className="grid grid-cols-2 gap-6 mt-5">
         <ul className="space-y-2.5">
