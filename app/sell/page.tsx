@@ -81,7 +81,7 @@ const LOCATIONS = [
 ]
 
 const CARD = 'bg-white rounded-[2rem] p-4 shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
-const INPUT = 'w-full bg-[#f6f3ee] rounded-[1rem] px-3.5 py-3 text-[14px] text-[#1c1c19] placeholder:text-[#817661] outline-none focus:ring-2 focus:ring-[#ffdf9f]'
+const INPUT = 'w-full bg-[#f6f3ee] rounded-[1rem] px-3.5 py-3 text-[14px] text-[#1C1916] placeholder:text-[#817661] outline-none focus:ring-2 focus:ring-[#FFE08A]'
 const LABEL = 'block text-[12px] text-[#4f4633] mb-1.5'
 const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
 
@@ -91,7 +91,7 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
       type="button"
       onClick={onClick}
       className={`shrink-0 px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ${
-        on ? 'bg-[#fbbf24] text-[#6c4f00] font-semibold' : 'bg-[#f6f3ee] text-[#1c1c19] font-medium'
+        on ? 'bg-[#FD6830] text-[#1C1916] font-semibold' : 'bg-[#f6f3ee] text-[#1C1916] font-medium'
       }`}
     >
       {children}
@@ -102,8 +102,8 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
 function StepTitle({ n, children, right }: { n: number; children: React.ReactNode; right?: string }) {
   return (
     <div className="flex items-center justify-between gap-3 mb-3">
-      <h2 className="text-[20px] leading-[26px] font-bold tracking-tight text-[#1c1c19]">{n}. {children}</h2>
-      {right && <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#fbbf24] text-[#6c4f00] text-[11px] font-bold">{right}</span>}
+      <h2 className="text-[20px] leading-[26px] font-bold tracking-tight text-[#1C1916]">{n}. {children}</h2>
+      {right && <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#FD6830] text-[#1C1916] text-[11px] font-bold">{right}</span>}
     </div>
   )
 }
@@ -208,7 +208,7 @@ export default function SellPage() {
   // Clerk still loading, or sending a signed-out visitor to sign in
   if (!isSignedIn) return (
     <div className="min-h-screen bg-[#fcf9f4] flex items-center justify-center">
-      <div className="w-6 h-6 rounded-full border-[3px] border-[#fbbf24] border-t-transparent animate-spin" />
+      <div className="w-6 h-6 rounded-full border-[3px] border-[#FD6830] border-t-transparent animate-spin" />
     </div>
   )
 
@@ -405,12 +405,12 @@ export default function SellPage() {
     setLoading(false)
   }
 
-  const shell = 'min-h-screen bg-[#fcf9f4] font-[family-name:Plus_Jakarta_Sans,sans-serif] text-[#1c1c19]'
+  const shell = 'min-h-screen bg-[#fcf9f4] font-[family-name:Plus_Jakarta_Sans,sans-serif] text-[#1C1916]'
   const bg = { background: 'linear-gradient(180deg,#fcf9f4 0%,#fcf9f4 100%)' }
 
   if (!phoneChecked) return (
     <div className={`${shell} flex items-center justify-center`} style={bg}>
-      <div className="w-6 h-6 rounded-full border-[3px] border-[#fbbf24] border-t-transparent animate-spin" />
+      <div className="w-6 h-6 rounded-full border-[3px] border-[#FD6830] border-t-transparent animate-spin" />
     </div>
   )
 
@@ -443,7 +443,7 @@ export default function SellPage() {
               )}
               {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
               <button onClick={sendCode} disabled={otpBusy || phone.length < 10}
-                className="mt-5 w-full h-[52px] rounded-full bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] disabled:opacity-40 active:scale-[0.98] transition-transform">
+                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] disabled:opacity-40 active:scale-[0.98] transition-transform">
                 {otpBusy ? (PHONE_OTP_REQUIRED ? 'Sending…' : 'Saving…') : (PHONE_OTP_REQUIRED ? 'Send code on WhatsApp' : 'Save and continue')}
               </button>
             </>
@@ -462,12 +462,12 @@ export default function SellPage() {
               />
               {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
               <button onClick={verifyCode} disabled={otpBusy || code.length !== 6}
-                className="mt-5 w-full h-[52px] rounded-full bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] disabled:opacity-40 active:scale-[0.98] transition-transform">
+                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] disabled:opacity-40 active:scale-[0.98] transition-transform">
                 {otpBusy ? 'Checking…' : 'Verify and continue'}
               </button>
               <div className="flex items-center justify-between mt-3">
                 <button onClick={() => { setOtpStep('number'); setOtpMsg(''); setCode('') }} className="py-2 text-[14px] text-[#4f4633]">Change number</button>
-                <button onClick={sendCode} disabled={resendIn > 0 || otpBusy} className="py-2 text-[14px] font-semibold text-[#795900] disabled:text-[#817661]">
+                <button onClick={sendCode} disabled={resendIn > 0 || otpBusy} className="py-2 text-[14px] font-semibold text-[#C94A17] disabled:text-[#817661]">
                   {resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}
                 </button>
               </div>
@@ -489,14 +489,14 @@ export default function SellPage() {
           We are checking it now. It goes live once approved, usually within a few hours.
         </p>
         {/* Featuring is offered once the book is live, from My listings */}
-        <div className="mb-6 rounded-[1.25rem] bg-[#ffdf9f]/40 border border-[#fbbf24] px-4 py-3 text-left flex items-start gap-3">
-          <span className="material-symbols-outlined text-[20px] text-[#795900] mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-          <p className="text-[13px] leading-[19px] text-[#5c4300]">
+        <div className="mb-6 rounded-[1.25rem] bg-[#FFE08A]/40 border border-[#FD6830] px-4 py-3 text-left flex items-start gap-3">
+          <span className="material-symbols-outlined text-[20px] text-[#C94A17] mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+          <p className="text-[13px] leading-[19px] text-[#1C1916]">
             <span className="font-bold">Want it to sell faster?</span> Once it is live, feature it from ₹{FEATURE_FROM} in <a href="/profile" className="font-bold underline">My listings</a>. It shows first on Home and Marketplace.
           </p>
         </div>
         <button onClick={() => router.push('/marketplace')}
-          className="w-full h-[52px] rounded-full bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] active:scale-[0.98] transition-transform">
+          className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] active:scale-[0.98] transition-transform">
           Back to marketplace
         </button>
         <button
@@ -545,7 +545,7 @@ export default function SellPage() {
                   return (
                     <div key={i} className="relative aspect-[3/4] rounded-[1rem] overflow-hidden bg-[#f0ede9]">
                       <img src={src} alt={slot.name} className="w-full h-full object-cover" />
-                      <span className="absolute bottom-1.5 left-1.5 right-1.5 bg-[#1c1c19]/75 rounded-full px-2 py-0.5 text-center text-[11px] text-white font-medium">{slot.name}</span>
+                      <span className="absolute bottom-1.5 left-1.5 right-1.5 bg-[#1C1916]/75 rounded-full px-2 py-0.5 text-center text-[11px] text-white font-medium">{slot.name}</span>
                       <button onClick={() => removeImage(i)} aria-label="Remove photo"
                         className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-white/90 text-[#4f4633] text-[14px] flex items-center justify-center">×</button>
                     </div>
@@ -557,7 +557,7 @@ export default function SellPage() {
                     onClick={() => isNext && fileRef.current?.click()}
                     className={`aspect-[3/4] rounded-[1rem] bg-[#f6f3ee] flex flex-col items-center justify-center gap-1 text-center p-2 transition-transform ${isNext ? 'active:scale-95' : 'opacity-60'}`}>
                     <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[16px] shadow-[0_2px_8px_rgba(28,28,25,0.06)]">+</span>
-                    <span className="text-[12px] font-medium text-[#1c1c19] leading-tight">{slot.name}</span>
+                    <span className="text-[12px] font-medium text-[#1C1916] leading-tight">{slot.name}</span>
                     <span className="text-[12px] text-[#817661] leading-none">{slot.hint}</span>
                   </button>
                 )
@@ -576,7 +576,7 @@ export default function SellPage() {
         <section className="hidden lg:block">
           <div className="flex items-center justify-between gap-3 mb-3">
             <h2 className="text-[20px] leading-[26px] font-bold tracking-tight">Live preview</h2>
-            <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#fbbf24] text-[#6c4f00] text-[11px] font-bold">How buyers see it</span>
+            <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#FD6830] text-[#1C1916] text-[11px] font-bold">How buyers see it</span>
           </div>
           <div className={CARD}>
             <div className="relative aspect-[3/4] rounded-[1rem] bg-[#f6f3ee] overflow-hidden flex items-center justify-center text-6xl">
@@ -585,10 +585,10 @@ export default function SellPage() {
                 : <span>{emojis[form.category]}</span>}
               <span className="absolute top-2 left-2 bg-white/90 rounded-full px-2.5 py-0.5 text-[11px] font-semibold">{donate ? 'Free' : grade.label}</span>
               {!donate && mrp > priceNum && priceNum > 0 && (
-                <span className="absolute bottom-2 right-2 bg-[#795900] text-white rounded px-1.5 py-0.5 text-[11px] font-bold">{Math.round((1 - priceNum / mrp) * 100)}% off MRP</span>
+                <span className="absolute bottom-2 right-2 bg-[#C94A17] text-white rounded px-1.5 py-0.5 text-[11px] font-bold">{Math.round((1 - priceNum / mrp) * 100)}% off MRP</span>
               )}
             </div>
-            <p className="text-[12px] font-bold text-[#795900] mt-3">{catLabel[form.category]}{form.grade ? ' · ' + form.grade : ''}{form.board ? ' · ' + form.board : ''}</p>
+            <p className="text-[12px] font-bold text-[#C94A17] mt-3">{catLabel[form.category]}{form.grade ? ' · ' + form.grade : ''}{form.board ? ' · ' + form.board : ''}</p>
             <h3 className={'text-[17px] leading-[22px] font-bold mt-1 ' + (form.title.trim() ? '' : 'text-[#817661]')}>{form.title.trim() || 'Your book title'}</h3>
             <div className="flex items-baseline gap-2 mt-2">
               <span className="text-[24px] font-black">{donate ? 'Free' : '₹' + (priceNum || 0)}</span>
@@ -652,12 +652,12 @@ export default function SellPage() {
               const on = !donate && form.condition === g.value
               return (
                 <button key={g.value} type="button" onClick={() => { setDonate(false); update('condition', g.value) }}
-                  className={`flex items-start gap-3 p-3 rounded-[1rem] text-left active:scale-[0.99] transition-transform ${on ? 'bg-[#ffdf9f]' : 'bg-[#f6f3ee]'}`}>
-                  <span className={`w-5 h-5 mt-0.5 rounded-full shrink-0 flex items-center justify-center text-[12px] ${on ? 'bg-[#fbbf24] text-[#6c4f00]' : 'bg-white'}`}>{on ? '✓' : ''}</span>
+                  className={`flex items-start gap-3 p-3 rounded-[1rem] text-left active:scale-[0.99] transition-transform ${on ? 'bg-[#FFE08A]' : 'bg-[#f6f3ee]'}`}>
+                  <span className={`w-5 h-5 mt-0.5 rounded-full shrink-0 flex items-center justify-center text-[12px] ${on ? 'bg-[#FD6830] text-[#1C1916]' : 'bg-white'}`}>{on ? '✓' : ''}</span>
                   <span className="flex-1">
                     <span className="flex items-center justify-between">
                       <span className="text-[15px] font-semibold">{g.label}</span>
-                      <span className={`text-[12px] font-medium ${on ? 'text-[#795900]' : 'text-[#817661]'}`}>{Math.round(g.pct * 100)}% of MRP</span>
+                      <span className={`text-[12px] font-medium ${on ? 'text-[#C94A17]' : 'text-[#817661]'}`}>{Math.round(g.pct * 100)}% of MRP</span>
                     </span>
                     <span className="block text-[12px] text-[#4f4633] mt-0.5">{g.desc}</span>
                   </span>
@@ -665,12 +665,12 @@ export default function SellPage() {
               )
             })}
             <button type="button" onClick={() => { setError(''); setDonate(true) }}
-              className={`flex items-start gap-3 p-3 rounded-[1rem] text-left active:scale-[0.99] transition-transform ${donate ? 'bg-[#ffdf9f]' : 'bg-[#f6f3ee]'}`}>
-              <span className={`w-5 h-5 mt-0.5 rounded-full shrink-0 flex items-center justify-center text-[12px] ${donate ? 'bg-[#fbbf24] text-[#6c4f00]' : 'bg-white'}`}>{donate ? '✓' : ''}</span>
+              className={`flex items-start gap-3 p-3 rounded-[1rem] text-left active:scale-[0.99] transition-transform ${donate ? 'bg-[#FFE08A]' : 'bg-[#f6f3ee]'}`}>
+              <span className={`w-5 h-5 mt-0.5 rounded-full shrink-0 flex items-center justify-center text-[12px] ${donate ? 'bg-[#FD6830] text-[#1C1916]' : 'bg-white'}`}>{donate ? '✓' : ''}</span>
               <span className="flex-1">
                 <span className="flex items-center justify-between">
                   <span className="text-[15px] font-semibold">Donate / Free to community</span>
-                  <span className={`text-[12px] font-medium ${donate ? 'text-[#795900]' : 'text-[#817661]'}`}>Free</span>
+                  <span className={`text-[12px] font-medium ${donate ? 'text-[#C94A17]' : 'text-[#817661]'}`}>Free</span>
                 </span>
                 <span className="block text-[12px] text-[#4f4633] mt-0.5">Pass it forward to help local students and juniors</span>
               </span>
@@ -737,7 +737,7 @@ export default function SellPage() {
                 <input type="number" inputMode="numeric" value={form.price}
                   onChange={e => { setPriceTouched(true); update('price', e.target.value) }}
                   placeholder="0"
-                  className="w-full bg-[#f6f3ee] rounded-[1rem] py-3 pl-11 pr-4 text-[28px] leading-[34px] font-bold text-[#1c1c19] outline-none focus:ring-2 focus:ring-[#ffdf9f]" />
+                  className="w-full bg-[#f6f3ee] rounded-[1rem] py-3 pl-11 pr-4 text-[28px] leading-[34px] font-bold text-[#1C1916] outline-none focus:ring-2 focus:ring-[#FFE08A]" />
               </div>
               {suggested > 0 && priceNum > 0 && (
                 <p className="text-[12px] mt-1.5 text-[#4f4633]">
@@ -802,7 +802,7 @@ export default function SellPage() {
           {error && <p className="text-[12px] text-[#ba1a1a] mb-2 text-center">{error}</p>}
           {uploadProgress && <p className="text-[12px] text-[#4f4633] mb-2 text-center">{uploadProgress}</p>}
           <button onClick={submit} disabled={loading}
-            className="w-full h-[52px] rounded-full bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.98] transition-transform">
+            className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.98] transition-transform">
             {loading ? 'Publishing…' : <>{donate ? 'Publish as free' : 'Publish listing'}{!donate && priceNum > 0 && <span className="opacity-70">• ₹{priceNum}</span>}</>}
           </button>
         </div>

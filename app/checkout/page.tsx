@@ -44,7 +44,7 @@ function Thumb({ src, icon }: { src: string; icon: string }) {
           style={{ opacity: state === 'ok' ? 1 : 0, transition: 'opacity 250ms ease' }}
           onLoad={() => setState('ok')} onError={() => setState('bad')} />
       )}
-      {state !== 'ok' && <span className="material-symbols-outlined text-[26px] text-[#795900]/50">{icon}</span>}
+      {state !== 'ok' && <span className="material-symbols-outlined text-[26px] text-[#C94A17]/50">{icon}</span>}
     </div>
   )
 }
@@ -226,7 +226,7 @@ function CheckoutInner() {
           }
         },
         prefill: { name, email: user?.primaryEmailAddress?.emailAddress, contact: phone },
-        theme: { color: '#795900' },
+        theme: { color: '#C94A17' },
         modal: { ondismiss: () => setOrdering(false) },
       }
       const rzp = new (window as any).Razorpay(options)
@@ -235,13 +235,13 @@ function CheckoutInner() {
     setOrdering(false)
   }
 
-  const inputBase = 'w-full px-4 py-3 rounded-2xl bg-[#f6f3ee] text-[14px] text-[#1c1c19] placeholder:text-[#817661] border focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#fbbf24]/20 '
-  const inputOk = 'border-transparent focus:border-[#fbbf24]'
+  const inputBase = 'w-full px-4 py-3 rounded-2xl bg-[#f6f3ee] text-[14px] text-[#1C1916] placeholder:text-[#817661] border focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#FD6830]/20 '
+  const inputOk = 'border-transparent focus:border-[#FD6830]'
   const inputBad = 'border-[#ba1a1a]'
 
-  const page = 'min-h-screen text-[#1c1c19] antialiased font-[\'Plus_Jakarta_Sans\',sans-serif]'
+  const page = 'min-h-screen text-[#1C1916] antialiased font-[\'Plus_Jakarta_Sans\',sans-serif]'
   const pageBg = { background: '#fcf9f4' }
-  const iconBtn = 'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#1c1c19] active:scale-95 transition-transform shrink-0'
+  const iconBtn = 'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#1C1916] active:scale-95 transition-transform shrink-0'
 
   // ── Order confirmed screen ───────────────────────────────────────────────
   if (ordered) {
@@ -255,7 +255,7 @@ function CheckoutInner() {
           <p className="text-[14px] text-[#4f4633] mb-6">
             Your {orderWord} is confirmed. We have opened WhatsApp to send the details to the store.
           </p>
-          <button onClick={() => router.push('/my-orders')} className="w-full h-[52px] bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] rounded-full active:scale-[0.98] transition-transform">Track order</button>
+          <button onClick={() => router.push('/my-orders')} className="w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform">Track order</button>
           <button onClick={() => router.push(backPath)} className={'w-full h-11 mt-2.5 bg-white text-[14px] font-semibold rounded-full active:scale-[0.98] transition-transform ' + SHADOW}>Order another</button>
         </div>
       </div>
@@ -265,13 +265,13 @@ function CheckoutInner() {
   // ── Pay button (used in the phone bar and the desktop card) ─────────────
   const payButton = isSignedIn ? (
     <button onClick={startPayment} disabled={ordering}
-      className="w-full h-[52px] rounded-full bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(251,191,36,0.25)] active:scale-[0.99] transition-transform disabled:opacity-60 disabled:cursor-not-allowed">
+      className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(253,104,48,0.25)] active:scale-[0.99] transition-transform disabled:opacity-60 disabled:cursor-not-allowed">
       <span>{ordering ? 'Opening payment…' : 'Pay securely'}</span>
       {!ordering && <span className="material-symbols-outlined text-[20px]">lock</span>}
     </button>
   ) : (
     <SignInButton mode="modal">
-      <button className="w-full h-[52px] rounded-full bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(251,191,36,0.25)] active:scale-[0.99] transition-transform">
+      <button className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(253,104,48,0.25)] active:scale-[0.99] transition-transform">
         Sign in to pay
       </button>
     </SignInButton>
@@ -279,7 +279,7 @@ function CheckoutInner() {
 
   const itemCount = allItems.length
   const radio = (on: boolean) => on
-    ? <span className="w-5 h-5 rounded-full bg-[#fbbf24] flex items-center justify-center shrink-0"><span className="w-2 h-2 rounded-full bg-white" /></span>
+    ? <span className="w-5 h-5 rounded-full bg-[#FD6830] flex items-center justify-center shrink-0"><span className="w-2 h-2 rounded-full bg-white" /></span>
     : <span className="w-5 h-5 rounded-full bg-[#f0ede9] shrink-0" />
 
 
@@ -291,7 +291,7 @@ function CheckoutInner() {
             <h2 className="text-[20px] font-bold">Items in bag</h2>
             <span className="text-[12px] text-[#817661]">({itemCount} {itemCount === 1 ? 'item' : 'items'})</span>
           </div>
-          <button onClick={() => router.push(backPath)} className="text-[12px] font-semibold text-[#795900] active:opacity-70">Edit</button>
+          <button onClick={() => router.push(backPath)} className="text-[12px] font-semibold text-[#C94A17] active:opacity-70">Edit</button>
         </div>
 
         <div className={listCls}>
@@ -369,10 +369,10 @@ function CheckoutInner() {
                   const on = deliveryMode === o.k
                   return (
                     <button key={o.k} role="radio" aria-checked={on} onClick={() => setDeliveryMode(o.k)}
-                      className={'flex-1 rounded-[1rem] py-2 px-4 text-left active:scale-[0.99] transition-all ' + (on ? 'bg-[#ffdf9f]/60 lg:bg-[#F7CF65]' : 'bg-transparent')}>
+                      className={'flex-1 rounded-[1rem] py-2 px-4 text-left active:scale-[0.99] transition-all ' + (on ? 'bg-[#FFE08A]/60 lg:bg-[#FFE08A]' : 'bg-transparent')}>
                       <div className="flex items-center gap-1 mb-0.5">
-                        <span className={'w-2 h-2 rounded-full shrink-0 ' + (on ? 'bg-[#fbbf24]' : 'bg-[#e5e2dd]')} />
-                        <span className={'text-[15px] font-semibold ' + (on ? 'text-[#1c1c19]' : 'text-[#4f4633]')}>{o.title}</span>
+                        <span className={'w-2 h-2 rounded-full shrink-0 ' + (on ? 'bg-[#FD6830]' : 'bg-[#e5e2dd]')} />
+                        <span className={'text-[15px] font-semibold ' + (on ? 'text-[#1C1916]' : 'text-[#4f4633]')}>{o.title}</span>
                       </div>
                       <p className={'text-[12px] ' + (on ? 'text-[#4f4633]' : 'text-[#817661]')}>{o.sub}</p>
                     </button>
@@ -410,18 +410,18 @@ function CheckoutInner() {
                           const on = addrId === a.id
                           return (
                             <button key={a.id} onClick={() => { setAddrId(a.id); setAddress(fullAddress(a)) }}
-                              className={'w-full rounded-[1rem] p-3 text-left flex items-center justify-between gap-3 active:scale-[0.99] transition-all ' + (on ? 'bg-[#ffdf9f]/60 lg:bg-[#F7CF65]/50' : 'bg-[#f6f3ee]')}>
+                              className={'w-full rounded-[1rem] p-3 text-left flex items-center justify-between gap-3 active:scale-[0.99] transition-all ' + (on ? 'bg-[#FFE08A]/60 lg:bg-[#FFE08A]/50' : 'bg-[#f6f3ee]')}>
                               <div className="min-w-0">
                                 <p className="text-[14px] font-semibold">{a.label}</p>
                                 <p className="text-[12px] text-[#4f4633] leading-snug">{fullAddress(a)}</p>
                               </div>
                               {on
-                                ? <span className="w-5 h-5 rounded-full bg-[#fbbf24] flex items-center justify-center shrink-0"><span className="w-2 h-2 rounded-full bg-white" /></span>
+                                ? <span className="w-5 h-5 rounded-full bg-[#FD6830] flex items-center justify-center shrink-0"><span className="w-2 h-2 rounded-full bg-white" /></span>
                                 : <span className="w-5 h-5 rounded-full bg-[#f0ede9] shrink-0" />}
                             </button>
                           )
                         })}
-                        <button onClick={() => { setAddrId(null); setAddress('') }} className="text-[13px] font-semibold text-[#795900] text-left px-1 active:opacity-70">Use a different address</button>
+                        <button onClick={() => { setAddrId(null); setAddress('') }} className="text-[13px] font-semibold text-[#C94A17] text-left px-1 active:opacity-70">Use a different address</button>
                       </div>
                     )}
                     <textarea value={address} onChange={e => { setAddress(e.target.value); setAddrId(null) }} placeholder="House or flat no., street, sector, city" rows={3} className={inputBase + 'resize-none ' + (touched && !addressOk ? inputBad : inputOk)} />
@@ -450,7 +450,7 @@ function CheckoutInner() {
                 </div>
                 <div role="radiogroup" aria-label="Payment option" className="flex flex-col gap-2">
                   <button role="radio" aria-checked={paymentMode === 'full'} onClick={() => setPaymentMode('full')}
-                    className={'w-full rounded-[1rem] p-4 text-left flex items-center justify-between gap-3 transition-all ' + (paymentMode === 'full' ? 'bg-[#f6f3ee] lg:bg-[#F7CF65]/30 lg:ring-2 lg:ring-[#F7CF65]' : 'bg-white lg:ring-1 lg:ring-stone-200')}>
+                    className={'w-full rounded-[1rem] p-4 text-left flex items-center justify-between gap-3 transition-all ' + (paymentMode === 'full' ? 'bg-[#f6f3ee] lg:bg-[#FFE08A]/30 lg:ring-2 lg:ring-[#FFE08A]' : 'bg-white lg:ring-1 lg:ring-stone-200')}>
                     <div className="min-w-0">
                       <p className="text-[15px] font-semibold">Pay full amount</p>
                       <p className={'text-[12px] ' + (paymentMode === 'full' ? 'text-[#4f4633]' : 'text-[#817661]')}>Nothing left to pay at {handoverWord}.</p>
@@ -461,7 +461,7 @@ function CheckoutInner() {
                     </div>
                   </button>
                   <button role="radio" aria-checked={paymentMode === 'partial'} onClick={() => setPaymentMode('partial')}
-                    className={'w-full rounded-[1rem] p-4 text-left flex items-center justify-between gap-3 transition-all ' + (paymentMode === 'partial' ? 'bg-[#f6f3ee] lg:bg-[#F7CF65]/30 lg:ring-2 lg:ring-[#F7CF65]' : 'bg-white lg:ring-1 lg:ring-stone-200')}>
+                    className={'w-full rounded-[1rem] p-4 text-left flex items-center justify-between gap-3 transition-all ' + (paymentMode === 'partial' ? 'bg-[#f6f3ee] lg:bg-[#FFE08A]/30 lg:ring-2 lg:ring-[#FFE08A]' : 'bg-white lg:ring-1 lg:ring-stone-200')}>
                     <div className="min-w-0">
                       <p className="text-[15px] font-semibold">Pay 30% now</p>
                       <p className={'text-[12px] ' + (paymentMode === 'partial' ? 'text-[#4f4633]' : 'text-[#817661]')}>₹{payLater.toLocaleString('en-IN')} to pay at {handoverWord}.</p>
@@ -485,7 +485,7 @@ function CheckoutInner() {
                 <h2 className="text-[20px] font-bold mb-1">Bill details</h2>
                 <div className="flex justify-between items-center text-[14px] text-[#4f4633]">
                   <span>{isLoose ? 'Items' : hasLoose ? 'Bag' : isMultiKit ? kits.length + ' kits' : 'Kit'} ({itemCount} {itemCount === 1 ? 'item' : 'items'})</span>
-                  <span className="text-[#1c1c19]">₹{kitsSubtotal.toLocaleString('en-IN')}</span>
+                  <span className="text-[#1C1916]">₹{kitsSubtotal.toLocaleString('en-IN')}</span>
                 </div>
                 {siblingDiscount > 0 && (
                   <div className="flex justify-between items-center text-[14px] text-[#2E8B57]">
@@ -496,14 +496,14 @@ function CheckoutInner() {
                 <div className="flex justify-between items-center text-[14px] text-[#4f4633]">
                   <span>{deliveryMode === 'delivery' ? 'Home delivery' : 'Store pickup'}</span>
                   {deliveryFee > 0
-                    ? <span className="text-[#1c1c19]">₹{deliveryFee}</span>
+                    ? <span className="text-[#1C1916]">₹{deliveryFee}</span>
                     : <span className="text-[#2E8B57] font-semibold">Free</span>}
                 </div>
                 <div className="h-px bg-[#e5e2dd] my-1" />
                 <div className="flex justify-between items-center gap-3">
                   <div>
                     <span className="text-[20px] font-bold">{paymentMode === 'full' ? 'To pay' : 'To pay now'}</span>
-                    {siblingDiscount > 0 && <p className="text-[12px] font-semibold text-[#795900]">You saved ₹{siblingDiscount.toLocaleString('en-IN')} on this order</p>}
+                    {siblingDiscount > 0 && <p className="text-[12px] font-semibold text-[#C94A17]">You saved ₹{siblingDiscount.toLocaleString('en-IN')} on this order</p>}
                     {paymentMode === 'partial' && <p className="text-[12px] text-[#4f4633]">₹{payLater.toLocaleString('en-IN')} at {handoverWord}</p>}
                   </div>
                   <span className="text-[28px] leading-[34px] font-bold tracking-[-0.02em]">₹{payNow.toLocaleString('en-IN')}</span>
@@ -519,7 +519,7 @@ function CheckoutInner() {
             </p>
             <div className="flex items-center justify-center gap-1 text-center text-[#4f4633]">
               <span className="material-symbols-outlined text-[16px] text-[#817661]">storefront</span>
-              <p className="text-[12px]">Fulfilled with care by <span className="font-semibold text-[#1c1c19]">Bedi Book Store</span>, Sec 40-C</p>
+              <p className="text-[12px]">Fulfilled with care by <span className="font-semibold text-[#1C1916]">Bedi Book Store</span>, Sec 40-C</p>
             </div>
           </aside>
         </div>

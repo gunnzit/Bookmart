@@ -16,7 +16,7 @@ const CAT: Record<string, string> = { book: 'Book', notebook: 'Notebook', statio
 const Field: React.FC<{ en: string; hi: string; value: string; onChange: (v: string) => void; type?: string; inputMode?: 'numeric' | 'decimal' | 'text' }> = ({ en, hi, value, onChange, type = 'text', inputMode }) => (
   <label className="flex flex-col gap-1.5">
     <span className="text-[14px] font-bold text-[#4f4633]">{en}</span>
-    <input type={type} inputMode={inputMode} value={value} onChange={e => onChange(e.target.value)} className="h-12 rounded-[18px] bg-[#f6f3ee] px-4 text-[16px] font-semibold outline-none focus:ring-2 focus:ring-[#fbbf24]" />
+    <input type={type} inputMode={inputMode} value={value} onChange={e => onChange(e.target.value)} className="h-12 rounded-[18px] bg-[#f6f3ee] px-4 text-[16px] font-semibold outline-none focus:ring-2 focus:ring-[#FD6830]" />
   </label>
 )
 
@@ -37,7 +37,7 @@ export default function CheckBill() {
     })
   }, [id])
 
-  if (!bill) return <Page title="Check the bill" hi="" back="/stock">{msg ? <p className="text-[15px] text-[#c2410c]">{msg.text}</p> : <p className="text-[15px] text-[#4f4633]">Loading…</p>}</Page>
+  if (!bill) return <Page title="Check the bill" hi="" back="/stock">{msg ? <p className="text-[15px] text-[#C94A17]">{msg.text}</p> : <p className="text-[15px] text-[#4f4633]">Loading…</p>}</Page>
 
   const added = bill.status === 'added'
   const set = (patch: Partial<Bill>) => setBill({ ...bill, ...patch })
@@ -87,7 +87,7 @@ export default function CheckBill() {
           <BigButton onClick={addToStock} disabled={!!busy}><span className="material-symbols-outlined text-[24px]">check_circle</span><Bi en="Add to stock" hi="" size={22} hiSize={17} /></BigButton>
           <div className="flex gap-2">
             <button onClick={saveOnly} disabled={!!busy} className="flex-1 h-12 rounded-[18px] bg-[#f0ede9] text-[14px] font-bold">Save for later</button>
-            <button onClick={remove} disabled={!!busy} className="h-12 px-5 rounded-[18px] text-[14px] font-bold text-[#c2410c]">Delete</button>
+            <button onClick={remove} disabled={!!busy} className="h-12 px-5 rounded-[18px] text-[14px] font-bold text-[#C94A17]">Delete</button>
           </div>
         </div>
       )}>
@@ -95,11 +95,11 @@ export default function CheckBill() {
       {zoom && (
         <button onClick={() => setZoom(null)} className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-2" aria-label="Close photo">
           <img src={zoom} alt="Bill" className="max-w-full max-h-full object-contain" />
-          <span className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white text-[#1c1c19] flex items-center justify-center"><span className="material-symbols-outlined text-[24px]">close</span></span>
+          <span className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white text-[#1C1916] flex items-center justify-center"><span className="material-symbols-outlined text-[24px]">close</span></span>
         </button>
       )}
 
-      {msg && <p className={'text-[15px] font-bold rounded-2xl px-4 py-3 ' + (msg.tone === 'ok' ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#ffedd5] text-[#c2410c]')}>{msg.text}</p>}
+      {msg && <p className={'text-[15px] font-bold rounded-2xl px-4 py-3 ' + (msg.tone === 'ok' ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#ffedd5] text-[#C94A17]')}>{msg.text}</p>}
 
       {/* Bill photos */}
       {photos.length > 0 && (
@@ -116,9 +116,9 @@ export default function CheckBill() {
       {!added && (
         <Card className="bg-[#fff8e6]">
           <Bi en={bill.readError ? (bill.readError === 'reader_busy' ? 'The reader was busy. Tap “Try reading again”, or type the items.' : 'We could not read this bill. Try again, or type the items.') : 'We read this bill. Please check each line.'} hi="" size={18} />
-          {unsureCount > 0 && <p className="mt-2 text-[14px] font-bold text-[#c2410c]">{unsureCount} line{unsureCount > 1 ? 's' : ''} need checking (orange)</p>}
+          {unsureCount > 0 && <p className="mt-2 text-[14px] font-bold text-[#C94A17]">{unsureCount} line{unsureCount > 1 ? 's' : ''} need checking (orange)</p>}
           {photos.length > 0 && (
-            <button onClick={readAgain} disabled={!!busy} className="mt-3 h-12 px-5 rounded-full bg-[#1c1c19] text-white text-[15px] font-bold flex items-center gap-2 active:scale-95">
+            <button onClick={readAgain} disabled={!!busy} className="mt-3 h-12 px-5 rounded-full bg-[#1C1916] text-white text-[15px] font-bold flex items-center gap-2 active:scale-95">
               <span className="material-symbols-outlined text-[20px]">refresh</span>{bill.readError ? 'Try reading again' : 'Read again'}
             </button>
           )}
@@ -168,12 +168,12 @@ export default function CheckBill() {
                 </div>
                 <div className="flex gap-2 flex-wrap">
                   {Object.entries(CAT).map(([k, label]) => (
-                    <button key={k} onClick={() => setLine(i, { category: k })} className={'h-12 px-4 rounded-full text-[14px] font-bold ' + (l.category === k ? 'bg-[#1c1c19] text-white' : 'bg-[#f0ede9]')}>{label}</button>
+                    <button key={k} onClick={() => setLine(i, { category: k })} className={'h-12 px-4 rounded-full text-[14px] font-bold ' + (l.category === k ? 'bg-[#1C1916] text-white' : 'bg-[#f0ede9]')}>{label}</button>
                   ))}
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={() => { setLine(i, { unsure: false }); setEdit(null) }} className="flex-1 h-12 rounded-[18px] bg-[#fbbf24] text-[#6c4f00] text-[15px] font-extrabold">Done</button>
-                  <button onClick={() => { set({ lines: bill.lines.filter((_, k) => k !== i) }); setEdit(null) }} className="h-12 px-4 rounded-[18px] text-[14px] font-bold text-[#c2410c]">Remove</button>
+                  <button onClick={() => { setLine(i, { unsure: false }); setEdit(null) }} className="flex-1 h-12 rounded-[18px] bg-[#FD6830] text-[#1C1916] text-[15px] font-extrabold">Done</button>
+                  <button onClick={() => { set({ lines: bill.lines.filter((_, k) => k !== i) }); setEdit(null) }} className="h-12 px-4 rounded-[18px] text-[14px] font-bold text-[#C94A17]">Remove</button>
                 </div>
               </div>
             ) : (
@@ -181,9 +181,9 @@ export default function CheckBill() {
                 <div className="flex-1 min-w-0">
                   <p className="text-[16px] font-bold leading-snug">{l.name}</p>
                   <p className="text-[14px] text-[#4f4633] mt-1">
-                    Qty <b className="text-[#1c1c19] text-[17px]">{l.qty}</b> · Rate {rupees(l.unitPrice)}{l.mrp != null ? ' · MRP ' + rupees(l.mrp) : ''}
+                    Qty <b className="text-[#1C1916] text-[17px]">{l.qty}</b> · Rate {rupees(l.unitPrice)}{l.mrp != null ? ' · MRP ' + rupees(l.mrp) : ''}
                   </p>
-                  {l.unsure && !added && <p className="text-[14px] font-bold text-[#c2410c] mt-1">Please check: not clear</p>}
+                  {l.unsure && !added && <p className="text-[14px] font-bold text-[#C94A17] mt-1">Please check: not clear</p>}
                 </div>
                 <div className="flex flex-col items-end gap-2 shrink-0">
                   <span className="text-[16px] font-extrabold">{rupees(l.amount ?? (l.unitPrice != null ? l.unitPrice * l.qty : null))}</span>
@@ -194,7 +194,7 @@ export default function CheckBill() {
           </div>
         ))}
         {!added && (
-          <button onClick={() => { set({ lines: [...bill.lines, { name: '', qty: 1, unitPrice: null, mrp: null, gstRate: null, hsn: null, amount: null, category: 'book', unsure: false }] }); setEdit(bill.lines.length) }} className="h-12 rounded-[22px] border-2 border-dashed border-[#d6cfc2] text-[15px] font-bold text-[#795900]">
+          <button onClick={() => { set({ lines: [...bill.lines, { name: '', qty: 1, unitPrice: null, mrp: null, gstRate: null, hsn: null, amount: null, category: 'book', unsure: false }] }); setEdit(bill.lines.length) }} className="h-12 rounded-[22px] border-2 border-dashed border-[#d6cfc2] text-[15px] font-bold text-[#C94A17]">
             + Add a missing item
           </button>
         )}

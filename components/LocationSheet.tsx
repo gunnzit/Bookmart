@@ -71,7 +71,7 @@ const CSS = `
 }
 `
 
-const fieldCls = 'w-full px-4 py-2.5 rounded-2xl bg-white text-[13px] text-stone-900 placeholder:text-stone-400 border border-stone-200 focus:outline-none focus:border-[#F7CF65] focus:ring-2 focus:ring-[#F7CF65]'
+const fieldCls = 'w-full px-4 py-2.5 rounded-2xl bg-white text-[13px] text-stone-900 placeholder:text-stone-400 border border-stone-200 focus:outline-none focus:border-[#FFE08A] focus:ring-2 focus:ring-[#FFE08A]'
 
 export default function LocationSheet({ open, onClose, place, onSelect }: {
   open: boolean
@@ -203,7 +203,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
         <div className="px-4 pt-2 md:pt-5 pb-3 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <i className="wrls-pin fa-solid fa-location-dot text-[#EA580C] text-[20px]" />
+              <i className="wrls-pin fa-solid fa-location-dot text-[#C94A17] text-[20px]" />
               <h2 className="text-stone-900 font-extrabold text-lg tracking-tight truncate">Select Delivery Location</h2>
             </div>
             <p className="text-stone-500 text-xs mt-1 leading-snug">Pick where your orders are delivered, or collect them free from our store</p>
@@ -217,7 +217,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
 
           {/* Search */}
           <div className="relative wrls-pop" style={delay(0)}>
-            <div className="w-full bg-[#f6f3ee] rounded-full px-3.5 py-2.5 flex items-center gap-2.5 shadow-sm focus-within:bg-white focus-within:ring-2 focus-within:ring-[#F7CF65] transition-all">
+            <div className="w-full bg-[#f6f3ee] rounded-full px-3.5 py-2.5 flex items-center gap-2.5 shadow-sm focus-within:bg-white focus-within:ring-2 focus-within:ring-[#FFE08A] transition-all">
               <i className="fa-solid fa-magnifying-glass text-stone-400 text-[13px] shrink-0" />
               <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search sector, society or area…" type="text" aria-label="Search sector or area" className="w-full bg-transparent border-0 p-0 text-stone-900 text-xs placeholder:text-stone-400 focus:ring-0 focus:outline-none" />
               {query && (
@@ -230,7 +230,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
               <div className="wrls-drop absolute z-10 left-0 right-0 top-12 bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
                 {matches.map(m => (
                   <button type="button" key={m} onClick={() => isSignedIn ? chooseArea(m) : undefined} className="w-full flex items-center gap-2.5 px-4 py-3 text-left border-b border-stone-100 last:border-0 active:bg-[#f6f3ee]">
-                    <i className="fa-solid fa-location-dot text-[13px] text-[#EA580C]" />
+                    <i className="fa-solid fa-location-dot text-[13px] text-[#C94A17]" />
                     <span className="text-xs font-semibold text-stone-900">{m}</span>
                   </button>
                 ))}
@@ -247,7 +247,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
             className={'wrls-pop wrls-card w-full p-3 rounded-2xl flex items-center justify-between text-left border ' + (pickupOn ? 'bg-[#FEEBC8]/50 border-amber-300 shadow-sm' : 'bg-[#FEEBC8]/60 hover:bg-[#FEEBC8] border-amber-100')}
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-full bg-[#F7CF65] text-stone-900 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-[#FFE08A] text-stone-900 flex items-center justify-center shrink-0 shadow-sm">
                 <i className="fa-solid fa-store text-[15px]" />
               </div>
               <div className="min-w-0">
@@ -258,8 +258,8 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
               </div>
             </div>
             {pickupOn
-              ? <span className="wrls-tick w-5 h-5 rounded-full bg-[#EA580C] flex items-center justify-center text-white shrink-0 ml-2"><i className="fa-solid fa-check text-[10px]" /></span>
-              : <span className="ml-2 text-[10px] font-bold uppercase tracking-wider text-[#795900] bg-[#ffdf9f] px-2 py-0.5 rounded-full shrink-0">Free</span>}
+              ? <span className="wrls-tick w-5 h-5 rounded-full bg-[#C94A17] flex items-center justify-center text-white shrink-0 ml-2"><i className="fa-solid fa-check text-[10px]" /></span>
+              : <span className="ml-2 text-[10px] font-bold uppercase tracking-wider text-[#C94A17] bg-[#FFE08A] px-2 py-0.5 rounded-full shrink-0">Free</span>}
           </button>
 
           {/* Quick sectors */}
@@ -268,7 +268,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
               <span className="text-stone-500 font-semibold text-xs uppercase tracking-wider mb-2">Quick sectors</span>
               <div className="flex items-center gap-2 overflow-x-auto py-0.5" style={{ scrollbarWidth: 'none' }}>
                 {QUICK_SECTORS.map(q => (
-                  <button type="button" key={q} onClick={() => chooseArea(q)} className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#f0ede9] text-stone-800 hover:bg-[#F7CF65] shrink-0 active:scale-95 transition-all">{q.split(',')[0]}</button>
+                  <button type="button" key={q} onClick={() => chooseArea(q)} className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#f0ede9] text-stone-800 hover:bg-[#FFE08A] shrink-0 active:scale-95 transition-all">{q.split(',')[0]}</button>
                 ))}
               </div>
             </div>
@@ -308,14 +308,14 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
                   >
                     <div className="flex items-start justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={'font-bold text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1 uppercase ' + (on ? 'bg-[#F7CF65] text-stone-900' : 'bg-[#e5e2dd] text-stone-800 font-semibold')}>
+                        <span className={'font-bold text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1 uppercase ' + (on ? 'bg-[#FFE08A] text-stone-900' : 'bg-[#e5e2dd] text-stone-800 font-semibold')}>
                           <i className={'fa-solid ' + (LABEL_ICON[a.label] || 'fa-location-dot') + ' text-[11px]'} />{a.label}
                         </span>
                         {on && <span className="bg-stone-900 text-amber-300 font-semibold text-xs px-2 py-0.5 rounded-full flex items-center gap-1"><i className="fa-solid fa-check text-[9px]" />SELECTED</span>}
                       </div>
                       {on
-                        ? <span className="wrls-tick w-5 h-5 rounded-full bg-[#EA580C] flex items-center justify-center text-white shadow-sm shrink-0"><i className="fa-solid fa-check text-[10px]" /></span>
-                        : <button type="button" onClick={e => { e.stopPropagation(); pick({ kind: 'address', ...a }) }} className="font-semibold text-xs bg-[#e5e2dd] text-stone-800 px-3 py-1 rounded-full hover:bg-[#F7CF65] hover:text-stone-900 active:scale-95 transition-all shrink-0">Deliver Here</button>}
+                        ? <span className="wrls-tick w-5 h-5 rounded-full bg-[#C94A17] flex items-center justify-center text-white shadow-sm shrink-0"><i className="fa-solid fa-check text-[10px]" /></span>
+                        : <button type="button" onClick={e => { e.stopPropagation(); pick({ kind: 'address', ...a }) }} className="font-semibold text-xs bg-[#e5e2dd] text-stone-800 px-3 py-1 rounded-full hover:bg-[#FFE08A] hover:text-stone-900 active:scale-95 transition-all shrink-0">Deliver Here</button>}
                     </div>
                     <p className="text-stone-900 font-bold text-sm leading-snug">{a.line1}</p>
                     <p className="text-stone-500 text-xs mt-0.5">{a.area}{a.pin ? ' - ' + a.pin : ''}</p>
@@ -334,7 +334,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
               <h3 className="text-sm font-bold text-stone-900">New address</h3>
               <div className="flex flex-wrap gap-1.5">
                 {LABELS.map(l => (
-                  <button type="button" key={l} onClick={() => setForm(f => ({ ...f, label: l }))} className={'px-3 py-1.5 rounded-full text-xs active:scale-95 transition-all ' + (form.label === l ? 'bg-[#F7CF65] text-stone-900 font-bold shadow-sm' : 'bg-white border border-stone-200 text-stone-600 font-semibold')}>{l}</button>
+                  <button type="button" key={l} onClick={() => setForm(f => ({ ...f, label: l }))} className={'px-3 py-1.5 rounded-full text-xs active:scale-95 transition-all ' + (form.label === l ? 'bg-[#FFE08A] text-stone-900 font-bold shadow-sm' : 'bg-white border border-stone-200 text-stone-600 font-semibold')}>{l}</button>
                 ))}
               </div>
               <div>
@@ -346,7 +346,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
                 {form.area ? (
                   <div className="flex items-center justify-between bg-white rounded-2xl px-4 py-2.5 border border-emerald-600">
                     <span className="text-[13px] text-stone-900">{form.area}</span>
-                    <button type="button" onClick={() => setForm(f => ({ ...f, area: '' }))} className="text-xs text-[#795900] font-bold">Change</button>
+                    <button type="button" onClick={() => setForm(f => ({ ...f, area: '' }))} className="text-xs text-[#C94A17] font-bold">Change</button>
                   </div>
                 ) : (
                   <p className="text-xs text-stone-500">Search your sector in the box at the top, or tap a quick sector.</p>
@@ -358,7 +358,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
               </div>
               {err && <p className="text-xs text-red-600 font-semibold">{err}</p>}
               <div className="flex gap-2.5">
-                <button type="button" onClick={save} disabled={saving} className="wrls-btn flex-1 bg-[#fbbf24] text-stone-900 text-sm font-bold py-3 rounded-full shadow-sm active:scale-95 transition-transform disabled:opacity-60">{saving ? 'Saving…' : 'Save address'}</button>
+                <button type="button" onClick={save} disabled={saving} className="wrls-btn flex-1 bg-[#FD6830] text-stone-900 text-sm font-bold py-3 rounded-full shadow-sm active:scale-95 transition-transform disabled:opacity-60">{saving ? 'Saving…' : 'Save address'}</button>
                 <button type="button" onClick={() => { setAdding(false); setErr('') }} className="flex-1 bg-white text-stone-900 text-sm font-semibold py-3 rounded-full border border-stone-200 active:scale-95 transition-transform">Cancel</button>
               </div>
             </div>
@@ -368,7 +368,7 @@ export default function LocationSheet({ open, onClose, place, onSelect }: {
           {isSignedIn && !adding && (
             saved.length < 3 ? (
               <button type="button" onClick={() => { setAdding(true); setErr('') }} style={delay(3 + saved.length)} className="wrls-pop wrls-btn w-full bg-stone-900 hover:bg-black text-amber-300 py-3.5 px-4 rounded-full font-bold text-sm flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
-                <i className="fa-solid fa-circle-plus text-[#F7CF65] text-lg" />
+                <i className="fa-solid fa-circle-plus text-[#FFE08A] text-lg" />
                 <span>Add New Delivery Address</span>
               </button>
             ) : (

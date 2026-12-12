@@ -19,7 +19,7 @@ const STEPS = ['confirmed', 'assembling', 'ready', 'delivered']
 function statusInfo(status: string, mode: string) {
   const pickup = mode !== 'delivery'
   const map: Record<string, { label: string; desc: string; tone: string }> = {
-    confirmed: { label: 'Order confirmed', desc: 'We have received your order and payment.', tone: 'bg-[#ffdf9f] text-[#795900]' },
+    confirmed: { label: 'Order confirmed', desc: 'We have received your order and payment.', tone: 'bg-[#FFE08A] text-[#C94A17]' },
     assembling: { label: 'Being assembled', desc: 'Your order is being put together at the store.', tone: 'bg-[#FFF1D1] text-[#9A6B00]' },
     ready: {
       label: pickup ? 'Ready for pickup' : 'Ready',
@@ -117,12 +117,12 @@ export default function MyOrdersPage() {
     : tab === 'past' ? orders.filter(o => PAST.includes(o.status))
     : tab === 'chats' ? [] : orders
 
-  const pageCls = "min-h-screen text-[#1c1c19] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
+  const pageCls = "min-h-screen text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
   const pageStyle = { background: '#fcf9f4' }
   const iconBtn = 'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center text-[#4f4633] active:scale-95 transition-transform shrink-0'
-  const chip = (on: boolean) => 'shrink-0 px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (on ? 'bg-[#fbbf24] text-[#6c4f00] font-semibold shadow-[0_4px_14px_rgba(251,191,36,0.3)]' : 'bg-white text-[#1c1c19] font-medium ' + SHADOW)
+  const chip = (on: boolean) => 'shrink-0 px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (on ? 'bg-[#FD6830] text-[#1C1916] font-semibold shadow-[0_4px_14px_rgba(253,104,48,0.3)]' : 'bg-white text-[#1C1916] font-medium ' + SHADOW)
   const secondaryBtn = 'h-11 px-3 rounded-full bg-white text-[14px] font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition-transform ' + SHADOW
-  const mainBtn = 'w-full h-[52px] bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
 
   const helpCard = (
     <section className={'bg-white rounded-[2rem] p-[18px] flex flex-col gap-3 ' + SHADOW}>
@@ -140,7 +140,7 @@ export default function MyOrdersPage() {
   if (!isLoaded) {
     return (
       <div className={pageCls + ' flex items-center justify-center'} style={pageStyle}>
-        <span className="material-symbols-outlined text-[32px] text-[#795900] animate-spin">progress_activity</span>
+        <span className="material-symbols-outlined text-[32px] text-[#C94A17] animate-spin">progress_activity</span>
       </div>
     )
   }
@@ -236,7 +236,7 @@ export default function MyOrdersPage() {
                       {/* Summary */}
                       <button onClick={() => setExpandedId(open ? null : order.id)} className="flex items-center gap-4 text-left">
                         <div className="w-16 h-20 rounded-[1rem] bg-[#f0ede9] flex items-center justify-center shrink-0">
-                          <span className="material-symbols-outlined text-[28px] text-[#795900]/60">{isLoose ? 'edit_note' : 'backpack'}</span>
+                          <span className="material-symbols-outlined text-[28px] text-[#C94A17]/60">{isLoose ? 'edit_note' : 'backpack'}</span>
                         </div>
                         <div className="flex flex-col flex-1 min-w-0">
                           <span className="text-[15px] font-semibold truncate">{title}</span>
@@ -267,11 +267,11 @@ export default function MyOrdersPage() {
                               const current = i === stepIdx
                               return (
                                 <div key={step} className="flex-1 flex flex-col items-center text-center relative">
-                                  {i > 0 && <div className={'absolute right-1/2 left-[-50%] top-3 h-0.5 ' + (i <= stepIdx ? 'bg-[#fbbf24]' : 'bg-[#e5e2dd]')} />}
-                                  <div className={'w-6 h-6 rounded-full flex items-center justify-center z-10 ' + (done ? 'bg-[#fbbf24] text-[#6c4f00]' : 'bg-white text-[#817661]') + (current && !delivered ? ' ring-4 ring-[#fbbf24]/20' : '')}>
+                                  {i > 0 && <div className={'absolute right-1/2 left-[-50%] top-3 h-0.5 ' + (i <= stepIdx ? 'bg-[#FD6830]' : 'bg-[#e5e2dd]')} />}
+                                  <div className={'w-6 h-6 rounded-full flex items-center justify-center z-10 ' + (done ? 'bg-[#FD6830] text-[#1C1916]' : 'bg-white text-[#817661]') + (current && !delivered ? ' ring-4 ring-[#FD6830]/20' : '')}>
                                     <span className="material-symbols-outlined text-[14px]">{done ? 'check' : 'more_horiz'}</span>
                                   </div>
-                                  <span className={'text-[11px] mt-1 ' + (current ? 'text-[#795900] font-semibold' : 'text-[#4f4633]')}>{stepLabel(step, order.deliveryMode)}</span>
+                                  <span className={'text-[11px] mt-1 ' + (current ? 'text-[#C94A17] font-semibold' : 'text-[#4f4633]')}>{stepLabel(step, order.deliveryMode)}</span>
                                 </div>
                               )
                             })}
@@ -345,7 +345,7 @@ export default function MyOrdersPage() {
                             <p className="text-[13px] font-semibold">Finished with these books?</p>
                             <p className="text-[12px] text-[#4f4633]">Juniors are looking for them.</p>
                           </div>
-                          <button onClick={() => router.push('/sell')} className="h-9 px-4 rounded-full bg-white text-[13px] font-semibold text-[#795900] shrink-0 active:scale-95 transition-transform shadow-[0_6px_20px_rgba(28,28,25,0.08)]">Sell them</button>
+                          <button onClick={() => router.push('/sell')} className="h-9 px-4 rounded-full bg-white text-[13px] font-semibold text-[#C94A17] shrink-0 active:scale-95 transition-transform shadow-[0_6px_20px_rgba(28,28,25,0.08)]">Sell them</button>
                         </div>
                       )}
                     </article>

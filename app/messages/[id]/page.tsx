@@ -9,8 +9,8 @@ import { DesktopConversationPane } from '@/components/ConversationList'
 type Msg = { id: string; senderId: string; body: string; createdAt: string; pending?: boolean; failed?: boolean }
 
 const SHADOW = 'shadow-[0_6px_20px_rgba(28,28,25,0.08)]'
-const BUBBLE_MINE = 'bg-[#fbbf24] text-[#261a00] rounded-[2rem] rounded-br-[6px] shadow-[0_4px_14px_rgba(28,28,25,0.06)]'
-const BUBBLE_THEIRS = 'bg-white text-[#1c1c19] rounded-[2rem] rounded-bl-[6px] shadow-[0_6px_20px_rgba(28,28,25,0.07)]'
+const BUBBLE_MINE = 'bg-[#FD6830] text-[#261a00] rounded-[2rem] rounded-br-[6px] shadow-[0_4px_14px_rgba(28,28,25,0.06)]'
+const BUBBLE_THEIRS = 'bg-white text-[#1C1916] rounded-[2rem] rounded-bl-[6px] shadow-[0_6px_20px_rgba(28,28,25,0.07)]'
 
 function mergeMsgs(prev: Msg[], incoming: Msg[]): Msg[] {
   const map = new Map<string, Msg>()
@@ -164,9 +164,9 @@ export default function ChatPage() {
     setOfferOpen(false)
   }
 
-  const pageCls = "text-[#1c1c19] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
+  const pageCls = "text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
   const pageStyle = { background: '#fcf9f4' }
-  const mainBtn = 'w-full h-[52px] bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
 
   if (status !== 'ready') {
     return (
@@ -265,7 +265,7 @@ export default function ChatPage() {
 
       {/* Make an offer sheet */}
       {offerOpen && (
-        <div className="fixed inset-0 z-[400] bg-[#1c1c19]/40 flex items-end md:items-center justify-center" onClick={() => setOfferOpen(false)}>
+        <div className="fixed inset-0 z-[400] bg-[#1C1916]/40 flex items-end md:items-center justify-center" onClick={() => setOfferOpen(false)}>
           <div className="bg-white rounded-t-[2rem] md:rounded-[2rem] px-5 pt-3 w-full max-w-lg shadow-[0_-10px_35px_rgba(28,28,25,0.18)] flex flex-col gap-4" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 20px)' }} onClick={e => e.stopPropagation()}>
             <div className="w-10 h-1 bg-[#e5e2dd] rounded-full mx-auto" />
             <div className="flex items-start justify-between gap-3">
@@ -279,17 +279,17 @@ export default function ChatPage() {
             </div>
             <div className="bg-[#f0ede9] rounded-[2rem] p-4 flex flex-col items-center text-center gap-1">
               <span className="text-[12px] text-[#817661]">Your price</span>
-              <div className="flex items-center justify-center gap-1 text-[#795900]">
+              <div className="flex items-center justify-center gap-1 text-[#C94A17]">
                 <span className="text-[28px] font-bold">₹</span>
                 <input value={offer} onChange={e => { setOffer(e.target.value.replace(/\D/g, '').slice(0, 6)); setOfferError('') }} inputMode="numeric"
-                  className="w-28 text-center text-[28px] font-bold bg-transparent text-[#795900] focus:outline-none" aria-label="Offer price" />
+                  className="w-28 text-center text-[28px] font-bold bg-transparent text-[#C94A17] focus:outline-none" aria-label="Offer price" />
               </div>
             </div>
             {offerError && <p className="text-[12px] text-[#ba1a1a] -mt-2">{offerError}</p>}
             <div className="flex items-center gap-2">
               {presets.map(p => (
                 <button key={p.pct} type="button" onClick={() => { setOffer(String(p.val)); setOfferError('') }}
-                  className={'flex-1 py-2.5 rounded-full text-[14px] font-semibold active:scale-95 transition-transform ' + (String(p.val) === offer ? 'bg-[#ffdf9f] text-[#795900]' : 'bg-[#f6f3ee] text-[#1c1c19]')}>
+                  className={'flex-1 py-2.5 rounded-full text-[14px] font-semibold active:scale-95 transition-transform ' + (String(p.val) === offer ? 'bg-[#FFE08A] text-[#C94A17]' : 'bg-[#f6f3ee] text-[#1C1916]')}>
                   ₹{p.val} <span className="text-[12px] font-normal text-[#817661]">({p.pct}%)</span>
                 </button>
               ))}
@@ -316,7 +316,7 @@ export default function ChatPage() {
             <button aria-label="More" onClick={() => setMenuOpen(o => !o)} className={'w-10 h-10 rounded-full bg-[#f0ede9] flex items-center justify-center active:scale-95 transition-transform'}>
               <span className="material-symbols-outlined text-[20px]">more_vert</span>
             </button>
-            <div className="w-8 h-8 rounded-full bg-[#fbbf24] text-[#6c4f00] flex items-center justify-center ml-1 text-[14px] font-semibold">{initial}</div>
+            <div className="w-8 h-8 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center ml-1 text-[14px] font-semibold">{initial}</div>
             {menuOpen && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setMenuOpen(false)} />
@@ -340,7 +340,7 @@ export default function ChatPage() {
                 <div className="relative w-12 h-14 rounded-[10px] overflow-hidden bg-[#f0ede9] shrink-0 flex items-center justify-center">
                   {img
                     ? <img src={img} alt="" className={'w-full h-full object-cover ' + (sold ? 'opacity-50' : '')} />
-                    : <span className="material-symbols-outlined text-[22px] text-[#795900]/50">menu_book</span>}
+                    : <span className="material-symbols-outlined text-[22px] text-[#C94A17]/50">menu_book</span>}
                   {sold && <span className="absolute inset-0 flex items-center justify-center text-[11px] font-semibold bg-white/40">Sold</span>}
                 </div>
                 <div className="flex-1 min-w-0 flex flex-col justify-between h-14 py-0.5">
@@ -349,7 +349,7 @@ export default function ChatPage() {
                       <h2 className="text-[15px] font-semibold leading-tight truncate">{l?.title}</h2>
                       <span className="text-[12px] text-[#817661] block mt-0.5 truncate">{l?.subtitle || l?.category || ''}</span>
                     </div>
-                    <button onClick={() => router.push('/listing/' + l.id)} className="text-[#795900] text-[12px] flex items-center font-semibold active:scale-95 transition-transform shrink-0 pt-0.5 whitespace-nowrap">
+                    <button onClick={() => router.push('/listing/' + l.id)} className="text-[#C94A17] text-[12px] flex items-center font-semibold active:scale-95 transition-transform shrink-0 pt-0.5 whitespace-nowrap">
                       View listing<span className="material-symbols-outlined text-[15px] ml-0.5">chevron_right</span>
                     </button>
                   </div>
@@ -365,20 +365,20 @@ export default function ChatPage() {
                   <span>{sold ? (info.isBuyer ? 'This book has been sold' : 'You marked this as sold') : 'Available'}</span>
                 </div>
                 {canOffer && (
-                  <button onClick={openOffer} className="bg-[#f6f3ee] text-[#795900] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform shadow-[0_2px_8px_rgba(28,28,25,0.06)]">
+                  <button onClick={openOffer} className="bg-[#f6f3ee] text-[#C94A17] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform shadow-[0_2px_8px_rgba(28,28,25,0.06)]">
                     <span className="material-symbols-outlined text-[16px]">local_offer</span><span>Make an offer</span>
                   </button>
                 )}
                 {sold && info.isBuyer && (
-                  <button onClick={() => router.push('/marketplace')} className="text-[#795900] text-[13px] font-semibold active:opacity-70">Find similar</button>
+                  <button onClick={() => router.push('/marketplace')} className="text-[#C94A17] text-[13px] font-semibold active:opacity-70">Find similar</button>
                 )}
                 {!info.isBuyer && !sold && (!l?.status || l.status === 'active') && (
-                  <button onClick={() => toggleSold(true)} disabled={soldBusy} className="bg-[#f6f3ee] text-[#795900] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform disabled:opacity-60 shadow-[0_2px_8px_rgba(28,28,25,0.06)]">
+                  <button onClick={() => toggleSold(true)} disabled={soldBusy} className="bg-[#f6f3ee] text-[#C94A17] px-3 py-1.5 rounded-full text-[13px] font-semibold flex items-center gap-1 active:scale-95 transition-transform disabled:opacity-60 shadow-[0_2px_8px_rgba(28,28,25,0.06)]">
                     <span className="material-symbols-outlined text-[16px]">sell</span><span>{soldBusy ? 'Saving…' : 'Mark as sold'}</span>
                   </button>
                 )}
                 {!info.isBuyer && sold && (
-                  <button onClick={() => toggleSold(false)} disabled={soldBusy} className="text-[#795900] text-[13px] font-semibold active:opacity-70 disabled:opacity-60">{soldBusy ? 'Saving…' : 'Mark available'}</button>
+                  <button onClick={() => toggleSold(false)} disabled={soldBusy} className="text-[#C94A17] text-[13px] font-semibold active:opacity-70 disabled:opacity-60">{soldBusy ? 'Saving…' : 'Mark available'}</button>
                 )}
               </div>
             </div>
@@ -387,7 +387,7 @@ export default function ChatPage() {
           {/* Safety note */}
           <div className="px-5 my-1">
             <div className="bg-[#f6f3ee]/80 rounded-full px-4 py-2 flex items-center justify-center gap-2 text-center shadow-[0_2px_10px_rgba(28,28,25,0.04)]">
-              <span className="material-symbols-outlined text-[#795900] text-[17px] shrink-0">verified_user</span>
+              <span className="material-symbols-outlined text-[#C94A17] text-[17px] shrink-0">verified_user</span>
               <p className="text-[12px] text-[#4f4633]">Meet in daylight at school gates or market hubs · Never share OTPs</p>
             </div>
           </div>
@@ -419,12 +419,12 @@ export default function ChatPage() {
                         <div className="bg-gradient-to-br from-white to-[#f6f3ee] rounded-[2rem] rounded-br-[6px] p-4 shadow-[0_6px_22px_rgba(28,28,25,0.1)] w-full">
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-1.5">
-                              <span className="w-6 h-6 rounded-full bg-[#ffdf9f] text-[#795900] flex items-center justify-center">
+                              <span className="w-6 h-6 rounded-full bg-[#FFE08A] text-[#C94A17] flex items-center justify-center">
                                 <span className="material-symbols-outlined text-[15px]">currency_rupee</span>
                               </span>
                               <span className="text-[14px] font-semibold">Offer sent</span>
                             </div>
-                            <span className="text-[20px] font-bold text-[#795900]">₹{amt.toLocaleString('en-IN')}</span>
+                            <span className="text-[20px] font-bold text-[#C94A17]">₹{amt.toLocaleString('en-IN')}</span>
                           </div>
                           <p className="text-[12px] text-[#4f4633] mb-2">Asking price is {priceText}</p>
                           <div className="bg-white/90 rounded-full py-1 px-3 flex items-center justify-center gap-1 text-[#817661] text-[12px] shadow-sm">
@@ -448,7 +448,7 @@ export default function ChatPage() {
                           <>
                             <span>{m.pending ? 'Sending…' : timeLabel(m.createdAt)}</span>
                             {!m.pending && (
-                              <span className={'material-symbols-outlined text-[15px] ' + (read ? 'text-[#795900]' : 'text-[#817661]')} style={read ? { fontVariationSettings: "'FILL' 1" } : undefined}>{read ? 'done_all' : 'done'}</span>
+                              <span className={'material-symbols-outlined text-[15px] ' + (read ? 'text-[#C94A17]' : 'text-[#817661]')} style={read ? { fontVariationSettings: "'FILL' 1" } : undefined}>{read ? 'done_all' : 'done'}</span>
                             )}
                           </>
                         )}
@@ -461,12 +461,12 @@ export default function ChatPage() {
                         <div className="bg-gradient-to-br from-white to-[#f6f3ee] rounded-[2rem] rounded-bl-[6px] p-4 shadow-[0_6px_22px_rgba(28,28,25,0.1)] w-full">
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <div className="flex items-center gap-1.5">
-                              <span className="w-6 h-6 rounded-full bg-[#ffdf9f] text-[#795900] flex items-center justify-center">
+                              <span className="w-6 h-6 rounded-full bg-[#FFE08A] text-[#C94A17] flex items-center justify-center">
                                 <span className="material-symbols-outlined text-[15px]">currency_rupee</span>
                               </span>
                               <span className="text-[14px] font-semibold">Offer received</span>
                             </div>
-                            <span className="text-[20px] font-bold text-[#795900]">₹{amt.toLocaleString('en-IN')}</span>
+                            <span className="text-[20px] font-bold text-[#C94A17]">₹{amt.toLocaleString('en-IN')}</span>
                           </div>
                           <p className="text-[12px] text-[#4f4633]">Asking price is {priceText}</p>
                         </div>
@@ -492,7 +492,7 @@ export default function ChatPage() {
               <div role="toolbar" aria-label="Suggested replies" className="px-5 mb-2 overflow-x-auto flex items-center gap-2" style={{ scrollbarWidth: 'none' }}>
                 {quick.map(q => (
                   <button key={q} type="button" onClick={() => { setText(q); inputRef.current?.focus() }}
-                    className="bg-white whitespace-nowrap text-[#1c1c19] text-[13px] font-semibold px-3.5 py-1.5 rounded-full shadow-[0_4px_12px_rgba(28,28,25,0.06)] active:scale-95 transition-transform shrink-0">{q}</button>
+                    className="bg-white whitespace-nowrap text-[#1C1916] text-[13px] font-semibold px-3.5 py-1.5 rounded-full shadow-[0_4px_12px_rgba(28,28,25,0.06)] active:scale-95 transition-transform shrink-0">{q}</button>
                 ))}
               </div>
             )}
@@ -500,13 +500,13 @@ export default function ChatPage() {
               <form className="bg-white rounded-full shadow-[0_6px_24px_rgba(28,28,25,0.1)] p-1.5 flex items-center gap-2" onSubmit={e => { e.preventDefault(); send(text) }}>
                 {canOffer ? (
                   <button type="button" aria-label="Make an offer" onClick={openOffer}
-                    className="w-10 h-10 rounded-full bg-[#f6f3ee] text-[#795900] flex items-center justify-center font-bold text-[16px] active:scale-95 transition-transform shrink-0">₹</button>
+                    className="w-10 h-10 rounded-full bg-[#f6f3ee] text-[#C94A17] flex items-center justify-center font-bold text-[16px] active:scale-95 transition-transform shrink-0">₹</button>
                 ) : <span className="w-2 shrink-0" />}
                 <input ref={inputRef} value={text} onChange={e => setText(e.target.value)} maxLength={1000} autoComplete="off"
                   placeholder={'Type a message to ' + info.otherName + '…'}
-                  className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1c1c19] placeholder:text-[#817661] focus:outline-none px-1" />
+                  className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1C1916] placeholder:text-[#817661] focus:outline-none px-1" />
                 <button type="submit" aria-label="Send message" disabled={!text.trim()}
-                  className="w-10 h-10 rounded-full bg-[#fbbf24] text-[#6c4f00] flex items-center justify-center active:scale-95 transition-transform shrink-0 shadow-[0_4px_14px_rgba(251,191,36,0.35)] disabled:opacity-40 disabled:shadow-none">
+                  className="w-10 h-10 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center active:scale-95 transition-transform shrink-0 shadow-[0_4px_14px_rgba(253,104,48,0.35)] disabled:opacity-40 disabled:shadow-none">
                   <span className="material-symbols-outlined text-[20px]">arrow_upward</span>
                 </button>
               </form>

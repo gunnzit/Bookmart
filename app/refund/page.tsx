@@ -9,8 +9,8 @@ export default function RefundPage() {
         wrap&amp;read processes payments for two types of products — featured listings and Bedi Book Store school kit bundles. Our refund policy for each is outlined below.
       </p>
 
-      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1c1c19] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#fbbf24] [&_a]:font-semibold [&_a]:text-[#795900] [&_a:hover]:underline [&_strong]:text-[#1c1c19] !p-5 mb-3">
-        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#ffdf9f] text-[#5c4300] mb-2.5">⭐ Featured Listings</span>
+      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1C1916] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#FD6830] [&_a]:font-semibold [&_a]:text-[#C94A17] [&_a:hover]:underline [&_strong]:text-[#1C1916] !p-5 mb-3">
+        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFE08A] text-[#1C1916] mb-2.5">⭐ Featured Listings</span>
         <h2 className="!mt-0">Featured Listing Fees</h2>
         <ul>
           <li>Featured listing fees (Basic ₹19, Standard ₹29, Premium ₹49) are <strong>non-refundable</strong> once the listing has been activated and is showing as featured on the marketplace.</li>
@@ -19,8 +19,8 @@ export default function RefundPage() {
         </ul>
       </div>
 
-      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1c1c19] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#fbbf24] [&_a]:font-semibold [&_a]:text-[#795900] [&_a:hover]:underline [&_strong]:text-[#1c1c19] !p-5 mb-3">
-        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#ffdf9f] text-[#5c4300] mb-2.5">📦 School Kit Bundles</span>
+      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1C1916] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#FD6830] [&_a]:font-semibold [&_a]:text-[#C94A17] [&_a:hover]:underline [&_strong]:text-[#1C1916] !p-5 mb-3">
+        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFE08A] text-[#1C1916] mb-2.5">📦 School Kit Bundles</span>
         <h2 className="!mt-0">School Kit Bundle Orders</h2>
         <ul>
           <li><strong>Before dispatch:</strong> Full refund if you cancel before the kit is dispatched. Contact us immediately after placing your order.</li>
@@ -31,8 +31,8 @@ export default function RefundPage() {
         </ul>
       </div>
 
-      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1c1c19] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#fbbf24] [&_a]:font-semibold [&_a]:text-[#795900] [&_a:hover]:underline [&_strong]:text-[#1c1c19] !p-5 mb-3">
-        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#ffdf9f] text-[#5c4300] mb-2.5">🔄 Refund Process</span>
+      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1C1916] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#FD6830] [&_a]:font-semibold [&_a]:text-[#C94A17] [&_a:hover]:underline [&_strong]:text-[#1C1916] !p-5 mb-3">
+        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFE08A] text-[#1C1916] mb-2.5">🔄 Refund Process</span>
         <h2 className="!mt-0">How Refunds Are Processed</h2>
         <ul>
           <li>Approved refunds are credited back to the original payment method (UPI, card, net banking) via Razorpay.</li>
@@ -41,14 +41,14 @@ export default function RefundPage() {
         </ul>
       </div>
 
-      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1c1c19] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#fbbf24] [&_a]:font-semibold [&_a]:text-[#795900] [&_a:hover]:underline [&_strong]:text-[#1c1c19] !p-5 mb-3">
-        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#ffdf9f] text-[#5c4300] mb-2.5">❌ Peer-to-Peer Listings</span>
+      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1C1916] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#FD6830] [&_a]:font-semibold [&_a]:text-[#C94A17] [&_a:hover]:underline [&_strong]:text-[#1C1916] !p-5 mb-3">
+        <span className="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFE08A] text-[#1C1916] mb-2.5">❌ Peer-to-Peer Listings</span>
         <h2 className="!mt-0">Buying from Other Students</h2>
         <p>wrap&amp;read does not process payments for peer-to-peer listings between students. Payments happen directly between buyer and seller via cash on meeting. wrap&amp;read is not responsible for and cannot mediate disputes arising from student-to-student transactions. Please follow our safety guidelines and inspect items before paying.</p>
       </div>
 
-      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1c1c19] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#fbbf24] [&_a]:font-semibold [&_a]:text-[#795900] [&_a:hover]:underline [&_strong]:text-[#1c1c19] !p-5 !bg-[#ffdf9f]/50 mt-2">
-        <div className="text-[16px] font-bold text-[#1c1c19] mb-1">💬 Need help with a refund?</div>
+      <div className="bg-white rounded-[2rem] p-6 shadow-[0_2px_12px_rgba(28,28,25,0.06)] text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1C1916] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#FD6830] [&_a]:font-semibold [&_a]:text-[#C94A17] [&_a:hover]:underline [&_strong]:text-[#1C1916] !p-5 !bg-[#FFE08A]/50 mt-2">
+        <div className="text-[16px] font-bold text-[#1C1916] mb-1">💬 Need help with a refund?</div>
         <p>Contact us and we'll resolve it quickly:</p>
         <ul>
           <li>Email: <a href="mailto:buddybookx@gmail.com">buddybookx@gmail.com</a></li>

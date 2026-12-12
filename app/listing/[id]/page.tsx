@@ -312,7 +312,7 @@ export default function ListingPage() {
           else alert('Payment verification failed. Contact support.')
         },
         prefill: { name: user?.fullName, email: user?.primaryEmailAddress?.emailAddress },
-        theme: { color: '#fbbf24' },
+        theme: { color: '#FD6830' },
         modal: { ondismiss: () => setPaymentLoading(false) },
       }
       const rzp = new (window as any).Razorpay(options)
@@ -358,11 +358,11 @@ export default function ListingPage() {
 
   // ── wrap&read look (colours from the Stitch DESIGN.md) ───────────────────
   const iconBtn = 'relative w-11 h-11 rounded-full flex items-center justify-center text-[#4f4633] hover:bg-[#f0ede9] active:scale-90 transition-transform'
-  const inputCls = 'w-full px-4 py-3 rounded-2xl bg-[#f6f3ee] text-[15px] text-[#1c1c19] placeholder:text-[#817661] border border-transparent focus:outline-none focus:bg-white focus:border-[#fbbf24] focus:ring-2 focus:ring-[#fbbf24]/30'
+  const inputCls = 'w-full px-4 py-3 rounded-2xl bg-[#f6f3ee] text-[15px] text-[#1C1916] placeholder:text-[#817661] border border-transparent focus:outline-none focus:bg-white focus:border-[#FD6830] focus:ring-2 focus:ring-[#FD6830]/30'
   const card = 'bg-white rounded-[2rem] p-4 ' + SHADOW
-  const primaryBtn = 'h-12 rounded-full bg-[#fbbf24] text-[#6c4f00] text-[14px] font-bold flex items-center justify-center gap-2 active:scale-[0.97] transition-transform shadow-[0_4px_14px_rgba(251,191,36,0.35)] disabled:opacity-50'
-  const softBtn = 'h-10 rounded-full bg-[#f0ede9] text-[#1c1c19] text-[13px] font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform disabled:opacity-60'
-  const pageCls = 'min-h-screen bg-[#fcf9f4] text-[#1c1c19] antialiased font-[\'Plus_Jakarta_Sans\',sans-serif]'
+  const primaryBtn = 'h-12 rounded-full bg-[#FD6830] text-[#1C1916] text-[14px] font-bold flex items-center justify-center gap-2 active:scale-[0.97] transition-transform shadow-[0_4px_14px_rgba(253,104,48,0.35)] disabled:opacity-50'
+  const softBtn = 'h-10 rounded-full bg-[#f0ede9] text-[#1C1916] text-[13px] font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform disabled:opacity-60'
+  const pageCls = 'min-h-screen bg-[#fcf9f4] text-[#1C1916] antialiased font-[\'Plus_Jakarta_Sans\',sans-serif]'
   const topPad = { paddingTop: 'calc(env(safe-area-inset-top, 0px) + 72px)' }
   const fill = { fontVariationSettings: "'FILL' 1" }
 
@@ -370,7 +370,7 @@ export default function ListingPage() {
     <header className="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#fcf9f4]/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
       <div className="w-full max-w-md md:max-w-5xl mx-auto h-16 px-3 flex items-center justify-between">
         <div className="flex items-center gap-1 min-w-0">
-          <button aria-label="Back" onClick={onBack} className={iconBtn + ' !text-[#1c1c19]'}><span className="material-symbols-outlined text-[24px]">arrow_back</span></button>
+          <button aria-label="Back" onClick={onBack} className={iconBtn + ' !text-[#1C1916]'}><span className="material-symbols-outlined text-[24px]">arrow_back</span></button>
           <h1 className="text-[20px] leading-[26px] font-bold tracking-tight truncate">{title}</h1>
         </div>
         <div className="flex items-center gap-0.5">{right}</div>
@@ -420,7 +420,7 @@ export default function ListingPage() {
   const heartButton = (cls: string) => (
     <button aria-label={saved ? 'Remove from saved' : 'Save book'} onClick={toggleWishlist} disabled={savingWishlist}
       className={'rounded-full flex items-center justify-center active:scale-90 transition-transform shrink-0 ' + cls}>
-      <span className="material-symbols-outlined text-[24px]" style={{ color: saved ? '#a73a00' : '#1c1c19', fontVariationSettings: saved ? "'FILL' 1" : "'FILL' 0" }}>favorite</span>
+      <span className="material-symbols-outlined text-[24px]" style={{ color: saved ? '#C94A17' : '#1C1916', fontVariationSettings: saved ? "'FILL' 1" : "'FILL' 0" }}>favorite</span>
     </button>
   )
 
@@ -464,7 +464,7 @@ export default function ListingPage() {
               <div className="flex gap-2">
                 {CONDITIONS.map(c => (
                   <button key={c} onClick={() => setForm({ ...form, condition: c })}
-                    className={'flex-1 h-11 rounded-full text-[14px] transition-colors active:scale-95 ' + (form.condition === c ? 'bg-[#fbbf24] text-[#6c4f00] font-bold' : 'bg-[#f0ede9] text-[#1c1c19] font-medium')}>{c}</button>
+                    className={'flex-1 h-11 rounded-full text-[14px] transition-colors active:scale-95 ' + (form.condition === c ? 'bg-[#FD6830] text-[#1C1916] font-bold' : 'bg-[#f0ede9] text-[#1C1916] font-medium')}>{c}</button>
                 ))}
               </div>
             </div>
@@ -507,7 +507,7 @@ export default function ListingPage() {
             <div className="flex flex-wrap gap-2 mb-4">
               {REPORT_REASONS.map(r => (
                 <button key={r.key} type="button" onClick={() => { setReportReason(r.key); setReportError('') }}
-                  className={'px-3.5 py-1.5 rounded-full text-[13px] active:scale-95 transition-transform ' + (reportReason === r.key ? 'bg-[#fbbf24] text-[#6c4f00] font-bold' : 'bg-[#f0ede9] text-[#1c1c19] font-medium')}>
+                  className={'px-3.5 py-1.5 rounded-full text-[13px] active:scale-95 transition-transform ' + (reportReason === r.key ? 'bg-[#FD6830] text-[#1C1916] font-bold' : 'bg-[#f0ede9] text-[#1C1916] font-medium')}>
                   {r.label}
                 </button>
               ))}
@@ -561,9 +561,9 @@ export default function ListingPage() {
 
         {/* Owner banner */}
         {isOwner && (
-          <div className="bg-[#fbbf24]/25 rounded-[1rem] p-2.5 pl-3 flex items-center justify-between gap-2 mb-3">
+          <div className="bg-[#FD6830]/25 rounded-[1rem] p-2.5 pl-3 flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="material-symbols-outlined text-[20px] text-[#795900] shrink-0" style={fill}>storefront</span>
+              <span className="material-symbols-outlined text-[20px] text-[#C94A17] shrink-0" style={fill}>storefront</span>
               <div className="min-w-0">
                 <p className="text-[12px] font-bold truncate">{sold ? 'Sold' : live ? 'Listing active • Live' : listing.status === 'rejected' ? 'Not approved' : 'Waiting for approval'}</p>
                 <p className="text-[11px] leading-tight text-[#4f4633] truncate">This is your listing</p>
@@ -602,12 +602,12 @@ export default function ListingPage() {
 
               <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
                 {live && (
-                  <span className="bg-white/90 backdrop-blur-md text-[#795900] text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                  <span className="bg-white/90 backdrop-blur-md text-[#C94A17] text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
                     <span className="material-symbols-outlined text-[15px] text-[#6e5e0d]" style={fill}>verified</span>Checked by wrap&amp;read
                   </span>
                 )}
                 {listing.featured && !sold && (
-                  <span className="bg-[#fbbf24] text-[#6c4f00] text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                  <span className="bg-[#FD6830] text-[#1C1916] text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
                     <span className="material-symbols-outlined text-[14px]" style={fill}>star</span>Featured
                   </span>
                 )}
@@ -617,8 +617,8 @@ export default function ListingPage() {
               {!isOwner && !canChat && heartButton('absolute top-3 right-3 w-10 h-10 bg-white/90 backdrop-blur-md shadow-sm')}
 
               {sold && (
-                <div className="absolute inset-0 bg-[#1c1c19]/30 flex items-center justify-center pointer-events-none">
-                  <span className="px-4 py-1.5 rounded-full bg-[#a73a00] text-white text-[12px] font-bold uppercase tracking-wider">Sold</span>
+                <div className="absolute inset-0 bg-[#1C1916]/30 flex items-center justify-center pointer-events-none">
+                  <span className="px-4 py-1.5 rounded-full bg-[#C94A17] text-white text-[12px] font-bold uppercase tracking-wider">Sold</span>
                 </div>
               )}
 
@@ -640,7 +640,7 @@ export default function ListingPage() {
               <div className="hidden lg:flex gap-3 mt-4 flex-wrap">
                 {images.map((src, i) => (
                   <button key={i} type="button" aria-label={'Photo ' + (i + 1)} onClick={() => goToImage(i)}
-                    className={'w-20 h-20 rounded-2xl bg-white overflow-hidden border-2 p-1 transition-colors ' + (i === activeImg ? 'border-[#F7CF65]' : 'border-stone-200 hover:border-stone-300')}>
+                    className={'w-20 h-20 rounded-2xl bg-white overflow-hidden border-2 p-1 transition-colors ' + (i === activeImg ? 'border-[#FFE08A]' : 'border-stone-200 hover:border-stone-300')}>
                     <img src={src} alt="" className="w-full h-full object-cover rounded-xl" />
                   </button>
                 ))}
@@ -654,14 +654,14 @@ export default function ListingPage() {
             {/* Title and price */}
             <section>
               <div className="flex flex-wrap gap-1.5 items-center mb-2">
-                {listing.category && <span className="bg-[#ffdf9f] text-[#261a00] text-[12px] font-semibold px-3 py-1 rounded-full">{cap(listing.category)}</span>}
+                {listing.category && <span className="bg-[#FFE08A] text-[#261a00] text-[12px] font-semibold px-3 py-1 rounded-full">{cap(listing.category)}</span>}
                 {listing.condition && <span className="bg-[#ebe8e3] text-[#4f4633] text-[12px] font-semibold px-2.5 py-1 rounded-full">{listing.condition} condition</span>}
               </div>
               <h2 className="text-[30px] leading-[36px] font-extrabold tracking-[-0.02em]">{listing.title}</h2>
               <div className="mt-3 flex items-baseline gap-2.5 flex-wrap">
                 <span className={'text-[32px] leading-none font-extrabold ' + (sold ? 'text-[#817661]' : '')}>{priceText(listing.price)}</span>
                 {Number(listing.origPrice) > Number(listing.price) && <span className="text-[15px] line-through text-[#817661]">₹{listing.origPrice}</span>}
-                {discount > 0 && !sold && <span className="bg-[#fd651e]/20 text-[#a73a00] text-[12px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>}
+                {discount > 0 && !sold && <span className="bg-[#fd651e]/20 text-[#C94A17] text-[12px] font-bold px-2 py-0.5 rounded-full">{discount}% OFF</span>}
               </div>
               <div className="mt-2.5 flex items-center gap-1.5 flex-wrap text-[#4f4633] text-[13px]">
                 <span className="material-symbols-outlined text-[16px] text-[#6e5e0d]">visibility</span>
@@ -685,7 +685,7 @@ export default function ListingPage() {
                       { icon: 'favorite', n: listing.stats?.saves || 0, t: 'Saves' },
                     ].map(x => (
                       <div key={x.t} className="bg-[#f6f3ee] rounded-[1rem] py-3 flex flex-col items-center gap-0.5">
-                        <span className="material-symbols-outlined text-[18px] text-[#795900]">{x.icon}</span>
+                        <span className="material-symbols-outlined text-[18px] text-[#C94A17]">{x.icon}</span>
                         <span className="text-[17px] leading-[22px] font-extrabold">{x.n}</span>
                         <span className="text-[12px] text-[#4f4633]">{x.t}</span>
                       </div>
@@ -704,7 +704,7 @@ export default function ListingPage() {
                 {/* Featuring is offered once the book is live (fees are non-refundable) */}
                 {!sold && live && (listing.featured ? (
                   <p className="text-[13px] text-[#4f4633] flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px] text-[#795900]" style={fill}>star</span>
+                    <span className="material-symbols-outlined text-[16px] text-[#C94A17]" style={fill}>star</span>
                     {listing.featuredDaysLeft ? `Featured, ${listing.featuredDaysLeft} ${listing.featuredDaysLeft === 1 ? 'day' : 'days'} left. Showing at the top of the marketplace.` : 'Featured. Showing at the top of the marketplace.'}
                   </p>
                 ) : (
@@ -735,7 +735,7 @@ export default function ListingPage() {
                   {reviewTotal > 0 ? (
                     <>
                       <div className="flex items-center gap-1 bg-[#ebe8e3] px-2 py-0.5 rounded-full">
-                        <span className="material-symbols-outlined text-[15px] text-[#795900]" style={fill}>star</span>
+                        <span className="material-symbols-outlined text-[15px] text-[#C94A17]" style={fill}>star</span>
                         <span className="text-[12px] font-bold">{reviewAvg}</span>
                       </div>
                       <span className="text-[11px] text-[#817661] block mt-0.5">{reviewTotal} {reviewTotal === 1 ? 'review' : 'reviews'}</span>
@@ -746,9 +746,9 @@ export default function ListingPage() {
               {listing.seller?.id && (
                 <a href={'/seller/' + listing.seller.id} className="mt-3 flex items-center justify-between bg-[#f6f3ee] px-3 py-2 rounded-[1rem] active:opacity-80">
                   <span className="flex items-center gap-1.5 text-[13px] text-[#4f4633]">
-                    <span className="material-symbols-outlined text-[16px] text-[#795900]">person</span>See their other books
+                    <span className="material-symbols-outlined text-[16px] text-[#C94A17]">person</span>See their other books
                   </span>
-                  <span className="text-[12px] font-bold text-[#795900] flex items-center gap-0.5">View profile<span className="material-symbols-outlined text-[16px]">chevron_right</span></span>
+                  <span className="text-[12px] font-bold text-[#C94A17] flex items-center gap-0.5">View profile<span className="material-symbols-outlined text-[16px]">chevron_right</span></span>
                 </a>
               )}
             </section>
@@ -761,13 +761,13 @@ export default function ListingPage() {
           {listing.location && (
             <section className={card + ' flex items-start gap-3 lg:order-2'}>
               <div className="w-10 h-10 rounded-full bg-[#ffdbce] flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[22px] text-[#a73a00]">location_on</span>
+                <span className="material-symbols-outlined text-[22px] text-[#C94A17]">location_on</span>
               </div>
               <div className="min-w-0">
                 <h3 className="text-[14px] font-bold">Meetup area</h3>
                 <p className="text-[15px] text-[#4f4633] mt-0.5">{listing.location}</p>
                 <span className="mt-2 inline-flex bg-[#ebe8e3] text-[11px] font-semibold px-2.5 py-1 rounded-full items-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-[#795900]">directions_walk</span>Meet in person
+                  <span className="material-symbols-outlined text-[14px] text-[#C94A17]">directions_walk</span>Meet in person
                 </span>
               </div>
             </section>
@@ -781,7 +781,7 @@ export default function ListingPage() {
                 {CONDITIONS.map(c => {
                   const on = listing.condition === c
                   return (
-                    <div key={c} className={'py-2 text-center rounded-full text-[12px] flex items-center justify-center gap-1 ' + (on ? 'bg-[#fbbf24] text-[#6c4f00] font-bold' : 'text-[#817661] font-medium')}>
+                    <div key={c} className={'py-2 text-center rounded-full text-[12px] flex items-center justify-center gap-1 ' + (on ? 'bg-[#FD6830] text-[#1C1916] font-bold' : 'text-[#817661] font-medium')}>
                       {on && <span className="material-symbols-outlined text-[14px]" style={fill}>check_circle</span>}{c}
                     </div>
                   )
@@ -816,7 +816,7 @@ export default function ListingPage() {
                 { icon: 'verified_user', s: 'Meet in a public place and never share an OTP or bank details.' },
               ].map(x => (
                 <div key={x.icon} className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-[#795900] shrink-0 mt-0.5">{x.icon}</span>
+                  <span className="material-symbols-outlined text-[18px] text-[#C94A17] shrink-0 mt-0.5">{x.icon}</span>
                   <p className="text-[13px]">{x.s}</p>
                 </div>
               ))}
@@ -847,7 +847,7 @@ export default function ListingPage() {
               </div>
             )}
 
-            {reviewDone && <p className="text-[13px] text-[#795900] bg-[#ffdf9f]/50 rounded-[1rem] px-3.5 py-2.5 mb-3">Thanks for your review. It helps other buyers.</p>}
+            {reviewDone && <p className="text-[13px] text-[#C94A17] bg-[#FFE08A]/50 rounded-[1rem] px-3.5 py-2.5 mb-3">Thanks for your review. It helps other buyers.</p>}
 
             {showReviewForm && !reviewDone && (
               <div className="bg-[#f6f3ee] rounded-[1rem] p-4 mb-3">
@@ -855,7 +855,7 @@ export default function ListingPage() {
                 <div className="flex items-center gap-1 mb-3">
                   {[1, 2, 3, 4, 5].map(i => (
                     <button key={i} aria-label={i + ' star'} onMouseEnter={() => setHoverRating(i)} onMouseLeave={() => setHoverRating(0)} onClick={() => setReviewRating(i)} className="p-0.5 active:scale-90 hover:scale-110 transition-transform">
-                      <span className="material-symbols-outlined text-[28px]" style={{ color: i <= (hoverRating || reviewRating) ? '#fbbf24' : '#e5e2dd', fontVariationSettings: "'FILL' 1" }}>star</span>
+                      <span className="material-symbols-outlined text-[28px]" style={{ color: i <= (hoverRating || reviewRating) ? '#FD6830' : '#e5e2dd', fontVariationSettings: "'FILL' 1" }}>star</span>
                     </button>
                   ))}
                   {reviewRating > 0 && <span className="text-[13px] text-[#4f4633] ml-1.5">{['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'][reviewRating]}</span>}
@@ -899,7 +899,7 @@ export default function ListingPage() {
           <section className="mt-5 -mx-4 lg:mx-0 lg:mt-10">
             <div className="px-4 lg:px-0 flex items-center justify-between mb-2.5">
               <h3 className="text-[20px] leading-[26px] font-bold">More like this</h3>
-              <button onClick={() => router.push('/marketplace')} className="text-[12px] font-bold text-[#795900] active:scale-95">See all</button>
+              <button onClick={() => router.push('/marketplace')} className="text-[12px] font-bold text-[#C94A17] active:scale-95">See all</button>
             </div>
             <div className="flex gap-3 overflow-x-auto px-4 pb-2 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0" style={{ scrollbarWidth: 'none' }}>
               {related.map(l => (
@@ -913,7 +913,7 @@ export default function ListingPage() {
                   </div>
                   <div className="mt-2 flex items-center justify-between">
                     <span className="text-[14px] font-bold">{priceText(l.price)}</span>
-                    <span className="w-7 h-7 rounded-full bg-[#fbbf24] text-[#6c4f00] flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center">
                       <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                     </span>
                   </div>

@@ -19,7 +19,7 @@ export const Bi: React.FC<{ en: string; hi: string; size?: number; hiSize?: numb
 export const Page: React.FC<{ title: string; hi: string; back?: string; children: ReactNode; footer?: ReactNode }> = ({ title, hi, back, children, footer }) => {
   const router = useRouter()
   return (
-    <div className="min-h-screen bg-[#fcf9f4] text-[#1c1c19] font-['Plus_Jakarta_Sans',sans-serif]">
+    <div className="min-h-screen bg-[#fcf9f4] text-[#1C1916] font-['Plus_Jakarta_Sans',sans-serif]">
       <header className="sticky top-0 z-30 bg-[#fcf9f4]/90 backdrop-blur-md border-b border-[#efe9df]" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
         <div className="max-w-xl mx-auto px-4 h-[60px] flex items-center gap-3">
           {back && (
@@ -50,21 +50,21 @@ export const Card: React.FC<{ children: ReactNode; className?: string }> = ({ ch
 // The big main action button (gold), at least 72px tall
 export const BigButton: React.FC<{ onClick?: () => void; href?: string; disabled?: boolean; children: ReactNode; tone?: 'gold' | 'soft' | 'dark' }> = ({ onClick, href, disabled, children, tone = 'gold' }) => {
   const cls = 'w-full min-h-[54px] rounded-[24px] px-6 py-3 flex items-center justify-center gap-3 text-center active:scale-[0.98] transition-transform disabled:opacity-50 ' +
-    (tone === 'gold' ? 'bg-[#fbbf24] text-[#6c4f00] shadow-[0_6px_18px_rgba(251,191,36,0.4)]' : tone === 'dark' ? 'bg-[#1c1c19] text-white' : 'bg-[#f0ede9] text-[#1c1c19]')
+    (tone === 'gold' ? 'bg-[#FD6830] text-[#1C1916] shadow-[0_6px_18px_rgba(253,104,48,0.4)]' : tone === 'dark' ? 'bg-[#1C1916] text-white' : 'bg-[#f0ede9] text-[#1C1916]')
   if (href) return <Link href={href} className={cls}>{children}</Link>
   return <button type="button" onClick={onClick} disabled={disabled} className={cls}>{children}</button>
 }
 
 export const Tag: React.FC<{ tone: 'green' | 'yellow' | 'orange' | 'grey'; children: ReactNode }> = ({ tone, children }) => {
-  const c = { green: 'bg-[#dcfce7] text-[#166534]', yellow: 'bg-[#fef3c7] text-[#92400e]', orange: 'bg-[#ffedd5] text-[#c2410c]', grey: 'bg-[#f0ede9] text-[#4f4633]' }[tone]
+  const c = { green: 'bg-[#dcfce7] text-[#166534]', yellow: 'bg-[#fef3c7] text-[#92400e]', orange: 'bg-[#ffedd5] text-[#C94A17]', grey: 'bg-[#f0ede9] text-[#4f4633]' }[tone]
   return <span className={'px-3 py-1 rounded-full text-[14px] font-bold whitespace-nowrap ' + c}>{children}</span>
 }
 
 // Full-screen message while something slow happens (reading a bill, saving)
 export const Busy: React.FC<{ en: string; hi: string }> = ({ en, hi }) => (
   <div className="fixed inset-0 z-50 bg-[#fcf9f4]/95 backdrop-blur-sm flex flex-col items-center justify-center gap-4 px-8 text-center font-['Plus_Jakarta_Sans',sans-serif]">
-    <div className="w-12 h-12 rounded-full border-[6px] border-[#fbbf24] border-t-transparent animate-spin" />
-    <Bi en={en} hi={hi} size={20} className="items-center text-[#1c1c19]" />
+    <div className="w-12 h-12 rounded-full border-[6px] border-[#FD6830] border-t-transparent animate-spin" />
+    <Bi en={en} hi={hi} size={20} className="items-center text-[#1C1916]" />
     <p className="text-[14px] text-[#4f4633]">Please keep this screen open</p>
   </div>
 )

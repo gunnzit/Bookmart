@@ -61,7 +61,7 @@ export default function StockHome() {
       {/* Two ways in: the camera, or photos already on the phone (gallery). "capture" forces the camera, so the gallery input has none. */}
       <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={e => { upload(e.target.files); e.target.value = '' }} />
       <input ref={gallery} type="file" accept="image/*" multiple hidden onChange={e => { upload(e.target.files); e.target.value = '' }} />
-      <button type="button" onClick={() => camera.current?.click()} className="w-full rounded-[24px] bg-[#fbbf24] text-[#6c4f00] p-4 flex items-center gap-4 text-left shadow-[0_10px_28px_rgba(251,191,36,0.45)] active:scale-[0.98] transition-transform">
+      <button type="button" onClick={() => camera.current?.click()} className="w-full rounded-[24px] bg-[#FD6830] text-[#1C1916] p-4 flex items-center gap-4 text-left shadow-[0_10px_28px_rgba(253,104,48,0.45)] active:scale-[0.98] transition-transform">
         <span className="w-20 h-12 rounded-[24px] bg-white/60 flex items-center justify-center shrink-0">
           <span className="material-symbols-outlined text-[32px]">photo_camera</span>
         </span>
@@ -70,13 +70,13 @@ export default function StockHome() {
           <span className="text-[14px] font-semibold mt-1 opacity-80">Take a photo of the supplier bill</span>
         </span>
       </button>
-      <button type="button" onClick={() => gallery.current?.click()} className="w-full h-14 -mt-2 rounded-[20px] bg-white text-[#1c1c19] flex items-center justify-center gap-2 text-[16px] font-bold shadow-[0_4px_20px_rgba(28,28,25,0.05)] active:scale-[0.98] transition-transform">
-        <span className="material-symbols-outlined text-[22px] text-[#795900]">photo_library</span>Choose from gallery
+      <button type="button" onClick={() => gallery.current?.click()} className="w-full h-14 -mt-2 rounded-[20px] bg-white text-[#1C1916] flex items-center justify-center gap-2 text-[16px] font-bold shadow-[0_4px_20px_rgba(28,28,25,0.05)] active:scale-[0.98] transition-transform">
+        <span className="material-symbols-outlined text-[22px] text-[#C94A17]">photo_library</span>Choose from gallery
       </button>
-      {err && <p className="text-[14px] font-semibold text-[#c2410c] bg-[#ffedd5] rounded-2xl px-4 py-3">{err}</p>}
+      {err && <p className="text-[14px] font-semibold text-[#C94A17] bg-[#ffedd5] rounded-2xl px-4 py-3">{err}</p>}
       <p className="text-[14px] text-[#4f4633] -mt-2 px-1">Long bill? Choose up to 4 photos together from the gallery.</p>
 
-      <Link href="/stock/count" className="w-full h-14 rounded-[20px] bg-[#1c1c19] text-white flex items-center justify-center gap-2 text-[16px] font-bold active:scale-[0.98]">
+      <Link href="/stock/count" className="w-full h-14 rounded-[20px] bg-[#1C1916] text-white flex items-center justify-center gap-2 text-[16px] font-bold active:scale-[0.98]">
         <span className="material-symbols-outlined text-[22px]">inventory</span>Count stock on the shelves
       </Link>
 
@@ -88,7 +88,7 @@ export default function StockHome() {
           { en: 'Running low', hi: '', v: s ? String(s.low) : '…', href: '/stock/items?filter=low', warn: !!s && s.low > 0 },
         ].map(t => (
           <Link key={t.en} href={t.href} className={'rounded-[24px] p-4 flex flex-col gap-2 shadow-[0_4px_20px_rgba(28,28,25,0.05)] active:scale-[0.98] ' + (t.warn ? 'bg-[#ffedd5]' : 'bg-white')}>
-            <span className={'text-[20px] font-extrabold leading-none ' + (t.warn ? 'text-[#c2410c]' : '')}>{t.v}</span>
+            <span className={'text-[20px] font-extrabold leading-none ' + (t.warn ? 'text-[#C94A17]' : '')}>{t.v}</span>
             <Bi en={t.en} hi={t.hi} size={14} hiSize={13} />
           </Link>
         ))}
@@ -99,19 +99,19 @@ export default function StockHome() {
         <Card className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <Bi en="To pay suppliers" hi="" size={18} />
-            {s && s.dueSoon > 0 && <span className="text-[14px] font-semibold text-[#c2410c]">{s.dueSoon} bill{s.dueSoon > 1 ? 's' : ''} due this week</span>}
+            {s && s.dueSoon > 0 && <span className="text-[14px] font-semibold text-[#C94A17]">{s.dueSoon} bill{s.dueSoon > 1 ? 's' : ''} due this week</span>}
           </div>
           <div className="flex items-center gap-2">
-            <span className={'text-[24px] font-extrabold ' + (s && s.owed > 0 ? 'text-[#c2410c]' : '')}>{s ? rupees(s.owed) : '…'}</span>
-            <span className="material-symbols-outlined text-[22px] text-[#795900]">chevron_right</span>
+            <span className={'text-[24px] font-extrabold ' + (s && s.owed > 0 ? 'text-[#C94A17]' : '')}>{s ? rupees(s.owed) : '…'}</span>
+            <span className="material-symbols-outlined text-[22px] text-[#C94A17]">chevron_right</span>
           </div>
         </Card>
       </Link>
 
       {/* Search */}
       <form onSubmit={e => { e.preventDefault(); router.push('/stock/items' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : '')) }} className="flex gap-3">
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search books or stationery" className="flex-1 min-w-0 h-12 rounded-[22px] bg-white px-5 text-[16px] shadow-[0_4px_20px_rgba(28,28,25,0.05)] outline-none focus:ring-2 focus:ring-[#fbbf24]" />
-        <button type="submit" aria-label="Search" className="w-12 h-12 rounded-[22px] bg-[#1c1c19] text-white flex items-center justify-center shrink-0 active:scale-95">
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search books or stationery" className="flex-1 min-w-0 h-12 rounded-[22px] bg-white px-5 text-[16px] shadow-[0_4px_20px_rgba(28,28,25,0.05)] outline-none focus:ring-2 focus:ring-[#FD6830]" />
+        <button type="submit" aria-label="Search" className="w-12 h-12 rounded-[22px] bg-[#1C1916] text-white flex items-center justify-center shrink-0 active:scale-95">
           <span className="material-symbols-outlined text-[24px]">search</span>
         </button>
       </form>
@@ -134,7 +134,7 @@ export default function StockHome() {
         ))}
       </section>
 
-      <Link href="/stock/suppliers" className="text-center text-[15px] font-bold text-[#795900] py-2">Supplier khata</Link>
+      <Link href="/stock/suppliers" className="text-center text-[15px] font-bold text-[#C94A17] py-2">Supplier khata</Link>
     </Page>
   )
 }

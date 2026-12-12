@@ -358,7 +358,7 @@ export default function HomePage() {
       <div className="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen flex flex-col relative shadow-2xl border-x border-stone-200 pb-28 lg:hidden">
 
         {/* ── Top header ───────────────────────────────────────────── */}
-        <header className="bg-[#F7CF65] px-4 pb-5 rounded-b-[2.2rem] shadow-sm relative z-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
+        <header className="bg-[#FFE08A] px-4 pb-5 rounded-b-[2.2rem] shadow-sm relative z-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
           {/* Logo and top actions */}
           <div className="flex items-center justify-between mb-3">
             <a href="/" className="flex items-center">
@@ -371,7 +371,7 @@ export default function HomePage() {
               <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
                 <i className="fa-regular fa-comment-dots text-[15px]" />
                 {unread > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#EA580C] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#F7CF65] leading-tight wr-pulse">{unread > 9 ? '9+' : unread}</span>
+                  <span className="absolute -top-1 -right-1 bg-[#C94A17] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#FFE08A] leading-tight wr-pulse">{unread > 9 ? '9+' : unread}</span>
                 )}
               </button>
               {isSignedIn ? (
@@ -552,21 +552,21 @@ export default function HomePage() {
                   const off = Number(l.origPrice) > Number(l.price) ? Math.round((1 - Number(l.price) / Number(l.origPrice)) * 100) : 0
                   const sub = l.author || l.subtitle || l.condition || ''
                   return (
-                    <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-snap-item w-36 flex-shrink-0 bg-white p-2 rounded-2xl border-2 border-[#FBBF24] shadow-2xs relative flex flex-col justify-between cursor-pointer">
+                    <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-snap-item w-36 flex-shrink-0 bg-white p-2 rounded-2xl border-2 border-[#FD6830] shadow-2xs relative flex flex-col justify-between cursor-pointer">
                       {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
                       <div className={'relative rounded-xl p-1 mb-1.5 aspect-[3/4] flex items-center justify-center overflow-hidden border ' + t.bg + ' ' + t.bd}>
                         {l.images?.[0]
                           ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                           : <div className="text-center p-1"><span className={'block text-[12px] font-black tracking-tight leading-tight line-clamp-3 ' + t.tx}>{l.title}</span></div>}
-                        {off > 0 && <span className="absolute top-1 left-1 bg-[#EA580C] text-white text-[9px] font-black px-1 py-0.5 rounded z-10">{off}% OFF</span>}
+                        {off > 0 && <span className="absolute top-1 left-1 bg-[#C94A17] text-white text-[9px] font-black px-1 py-0.5 rounded z-10">{off}% OFF</span>}
                         {heart(l, 'absolute top-1 right-1 w-5 h-5 bg-white/80 rounded-full flex items-center justify-center text-stone-400 hover:text-red-500 z-10', 'text-[11px]')}
-                        <span className="absolute bottom-1 left-1 bg-[#FBBF24] text-stone-900 text-[9px] font-black px-1.5 py-0.5 rounded flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>
+                        <span className="absolute bottom-1 left-1 bg-[#FD6830] text-stone-900 text-[9px] font-black px-1.5 py-0.5 rounded flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>
                       </div>
                       <div>
                         <h3 className="text-[13px] font-bold text-stone-900 leading-snug line-clamp-2 min-h-[2.6em]">{l.title}</h3>
                         {sub && <p className="text-[11px] text-stone-500 truncate">{sub}</p>}
                         <div className="flex items-baseline space-x-1 mt-1">
-                          <span className="text-[13px] font-black text-[#EA580C]">{priceText(l.price)}</span>
+                          <span className="text-[13px] font-black text-[#C94A17]">{priceText(l.price)}</span>
                           {Number(l.origPrice) > Number(l.price) && <span className="text-[10px] text-stone-400 line-through">₹{l.origPrice}</span>}
                         </div>
                       </div>
@@ -668,7 +668,7 @@ export default function HomePage() {
                     <div key={r.id} data-pop className="wr-pre wr-card wr-snap-item w-40 flex-shrink-0 bg-white p-2.5 rounded-2xl border border-stone-200 shadow-2xs flex flex-col justify-between">
                       <div className="flex items-start space-x-2">
                         <div className={'relative w-10 h-14 rounded flex-shrink-0 flex items-center justify-center text-[8px] font-bold border ' + t.bg + ' ' + t.bd + ' ' + t.tx}>
-                          {r.mine && <span className="absolute -top-1 -left-1 bg-[#EA580C] text-white text-[8px] font-black px-1 rounded-full">You</span>}
+                          {r.mine && <span className="absolute -top-1 -left-1 bg-[#C94A17] text-white text-[8px] font-black px-1 rounded-full">You</span>}
                           <span className="truncate px-0.5">{subject}</span>
                         </div>
                         <div className="min-w-0 flex-1">
@@ -806,7 +806,7 @@ export default function HomePage() {
         <main className="max-w-[1200px] mx-auto px-6 pt-8">
 
           {/* Hero */}
-          <section className="rounded-[2rem] bg-gradient-to-br from-[#F7CF65] via-[#F9D571] to-[#F5BF3B] p-10 grid grid-cols-[1.15fr_1fr] gap-10 items-center shadow-sm">
+          <section className="rounded-[2rem] bg-gradient-to-br from-[#FFE08A] via-[#FFE08A] to-[#FFD15C] p-10 grid grid-cols-[1.15fr_1fr] gap-10 items-center shadow-sm">
             <div>
               <h1 className="text-[52px] leading-[1.05] font-black tracking-tight text-stone-900">Sell a book.<br />Give it a second life.</h1>
               <p className="text-[17px] text-stone-800 font-medium leading-snug mt-4 max-w-[480px]">Find school books near you in Chandigarh, Mohali and Panchkula, and list your own in under 60 seconds.</p>
@@ -852,7 +852,7 @@ export default function HomePage() {
                     <span className="block text-[18px] font-black text-stone-900 mt-1">₹{summary.total.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
-                <button type="button" onClick={() => router.push('/school-sets?school=' + encodeURIComponent(school) + '&class=' + cls)} className="wr-btn wr-btn2 mt-4 w-full bg-[#F7CF65] hover:bg-amber-400 text-stone-900 text-[14px] font-bold py-3 rounded-full flex items-center justify-center gap-2 transition">
+                <button type="button" onClick={() => router.push('/school-sets?school=' + encodeURIComponent(school) + '&class=' + cls)} className="wr-btn wr-btn2 mt-4 w-full bg-[#FFE08A] hover:bg-[#FFD15C] text-stone-900 text-[14px] font-bold py-3 rounded-full flex items-center justify-center gap-2 transition">
                   <span>View set</span>
                   <i className="fa-solid fa-arrow-right text-[11px]" />
                 </button>
@@ -888,7 +888,7 @@ export default function HomePage() {
           <nav aria-label="Categories" className="flex items-center gap-2.5 mt-8 flex-wrap">
             {[{ key: 'all', label: 'All categories' }, ...HOME_CATS].map(c => (
               <button key={c.key} type="button" onClick={() => setDcat(c.key)}
-                className={'px-5 py-2.5 rounded-full text-[13px] transition-colors ' + (dcat === c.key ? 'bg-[#F7CF65] text-stone-900 font-bold shadow-sm' : 'bg-white text-stone-800 font-semibold border border-stone-200 hover:bg-stone-50')}>
+                className={'px-5 py-2.5 rounded-full text-[13px] transition-colors ' + (dcat === c.key ? 'bg-[#FFE08A] text-stone-900 font-bold shadow-sm' : 'bg-white text-stone-800 font-semibold border border-stone-200 hover:bg-stone-50')}>
                 {c.label}
               </button>
             ))}
@@ -926,15 +926,15 @@ export default function HomePage() {
                   const off = Number(l.origPrice) > Number(l.price) && Number(l.price) > 0 ? Math.round((1 - Number(l.price) / Number(l.origPrice)) * 100) : 0
                   const sub = l.author || l.subtitle || ''
                   return (
-                    <div key={l.id} data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={'wr-card relative bg-white p-3 rounded-2xl shadow-2xs flex flex-col justify-between cursor-pointer ' + (l.featured ? 'border-2 border-[#FBBF24]' : 'border border-stone-200')}>
+                    <div key={l.id} data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={'wr-card relative bg-white p-3 rounded-2xl shadow-2xs flex flex-col justify-between cursor-pointer ' + (l.featured ? 'border-2 border-[#FD6830]' : 'border border-stone-200')}>
                       {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
                       <div>
                         <div className={'relative rounded-xl aspect-[3/4] flex items-center justify-center overflow-hidden border ' + t.bg + ' ' + t.bd}>
                           {l.images?.[0]
                             ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                             : <div className={'text-center p-2 text-[13px] font-black line-clamp-4 ' + t.tx}>{l.title}</div>}
-                          {off > 0 && <span className="absolute bottom-2 right-2 bg-[#EA580C] text-white text-[10px] font-black px-1.5 py-0.5 rounded z-10">{off}% off</span>}
-                          {l.featured && <span className="absolute bottom-2 left-2 bg-[#FBBF24] text-stone-900 text-[10px] font-black px-1.5 py-0.5 rounded flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>}
+                          {off > 0 && <span className="absolute bottom-2 right-2 bg-[#C94A17] text-white text-[10px] font-black px-1.5 py-0.5 rounded z-10">{off}% off</span>}
+                          {l.featured && <span className="absolute bottom-2 left-2 bg-[#FD6830] text-stone-900 text-[10px] font-black px-1.5 py-0.5 rounded flex items-center gap-1 z-10"><i className="fa-solid fa-star text-[8px]" />FEATURED</span>}
                           {l.condition && <span className={'absolute top-2 left-2 text-[10px] font-bold px-1.5 py-0.5 rounded border bg-white/90 z-10 ' + condCls(String(l.condition))}>{l.condition}</span>}
                           {heart(l, 'absolute top-2 right-2 w-7 h-7 bg-white/90 rounded-full flex items-center justify-center text-stone-400 hover:text-red-500 z-10', 'text-[12px]')}
                         </div>
@@ -981,7 +981,7 @@ export default function HomePage() {
                     <div key={r.id} className="wr-card bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs flex flex-col justify-between">
                       <div className="flex items-start gap-4">
                         <div className={'relative w-14 h-20 rounded flex-shrink-0 flex items-center justify-center text-[10px] font-bold border ' + t.bg + ' ' + t.bd + ' ' + t.tx}>
-                          {r.mine && <span className="absolute -top-1.5 -left-1.5 bg-[#EA580C] text-white text-[9px] font-black px-1.5 rounded-full">You</span>}
+                          {r.mine && <span className="absolute -top-1.5 -left-1.5 bg-[#C94A17] text-white text-[9px] font-black px-1.5 rounded-full">You</span>}
                           <span className="truncate px-1">{subject}</span>
                         </div>
                         <div className="min-w-0 flex-1">
@@ -994,7 +994,7 @@ export default function HomePage() {
                         <span className="text-[11px] text-stone-400 font-medium">{when}</span>
                         {r.mine
                           ? <span className="inline-block bg-amber-100 text-amber-800 text-[12px] font-bold px-3 py-1.5 rounded-full">Awaiting offers</span>
-                          : <button type="button" onClick={goSell} className="wr-btn wr-btn2 bg-[#F7CF65] hover:bg-amber-400 text-stone-900 text-[13px] font-bold px-5 py-2 rounded-full transition">I have this</button>}
+                          : <button type="button" onClick={goSell} className="wr-btn wr-btn2 bg-[#FFE08A] hover:bg-[#FFD15C] text-stone-900 text-[13px] font-bold px-5 py-2 rounded-full transition">I have this</button>}
                       </div>
                     </div>
                   )
@@ -1013,7 +1013,7 @@ export default function HomePage() {
                 { n: 3, icon: 'fa-book-bookmark', t: 'Sell your books', d: 'List your old books in minutes and help other students.' },
               ].map(st => (
                 <div key={st.n} className="bg-[#FFF9EA] border border-amber-200 rounded-2xl p-5 flex items-start gap-4">
-                  <span className="w-11 h-11 rounded-full bg-[#F7CF65] text-stone-900 flex items-center justify-center shrink-0"><i className={'fa-solid ' + st.icon + ' text-[16px]'} /></span>
+                  <span className="w-11 h-11 rounded-full bg-[#FFE08A] text-stone-900 flex items-center justify-center shrink-0"><i className={'fa-solid ' + st.icon + ' text-[16px]'} /></span>
                   <div>
                     <h3 className="text-[15px] font-bold text-stone-900">{st.n}. {st.t}</h3>
                     <p className="text-[13px] text-stone-600 mt-0.5 leading-snug">{st.d}</p>

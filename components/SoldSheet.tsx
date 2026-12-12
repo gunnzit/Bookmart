@@ -66,12 +66,12 @@ export default function SoldSheet({
 
   const row = (on: boolean) =>
     'w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-left active:scale-[0.99] transition-transform ' +
-    (on ? 'bg-[#FFF1EA] border-2 border-[#E8632B]' : 'bg-[#FFF7F2] border border-[#F0E2DA]')
+    (on ? 'bg-[#FFF1EA] border-2 border-[#C94A17]' : 'bg-[#FFF7F2] border border-[#F0E2DA]')
 
   return (
     <div className="fixed inset-0 z-[400] bg-black/45 flex items-end md:items-center justify-center" onClick={onClose}>
       <div
-        className="bg-white rounded-t-[28px] md:rounded-[28px] p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-[0_-10px_35px_rgba(30,27,25,0.2)] font-['Plus_Jakarta_Sans',sans-serif] text-[#1E1B19]"
+        className="bg-white rounded-t-[28px] md:rounded-[28px] p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-[0_-10px_35px_rgba(30,27,25,0.2)] font-['Plus_Jakarta_Sans',sans-serif] text-[#1C1916]"
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)' }}
         onClick={e => e.stopPropagation()}
       >
@@ -97,14 +97,14 @@ export default function SoldSheet({
             )}
             {buyers.map(b => (
               <button key={b.id} type="button" onClick={() => setPick(b.id)} className={row(pick === b.id)}>
-                <span className="w-9 h-9 rounded-full bg-[#FCE3D6] text-[#C4501A] flex items-center justify-center text-[14px] font-bold shrink-0">
+                <span className="w-9 h-9 rounded-full bg-[#FCE3D6] text-[#C94A17] flex items-center justify-center text-[14px] font-bold shrink-0">
                   {b.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="block text-[15px] font-semibold truncate">{b.name}</span>
                   <span className="block text-[12px] text-[#9A908A]">Chatted about this book</span>
                 </span>
-                {pick === b.id && <span className="material-symbols-outlined text-[20px] text-[#E8632B]" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>}
+                {pick === b.id && <span className="material-symbols-outlined text-[20px] text-[#C94A17]" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>}
               </button>
             ))}
             <button type="button" onClick={() => setPick('elsewhere')} className={row(pick === 'elsewhere')}>
@@ -115,7 +115,7 @@ export default function SoldSheet({
                 <span className="block text-[15px] font-semibold">Sold somewhere else</span>
                 <span className="block text-[12px] text-[#9A908A]">Outside the app, or someone I did not chat with</span>
               </span>
-              {pick === 'elsewhere' && <span className="material-symbols-outlined text-[20px] text-[#E8632B]" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>}
+              {pick === 'elsewhere' && <span className="material-symbols-outlined text-[20px] text-[#C94A17]" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>}
             </button>
           </div>
         )}
@@ -127,7 +127,7 @@ export default function SoldSheet({
           <button
             onClick={confirm}
             disabled={!pick || busy}
-            className="flex-1 h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full disabled:opacity-40 active:scale-[0.98] transition-transform"
+            className="flex-1 h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full disabled:opacity-40 active:scale-[0.98] transition-transform"
           >
             {busy ? 'Saving…' : 'Mark as sold'}
           </button>

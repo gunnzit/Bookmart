@@ -9,7 +9,7 @@ const WHATSAPP_LINK = 'https://wa.me/918872235738'
 export default function DesktopFooter() {
   const col = 'text-[13px] text-stone-300 hover:text-white transition-colors'
   return (
-    <footer className="hidden lg:block bg-[#1c1c19] text-white mt-20 font-['Plus_Jakarta_Sans',sans-serif]">
+    <footer className="hidden lg:block bg-[#1C1916] text-white mt-20 font-['Plus_Jakarta_Sans',sans-serif]">
       <div className="max-w-[1200px] mx-auto px-6 pt-14 pb-8">
         <div className="grid grid-cols-[1.4fr_1fr_1fr_1.4fr] gap-10">
           <div>
@@ -39,10 +39,10 @@ export default function DesktopFooter() {
             <h4 className="text-[13px] font-bold mb-3">Need help?</h4>
             <p className="text-[13px] text-stone-300 mb-3">Message us on WhatsApp for questions about a book or an order.</p>
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-white/10 hover:bg-white/15 transition-colors rounded-2xl px-4 py-3">
-              <i className="fa-brands fa-whatsapp text-[22px] text-[#F7CF65]" />
+              <i className="fa-brands fa-whatsapp text-[22px] text-[#FFE08A]" />
               <span>
                 <span className="block text-[11px] text-stone-300">WhatsApp support</span>
-                <span className="block text-[17px] font-bold text-[#F7CF65]">{WHATSAPP_TEXT}</span>
+                <span className="block text-[17px] font-bold text-[#FFE08A]">{WHATSAPP_TEXT}</span>
               </span>
             </a>
           </div>

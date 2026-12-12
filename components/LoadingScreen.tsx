@@ -25,7 +25,7 @@ export default function LoadingScreen({ delayMs = 0, out = false, label = '' }: 
         className="absolute inset-0 flex flex-col items-center justify-center px-8"
         style={{
           paddingBottom: 90,
-          background: 'linear-gradient(180deg, #F7CF65 0%, #FBDD8A 55%, #FAF8F5 100%)',
+          background: 'linear-gradient(180deg, #FFE08A 0%, #FBDD8A 55%, #FAF8F5 100%)',
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           animation: 'wrLdFade 0.2s ease ' + delayMs + 'ms both',
         }}
@@ -38,7 +38,7 @@ export default function LoadingScreen({ delayMs = 0, out = false, label = '' }: 
         </div>
 
         {/* What is happening, in words */}
-        <p className="wr-ld flex items-center" style={{ marginTop: 26, fontSize: 15, fontWeight: 700, color: '#1E1B19', animation: 'wrLdFade .4s ease .15s both' }}>
+        <p className="wr-ld flex items-center" style={{ marginTop: 26, fontSize: 15, fontWeight: 700, color: '#1C1916', animation: 'wrLdFade .4s ease .15s both' }}>
           {text}
           <span aria-hidden className="inline-flex" style={{ marginLeft: 2 }}>
             {[0, 1, 2].map(i => (
@@ -46,13 +46,13 @@ export default function LoadingScreen({ delayMs = 0, out = false, label = '' }: 
             ))}
           </span>
         </p>
-        <p className="wr-ld" style={{ marginTop: 4, fontSize: 12, fontWeight: 500, color: '#5C4300', animation: 'wrLdFade .4s ease .3s both' }}>
+        <p className="wr-ld" style={{ marginTop: 4, fontSize: 12, fontWeight: 500, color: '#1C1916', animation: 'wrLdFade .4s ease .3s both' }}>
           Second-hand books from students near you
         </p>
 
         {/* Progress bar */}
         <div className="overflow-hidden rounded-full" style={{ marginTop: 22, width: 150, height: 5, background: 'rgba(30,27,25,0.12)' }}>
-          <div className="wr-ld h-full rounded-full" style={{ width: '34%', background: '#1E1B19', animation: 'wrLdBar 1.1s ease-in-out infinite' }} />
+          <div className="wr-ld h-full rounded-full" style={{ width: '34%', background: '#1C1916', animation: 'wrLdBar 1.1s ease-in-out infinite' }} />
         </div>
       </div>
     </div>

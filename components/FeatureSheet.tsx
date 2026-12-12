@@ -77,7 +77,7 @@ function DeviceWindow({ src, device, onFailed }: { src: string; device: Device; 
   )
 
   if (device === 'phone') return (
-    <div className="mx-auto w-full max-w-[300px] rounded-[2.25rem] bg-[#1c1c19] p-2 shadow-[0_12px_30px_rgba(28,28,25,0.25)]">
+    <div className="mx-auto w-full max-w-[300px] rounded-[2.25rem] bg-[#1C1916] p-2 shadow-[0_12px_30px_rgba(28,28,25,0.25)]">
       {screen}
       <p className="text-center text-[10px] text-white/70 py-1.5">Live preview · only you can see this</p>
     </div>
@@ -86,11 +86,11 @@ function DeviceWindow({ src, device, onFailed }: { src: string; device: Device; 
   // Computer: a laptop screen with a base
   return (
     <div className="mx-auto w-full">
-      <div className="rounded-[14px] bg-[#1c1c19] p-2 pb-1.5 shadow-[0_12px_30px_rgba(28,28,25,0.25)]">
+      <div className="rounded-[14px] bg-[#1C1916] p-2 pb-1.5 shadow-[0_12px_30px_rgba(28,28,25,0.25)]">
         {screen}
         <p className="text-center text-[10px] text-white/70 pt-1.5">Live preview · only you can see this</p>
       </div>
-      <div className="mx-auto h-2.5 w-[112%] -ml-[6%] rounded-b-[10px] bg-gradient-to-b from-[#3a3a36] to-[#1c1c19]" />
+      <div className="mx-auto h-2.5 w-[112%] -ml-[6%] rounded-b-[10px] bg-gradient-to-b from-[#3a3a36] to-[#1C1916]" />
     </div>
   )
 }
@@ -123,10 +123,10 @@ export default function FeatureSheet({ listingId, book, busy, onPay, onClose }: 
     <div className={'relative w-full rounded-xl overflow-hidden bg-[#f6f3ee] flex items-center justify-center ' + h}>
       {photo
         ? <img src={photo} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        : <span className="material-symbols-outlined text-[28px] text-[#795900]/50">menu_book</span>}
+        : <span className="material-symbols-outlined text-[28px] text-[#C94A17]/50">menu_book</span>}
     </div>
   )
-  const tag = <span className="px-1.5 py-0.5 rounded-md bg-[#fbbf24] text-[#1c1c19] font-bold text-[9px] uppercase tracking-wide flex items-center gap-1"><span className="material-symbols-outlined text-[11px]" style={fill}>star</span>Featured</span>
+  const tag = <span className="px-1.5 py-0.5 rounded-md bg-[#FD6830] text-[#1C1916] font-bold text-[9px] uppercase tracking-wide flex items-center gap-1"><span className="material-symbols-outlined text-[11px]" style={fill}>star</span>Featured</span>
   // A plain card next to yours, drawn as soft placeholders (not a real book)
   const plainCard = (h: string) => (
     <div className="bg-white rounded-2xl p-2.5 border border-[#e5e2dd] opacity-55">
@@ -145,7 +145,7 @@ export default function FeatureSheet({ listingId, book, busy, onPay, onClose }: 
         aria-modal="true"
         aria-labelledby="feature-title"
         onClick={e => e.stopPropagation()}
-        className="bg-[#fcf9f4] rounded-t-[28px] md:rounded-[28px] w-full max-w-md md:max-w-2xl max-h-[92vh] flex flex-col shadow-[0_-10px_35px_rgba(30,27,25,0.2)] font-['Plus_Jakarta_Sans',sans-serif] text-[#1c1c19]"
+        className="bg-[#fcf9f4] rounded-t-[28px] md:rounded-[28px] w-full max-w-md md:max-w-2xl max-h-[92vh] flex flex-col shadow-[0_-10px_35px_rgba(30,27,25,0.2)] font-['Plus_Jakarta_Sans',sans-serif] text-[#1C1916]"
       >
         {/* Header */}
         <div className="px-5 pt-3 pb-3 shrink-0">
@@ -196,11 +196,11 @@ export default function FeatureSheet({ listingId, book, busy, onPay, onClose }: 
             <div className="bg-white rounded-[1.5rem] p-3.5 shadow-[0_4px_20px_rgba(28,28,25,0.05)]">
               {view === 'market' ? (
                 <>
-                  <div className="flex items-center gap-1.5 mb-2 text-[11px] font-bold text-[#795900]">
+                  <div className="flex items-center gap-1.5 mb-2 text-[11px] font-bold text-[#C94A17]">
                     <span className="material-symbols-outlined text-[14px]">arrow_upward</span>Shown first on Marketplace
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="bg-white rounded-2xl p-2.5 border-2 border-[#fbbf24] shadow-[0_6px_18px_rgba(251,191,36,0.25)]">
+                    <div className="bg-white rounded-2xl p-2.5 border-2 border-[#FD6830] shadow-[0_6px_18px_rgba(253,104,48,0.25)]">
                       <div className="flex items-center mb-1.5 h-5">{tag}</div>
                       {cover('aspect-[3/4]')}
                       <p className="text-[12px] font-bold leading-snug line-clamp-2 mt-2">{book.title}</p>
@@ -217,14 +217,14 @@ export default function FeatureSheet({ listingId, book, busy, onPay, onClose }: 
                 <>
                   <p className="text-[13px] font-extrabold mb-2">Featured Books</p>
                   <div className="flex gap-2.5">
-                    <div className="w-[46%] shrink-0 bg-white rounded-2xl p-2 border-2 border-[#fbbf24] shadow-[0_6px_18px_rgba(251,191,36,0.25)]">
+                    <div className="w-[46%] shrink-0 bg-white rounded-2xl p-2 border-2 border-[#FD6830] shadow-[0_6px_18px_rgba(253,104,48,0.25)]">
                       <div className="relative">
                         {cover('aspect-[3/4]')}
                         <span className="absolute bottom-1 left-1">{tag}</span>
                       </div>
                       <p className="text-[12px] font-bold leading-snug line-clamp-2 mt-1.5">{book.title}</p>
                       <div className="flex items-baseline gap-1 mt-1">
-                        <span className="text-[13px] font-extrabold text-[#EA580C]">{priceText(book.price)}</span>
+                        <span className="text-[13px] font-extrabold text-[#C94A17]">{priceText(book.price)}</span>
                         {showOrig && <span className="text-[10px] text-[#817661] line-through">₹{book.origPrice}</span>}
                       </div>
                     </div>
@@ -246,7 +246,7 @@ export default function FeatureSheet({ listingId, book, busy, onPay, onClose }: 
             ].map(r => (
               <div key={r.icon} className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[18px] text-[#795900]" style={fill}>{r.icon}</span>
+                  <span className="material-symbols-outlined text-[18px] text-[#C94A17]" style={fill}>{r.icon}</span>
                 </span>
                 <span className="text-[13px] leading-[18px]">{r.t}</span>
               </div>
@@ -261,12 +261,12 @@ export default function FeatureSheet({ listingId, book, busy, onPay, onClose }: 
                 const on = t.tier === tier
                 return (
                   <button key={t.tier} role="radio" aria-checked={on} onClick={() => setTier(t.tier)}
-                    className={'relative rounded-[1.25rem] px-2 pt-4 pb-3 text-center transition-all active:scale-[0.97] ' + (on ? 'bg-gradient-to-b from-[#fff4d6] to-white border-2 border-[#fbbf24] shadow-[0_8px_20px_rgba(251,191,36,0.25)] -translate-y-0.5' : 'bg-white border border-[#e5e2dd]')}>
-                    {t.popular && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#1c1c19] text-white text-[9px] font-bold uppercase tracking-wide">Most popular</span>}
+                    className={'relative rounded-[1.25rem] px-2 pt-4 pb-3 text-center transition-all active:scale-[0.97] ' + (on ? 'bg-gradient-to-b from-[#fff4d6] to-white border-2 border-[#FD6830] shadow-[0_8px_20px_rgba(253,104,48,0.25)] -translate-y-0.5' : 'bg-white border border-[#e5e2dd]')}>
+                    {t.popular && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#1C1916] text-white text-[9px] font-bold uppercase tracking-wide">Most popular</span>}
                     <div className="text-[13px] font-bold">{t.label}</div>
                     <div className="text-[20px] leading-[26px] font-extrabold mt-1">₹{t.price}</div>
                     <div className="text-[11px] text-[#4f4633] mt-0.5">{t.days} days</div>
-                    <div className="text-[10px] text-[#795900] font-semibold mt-1.5">Until {endDate(t.days)}</div>
+                    <div className="text-[10px] text-[#C94A17] font-semibold mt-1.5">Until {endDate(t.days)}</div>
                   </button>
                 )
               })}
@@ -275,15 +275,15 @@ export default function FeatureSheet({ listingId, book, busy, onPay, onClose }: 
 
           {/* 4. Good to know */}
           <section className="flex flex-col gap-2 text-[12px] leading-[17px] text-[#4f4633]">
-            <p className="flex items-start gap-2"><span className="material-symbols-outlined text-[16px] text-[#795900]">event_available</span>Ends by itself on {until}. No auto-renew.</p>
-            <p className="flex items-start gap-2"><span className="material-symbols-outlined text-[16px] text-[#795900]">info</span>Non-refundable once active. If your book sells early, the feature just ends.</p>
+            <p className="flex items-start gap-2"><span className="material-symbols-outlined text-[16px] text-[#C94A17]">event_available</span>Ends by itself on {until}. No auto-renew.</p>
+            <p className="flex items-start gap-2"><span className="material-symbols-outlined text-[16px] text-[#C94A17]">info</span>Non-refundable once active. If your book sells early, the feature just ends.</p>
           </section>
         </div>
 
         {/* Pinned pay bar */}
         <div className="shrink-0 px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] border-t border-[#f0ede9] bg-[#fcf9f4] rounded-b-none md:rounded-b-[28px]">
           <button onClick={() => onPay(tier)} disabled={busy}
-            className="w-full h-[52px] rounded-full bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(251,191,36,0.35)] active:scale-[0.98] transition-transform disabled:opacity-60">
+            className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(253,104,48,0.35)] active:scale-[0.98] transition-transform disabled:opacity-60">
             {busy ? 'Opening payment…' : <>Pay ₹{chosen.price} and feature<span className="material-symbols-outlined text-[18px]">arrow_forward</span></>}
           </button>
           <p className="text-[11px] text-[#817661] text-center mt-2 flex items-center justify-center gap-1">

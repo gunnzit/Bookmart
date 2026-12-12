@@ -13,8 +13,8 @@ export default async function StockLayout({ children }: { children: React.ReactN
   const me = await stockUser()
   if (!me) {
     return (
-      <div className="min-h-screen bg-[#fcf9f4] flex flex-col items-center justify-center gap-3 px-8 text-center font-['Plus_Jakarta_Sans',sans-serif] text-[#1c1c19]">
-        <span className="material-symbols-outlined text-[56px] text-[#795900]">lock</span>
+      <div className="min-h-screen bg-[#fcf9f4] flex flex-col items-center justify-center gap-3 px-8 text-center font-['Plus_Jakarta_Sans',sans-serif] text-[#1C1916]">
+        <span className="material-symbols-outlined text-[56px] text-[#C94A17]">lock</span>
         <h1 className="text-[20px] font-extrabold">This page is for the shop team</h1>
       </div>
     )

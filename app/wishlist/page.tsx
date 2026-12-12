@@ -90,10 +90,10 @@ export default function WishlistPage() {
   const goneCount = items.length - availableCount
   const shown = items.filter(i => (filter === 'all' ? true : filter === 'available' ? !gone(i.listing) : gone(i.listing)))
 
-  const pageCls = "min-h-screen text-[#1c1c19] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
+  const pageCls = "min-h-screen text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
   const pageStyle = { background: '#fcf9f4' }
-  const mainBtn = 'w-full h-[52px] bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] rounded-full active:scale-[0.98] transition-transform'
-  const chip = (on: boolean) => 'whitespace-nowrap px-4 py-2 rounded-full text-[12px] shrink-0 active:scale-95 transition-transform ' + (on ? 'bg-[#fbbf24] text-[#6c4f00] font-semibold ' : 'bg-white text-[#1c1c19] font-medium ') + SHADOW
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const chip = (on: boolean) => 'whitespace-nowrap px-4 py-2 rounded-full text-[12px] shrink-0 active:scale-95 transition-transform ' + (on ? 'bg-[#FD6830] text-[#1C1916] font-semibold ' : 'bg-white text-[#1C1916] font-medium ') + SHADOW
 
   const chips: { key: Filter; label: string }[] = [
     { key: 'all', label: 'All (' + items.length + ')' },
@@ -114,7 +114,7 @@ export default function WishlistPage() {
             <h1 className="text-[20px] font-bold ml-1 truncate">Wishlist</h1>
           </div>
           {isSignedIn && (
-            <button aria-label="Profile" onClick={() => router.push('/profile')} className="w-8 h-8 rounded-full bg-[#fbbf24] text-[#6c4f00] flex items-center justify-center shrink-0 active:scale-95 transition-transform">
+            <button aria-label="Profile" onClick={() => router.push('/profile')} className="w-8 h-8 rounded-full bg-[#FD6830] text-[#1C1916] flex items-center justify-center shrink-0 active:scale-95 transition-transform">
               <span className="material-symbols-outlined text-[18px]">person</span>
             </button>
           )}
@@ -196,7 +196,7 @@ export default function WishlistPage() {
                           : <span>{l.emoji || '📚'}</span>}
                         {isGone && <span className="absolute inset-0 flex items-center justify-center text-[12px] font-semibold bg-white/40">{sold ? 'Sold' : 'Unavailable'}</span>}
                         <button aria-label="Remove from wishlist" disabled={isRemoving} onClick={e => { e.stopPropagation(); removeOne(l.id) }}
-                          className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#795900] shadow-sm active:scale-90 transition-transform disabled:opacity-60">
+                          className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#C94A17] shadow-sm active:scale-90 transition-transform disabled:opacity-60">
                           <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
                         </button>
                       </div>
@@ -220,7 +220,7 @@ export default function WishlistPage() {
                             )}
                             {!isGone && (
                               <button aria-label="Chat to buy" disabled={!!chatBusy} onClick={e => { e.stopPropagation(); startChat(l) }}
-                                className="w-10 h-10 rounded-full bg-[#fbbf24] text-[#6c4f00] shadow-[0_4px_12px_rgba(251,191,36,0.3)] flex items-center justify-center active:scale-95 transition-transform shrink-0 disabled:opacity-60">
+                                className="w-10 h-10 rounded-full bg-[#FD6830] text-[#1C1916] shadow-[0_4px_12px_rgba(253,104,48,0.3)] flex items-center justify-center active:scale-95 transition-transform shrink-0 disabled:opacity-60">
                                 <span className={'material-symbols-outlined text-[20px] ' + (chatBusy === l.id ? 'animate-spin' : '')}>{chatBusy === l.id ? 'progress_activity' : 'chat_bubble'}</span>
                               </button>
                             )}

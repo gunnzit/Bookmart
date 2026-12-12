@@ -73,7 +73,7 @@ export function ConversationList({ rows, status, reload, tab, setTab, activeId }
   activeId?: string
 }) {
   const router = useRouter()
-  const mainBtn = 'w-full h-[52px] bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
   const shown = rows.filter(r => tab === 'all' || r.role === tab)
   const chips: { key: ConvTab; label: string }[] = [
     { key: 'all', label: 'All' },
@@ -86,7 +86,7 @@ export function ConversationList({ rows, status, reload, tab, setTab, activeId }
       <div className="flex gap-2 mb-4 overflow-x-auto -mx-5 px-5 lg:mx-0 lg:px-0" style={{ scrollbarWidth: 'none' }}>
         {chips.map(c => (
           <button key={c.key} onClick={() => setTab(c.key)}
-            className={'shrink-0 h-9 px-4 rounded-full text-[13px] font-semibold transition-colors ' + (tab === c.key ? 'bg-[#fbbf24] text-[#6c4f00] lg:bg-[#F7CF65]' : 'bg-white text-[#1c1c19] ' + SHADOW)}>
+            className={'shrink-0 h-9 px-4 rounded-full text-[13px] font-semibold transition-colors ' + (tab === c.key ? 'bg-[#FD6830] text-[#1C1916] lg:bg-[#FFE08A]' : 'bg-white text-[#1C1916] ' + SHADOW)}>
             {c.label}
           </button>
         ))}
@@ -123,26 +123,26 @@ export function ConversationList({ rows, status, reload, tab, setTab, activeId }
             return (
               <li key={c.id}>
                 <button onClick={() => router.push('/messages/' + c.id)}
-                  className={'w-full text-left bg-white rounded-[2rem] p-3 flex items-center gap-3 active:scale-[0.99] transition-transform lg:rounded-2xl lg:border lg:hover:bg-[#faf7f1] ' + SHADOW + (activeId === c.id ? ' lg:border-[#F7CF65] lg:ring-2 lg:ring-[#F7CF65]/60' : ' lg:border-stone-200')}>
+                  className={'w-full text-left bg-white rounded-[2rem] p-3 flex items-center gap-3 active:scale-[0.99] transition-transform lg:rounded-2xl lg:border lg:hover:bg-[#faf7f1] ' + SHADOW + (activeId === c.id ? ' lg:border-[#FFE08A] lg:ring-2 lg:ring-[#FFE08A]/60' : ' lg:border-stone-200')}>
                   <div className="relative w-12 h-14 rounded-[10px] overflow-hidden shrink-0 bg-[#f0ede9] flex items-center justify-center">
                     {img
                       ? <img src={img} alt="" className={'w-full h-full object-cover ' + (sold ? 'opacity-50' : '')} />
-                      : <span className="material-symbols-outlined text-[22px] text-[#795900]/50">menu_book</span>}
+                      : <span className="material-symbols-outlined text-[22px] text-[#C94A17]/50">menu_book</span>}
                     {sold && <span className="absolute inset-0 flex items-center justify-center text-[11px] font-semibold bg-white/40">Sold</span>}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className={'text-[15px] truncate ' + (c.unread ? 'font-bold' : 'font-semibold')}>{c.otherName}</h3>
-                      <span className={'text-[12px] shrink-0 ' + (c.unread ? 'text-[#795900] font-semibold' : 'text-[#817661]')}>{when(c.lastAt)}</span>
+                      <span className={'text-[12px] shrink-0 ' + (c.unread ? 'text-[#C94A17] font-semibold' : 'text-[#817661]')}>{when(c.lastAt)}</span>
                     </div>
                     <p className="text-[12px] text-[#817661] truncate mt-0.5">
                       {c.listing?.title} · {c.role === 'buying' ? 'Buying' : 'Selling'}{sold ? ' · Sold' : ''}
                     </p>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <p className={'text-[14px] truncate flex-1 ' + (c.unread ? 'text-[#1c1c19] font-semibold' : 'text-[#4f4633]')}>
+                      <p className={'text-[14px] truncate flex-1 ' + (c.unread ? 'text-[#1C1916] font-semibold' : 'text-[#4f4633]')}>
                         {c.lastMine ? 'You: ' : ''}{preview(c.lastText)}
                       </p>
-                      {c.unread && <span aria-label="Unread" className="w-2.5 h-2.5 rounded-full bg-[#fbbf24] shrink-0" />}
+                      {c.unread && <span aria-label="Unread" className="w-2.5 h-2.5 rounded-full bg-[#FD6830] shrink-0" />}
                     </div>
                   </div>
                 </button>
@@ -176,7 +176,7 @@ export function DesktopConversationPane({ activeId }: { activeId?: string }) {
     <aside aria-label="Conversations" className="hidden lg:block w-[340px] shrink-0 sticky top-[84px] self-start max-h-[calc(100vh-100px)] overflow-y-auto pb-2" style={{ scrollbarWidth: 'thin' }}>
       <div className="flex items-baseline justify-between mb-3">
         <h2 className="text-[22px] font-black tracking-tight">Messages</h2>
-        {unread > 0 && <span className="text-[12px] text-[#795900] font-semibold">{unread} new</span>}
+        {unread > 0 && <span className="text-[12px] text-[#C94A17] font-semibold">{unread} new</span>}
       </div>
       <ConversationList rows={rows} status={status} reload={reload} tab={tab} setTab={setTab} activeId={activeId} />
     </aside>

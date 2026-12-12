@@ -12,9 +12,9 @@ export default function MessagesPage() {
   const { rows, status, reload } = useConversations(isLoaded && !!isSignedIn)
   const [tab, setTab] = useState<ConvTab>('all')
 
-  const pageCls = "min-h-screen text-[#1c1c19] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
+  const pageCls = "min-h-screen text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]"
   const pageStyle = { background: '#fcf9f4' }
-  const mainBtn = 'w-full h-[52px] bg-[#fbbf24] text-[#6c4f00] text-[15px] font-bold shadow-[0_4px_14px_rgba(251,191,36,0.35)] rounded-full active:scale-[0.98] transition-transform'
+  const mainBtn = 'w-full h-[52px] bg-[#FD6830] text-[#1C1916] text-[15px] font-bold shadow-[0_4px_14px_rgba(253,104,48,0.35)] rounded-full active:scale-[0.98] transition-transform'
 
   const unreadTotal = rows.filter(r => r.unread).length
 
@@ -27,7 +27,7 @@ export default function MessagesPage() {
           </button>
           <div className="flex-1 min-w-0 flex flex-col items-center text-center">
             <h1 className="text-[20px] font-bold leading-tight">Messages</h1>
-            {unreadTotal > 0 && <span className="text-[12px] text-[#795900] font-semibold">{unreadTotal} new</span>}
+            {unreadTotal > 0 && <span className="text-[12px] text-[#C94A17] font-semibold">{unreadTotal} new</span>}
           </div>
           <span className="w-10 shrink-0" />
         </div>
@@ -45,13 +45,13 @@ export default function MessagesPage() {
             <div className="lg:w-[340px] lg:shrink-0">
               <div className="hidden lg:flex items-baseline justify-between mb-3">
                 <h2 className="text-[22px] font-black tracking-tight">Messages</h2>
-                {unreadTotal > 0 && <span className="text-[12px] text-[#795900] font-semibold">{unreadTotal} new</span>}
+                {unreadTotal > 0 && <span className="text-[12px] text-[#C94A17] font-semibold">{unreadTotal} new</span>}
               </div>
               <ConversationList rows={rows} status={status} reload={reload} tab={tab} setTab={setTab} />
             </div>
             <section aria-label="No conversation open" className="hidden lg:flex flex-1 min-w-0 min-h-[520px] bg-white rounded-3xl border border-stone-200 shadow-sm items-center justify-center text-center p-10">
               <div>
-                <div className="w-16 h-16 rounded-full bg-[#F7CF65]/40 text-[#795900] flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 rounded-full bg-[#FFE08A]/40 text-[#C94A17] flex items-center justify-center mx-auto mb-4">
                   <span className="material-symbols-outlined text-[30px]">chat</span>
                 </div>
                 <h2 className="text-[20px] font-bold mb-1">Pick a conversation</h2>

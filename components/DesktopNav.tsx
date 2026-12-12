@@ -60,7 +60,7 @@ export default function DesktopNav() {
     router.push(q ? '/marketplace?q=' + encodeURIComponent(q) : '/marketplace')
   }
 
-  const iconBtn = 'relative w-10 h-10 rounded-full flex items-center justify-center text-[#1c1c19] hover:bg-[#f0ede9] transition-colors'
+  const iconBtn = 'relative w-10 h-10 rounded-full flex items-center justify-center text-[#1C1916] hover:bg-[#f0ede9] transition-colors'
 
   if (HIDE_ON.some(h => pathname === h || pathname.startsWith(h + '/'))) return null
 
@@ -75,7 +75,7 @@ export default function DesktopNav() {
             const on = l.match(pathname)
             return (
               <Link key={l.href} href={l.href} aria-current={on ? 'page' : undefined}
-                className={'px-4 py-1.5 rounded-full text-[14px] transition-colors ' + (on ? 'bg-[#F7CF65] text-[#1c1c19] font-bold' : 'text-[#4f4633] font-semibold hover:bg-[#f0ede9]')}>
+                className={'px-4 py-1.5 rounded-full text-[14px] transition-colors ' + (on ? 'bg-[#FFE08A] text-[#1C1916] font-bold' : 'text-[#4f4633] font-semibold hover:bg-[#f0ede9]')}>
                 {l.label}
               </Link>
             )
@@ -88,7 +88,7 @@ export default function DesktopNav() {
             onChange={e => onType(e.target.value)}
             aria-label="Search books, authors, schools"
             placeholder="Search books, authors, schools"
-            className="w-full h-11 bg-white pl-10 pr-4 rounded-full text-[14px] font-medium placeholder:text-[#817661] border border-stone-200 outline-none focus:ring-2 focus:ring-[#F7CF65]"
+            className="w-full h-11 bg-white pl-10 pr-4 rounded-full text-[14px] font-medium placeholder:text-[#817661] border border-stone-200 outline-none focus:ring-2 focus:ring-[#FFE08A]"
           />
         </form>
         <div className="flex items-center gap-1 shrink-0">
@@ -98,11 +98,11 @@ export default function DesktopNav() {
           <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
             <i className="fa-regular fa-comment-dots text-[16px]" />
             {unread > 0 && (
-              <span className="absolute top-0 right-0 bg-[#EA580C] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#fcf9f4] leading-tight">{unread > 9 ? '9+' : unread}</span>
+              <span className="absolute top-0 right-0 bg-[#C94A17] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#fcf9f4] leading-tight">{unread > 9 ? '9+' : unread}</span>
             )}
           </button>
           <button type="button" aria-label={isSignedIn ? 'Profile' : 'Sign in'} onClick={() => (isSignedIn ? router.push('/profile') : goSignIn())}
-            className="ml-1 w-10 h-10 bg-[#F7CF65] rounded-full flex items-center justify-center text-[#1c1c19] hover:brightness-95 transition">
+            className="ml-1 w-10 h-10 bg-[#FFE08A] rounded-full flex items-center justify-center text-[#1C1916] hover:brightness-95 transition">
             <i className="fa-regular fa-user text-[15px]" />
           </button>
         </div>

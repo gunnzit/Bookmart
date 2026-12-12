@@ -128,7 +128,7 @@ export default function GlassNav() {
                   onClick={() => go(t.key, t.href)}
                   aria-label={t.label}
                   aria-current={on ? 'page' : undefined}
-                  className={'relative before:content-[""] before:absolute before:-inset-y-2 before:-inset-x-0.5 flex items-center justify-center h-8 rounded-full select-none transition-all duration-300 ease-out active:scale-95 ' + (on ? 'px-3.5 bg-[#F7CF65] text-stone-900 font-bold shadow-xs' : 'w-8 text-stone-500 hover:text-stone-800')}
+                  className={'relative before:content-[""] before:absolute before:-inset-y-2 before:-inset-x-0.5 flex items-center justify-center h-8 rounded-full select-none transition-all duration-300 ease-out active:scale-95 ' + (on ? 'px-3.5 bg-[#FFE08A] text-stone-900 font-bold shadow-xs' : 'w-8 text-stone-500 hover:text-stone-800')}
                 >
                   <i className={'fa-solid ' + t.icon + ' text-xs transition-colors'} />
                   <span

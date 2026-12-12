@@ -56,7 +56,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 function Tick({ on }: { on: boolean }) {
   return (
-    <span className={'w-6 h-6 rounded-full shrink-0 flex items-center justify-center transition-colors ' + (on ? 'bg-[#E8632B] text-white lg:bg-[#F7CF65] lg:text-stone-900' : 'border-2 border-[#E0D2CA] bg-white')}>
+    <span className={'w-6 h-6 rounded-full shrink-0 flex items-center justify-center transition-colors ' + (on ? 'bg-[#C94A17] text-white lg:bg-[#FFE08A] lg:text-stone-900' : 'border-2 border-[#E0D2CA] bg-white')}>
       {on && <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'wght' 700" }}>check</span>}
     </span>
   )
@@ -90,7 +90,7 @@ function CoverTile({ src, icon, square, dim, onOpen }: { src: string; icon: stri
           onError={() => setState('bad')}
         />
       )}
-      {state !== 'ok' && <span className="material-symbols-outlined text-[26px] text-[#C4501A]/60">{icon}</span>}
+      {state !== 'ok' && <span className="material-symbols-outlined text-[26px] text-[#C94A17]/60">{icon}</span>}
     </div>
   )
 }
@@ -431,18 +431,18 @@ export default function SchoolSetsPage() {
   const matches = (name: string) => !query || name.toLowerCase().includes(query)
   const noMatches = !!query && SECTIONS.every(s => (kit[s] as { name: string }[]).every(it => !matches(it.name)))
 
-  const iconBtn = 'relative w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#1E1B19] active:scale-90 transition-transform ' + SHADOW
-  const sheetInput = 'w-full px-4 py-3 rounded-2xl bg-[#FFF1EA] text-[14px] text-[#1E1B19] placeholder:text-[#9A908A] border border-transparent focus:outline-none focus:bg-white focus:border-[#E8632B] focus:ring-2 focus:ring-[#E8632B]/20'
-  const pill = (on: boolean) => 'px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-colors active:scale-95 ' + (on ? 'bg-[#E8632B] text-white font-semibold lg:bg-[#F7CF65] lg:text-stone-900' : 'bg-[#FFF1EA] text-[#1E1B19] font-medium')
+  const iconBtn = 'relative w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#1C1916] active:scale-90 transition-transform ' + SHADOW
+  const sheetInput = 'w-full px-4 py-3 rounded-2xl bg-[#FFF1EA] text-[14px] text-[#1C1916] placeholder:text-[#9A908A] border border-transparent focus:outline-none focus:bg-white focus:border-[#C94A17] focus:ring-2 focus:ring-[#C94A17]/20'
+  const pill = (on: boolean) => 'px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-colors active:scale-95 ' + (on ? 'bg-[#C94A17] text-white font-semibold lg:bg-[#FFE08A] lg:text-stone-900' : 'bg-[#FFF1EA] text-[#1C1916] font-medium')
 
   // The main checkout button inside the bag
   const bagCheckout = isSignedIn ? (
-    <button onClick={handleCheckout} className="w-full h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">
+    <button onClick={handleCheckout} className="w-full h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">
       Checkout · ₹{bagTotal.toLocaleString('en-IN')}
     </button>
   ) : (
     <SignInButton mode="modal">
-      <button className="w-full h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">
+      <button className="w-full h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">
         Sign in to order
       </button>
     </SignInButton>
@@ -471,7 +471,7 @@ export default function SchoolSetsPage() {
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-[12px] text-[#9A908A]">{items.length} {items.length === 1 ? 'item' : 'items'}</span>
             {(s === 'notebooks' || s === 'stationery') && (
-              <button onClick={() => setCustomize(s as 'notebooks' | 'stationery')} className="px-3 py-1 rounded-full bg-[#FFF1EA] text-[#C4501A] text-[12px] font-semibold active:scale-95 transition-transform">
+              <button onClick={() => setCustomize(s as 'notebooks' | 'stationery')} className="px-3 py-1 rounded-full bg-[#FFF1EA] text-[#C94A17] text-[12px] font-semibold active:scale-95 transition-transform">
                 Customize
               </button>
             )}
@@ -489,7 +489,7 @@ export default function SchoolSetsPage() {
 
             const notifyBtn = oos ? (
               <button onClick={e => { e.stopPropagation(); openNotify(it.name) }} className={'px-3 py-1.5 rounded-full bg-white text-[12px] font-semibold flex items-center gap-1 shrink-0 active:scale-95 transition-transform ' + SHADOW}>
-                <span className="material-symbols-outlined text-[14px] text-[#E8632B]">notifications</span>Notify me
+                <span className="material-symbols-outlined text-[14px] text-[#C94A17]">notifications</span>Notify me
               </button>
             ) : null
 
@@ -579,7 +579,7 @@ export default function SchoolSetsPage() {
                           <span className="material-symbols-outlined text-[18px]">remove</span>
                         </button>
                         <span className="w-6 text-center text-[14px] font-semibold tabular-nums">{qty}</span>
-                        <button aria-label="Increase quantity" disabled={qty >= recommended * 2} onClick={() => setQty(i, qty + 1)} className="w-8 h-8 rounded-full bg-[#E8632B] text-white flex items-center justify-center active:scale-90 transition-transform disabled:opacity-40">
+                        <button aria-label="Increase quantity" disabled={qty >= recommended * 2} onClick={() => setQty(i, qty + 1)} className="w-8 h-8 rounded-full bg-[#C94A17] text-white flex items-center justify-center active:scale-90 transition-transform disabled:opacity-40">
                           <span className="material-symbols-outlined text-[18px]">add</span>
                         </button>
                       </div>
@@ -602,7 +602,7 @@ export default function SchoolSetsPage() {
       <div className="flex flex-col gap-2.5 text-[14px]">
         <div className="flex justify-between"><span className="text-[#5E5650]">Items selected</span><span className="font-semibold">{selectedCount} of {totalListed}</span></div>
         {youSave > 0 && <div className="flex justify-between"><span className="text-[#5E5650]">Bought separately</span><span className="text-[#9A908A] line-through">₹{market.toLocaleString('en-IN')}</span></div>}
-        {youSave > 0 && <div className="flex justify-between"><span className="text-[#C4501A] font-semibold">You save</span><span className="text-[#C4501A] font-bold">₹{youSave.toLocaleString('en-IN')}</span></div>}
+        {youSave > 0 && <div className="flex justify-between"><span className="text-[#C94A17] font-semibold">You save</span><span className="text-[#C94A17] font-bold">₹{youSave.toLocaleString('en-IN')}</span></div>}
         <div className="flex justify-between"><span className="text-[#5E5650]">Subtotal</span><span className="font-semibold">₹{kitSubtotal.toLocaleString('en-IN')}</span></div>
         <div className="flex justify-between"><span className="text-[#5E5650]">Delivery</span><span className="font-semibold">Pickup free · Home ₹{DELIVERY_FEE}</span></div>
         <div className="flex justify-between items-baseline border-t border-[#F0E2DA] pt-3 mt-1">
@@ -611,7 +611,7 @@ export default function SchoolSetsPage() {
         </div>
         {kitSubtotal > 0 && <p className="text-[12px] text-[#9A908A] -mt-1 text-right">₹{(kitSubtotal + DELIVERY_FEE).toLocaleString('en-IN')} with home delivery</p>}
       </div>
-      <button onClick={handleAddToBag} disabled={!canAdd} className="w-full h-[52px] mt-4 bg-[#F7CF65] text-stone-900 text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
+      <button onClick={handleAddToBag} disabled={!canAdd} className="w-full h-[52px] mt-4 bg-[#FFE08A] text-stone-900 text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform disabled:opacity-50 disabled:cursor-not-allowed">
         Add to bag
       </button>
       <button onClick={() => setBagOpen(true)} className={'w-full h-11 mt-2.5 bg-white text-[14px] font-semibold rounded-full active:scale-[0.98] transition-transform ' + SHADOW}>
@@ -623,7 +623,7 @@ export default function SchoolSetsPage() {
 
   return (
     <div
-      className="min-h-screen text-[#1E1B19] antialiased font-['Plus_Jakarta_Sans',sans-serif] lg:bg-[#fcf9f4]!"
+      className="min-h-screen text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif] lg:bg-[#fcf9f4]!"
       style={{ background: 'linear-gradient(180deg, #FDEADF 0%, #FFF7F2 100%)' }}
     >
       <LocationSheet open={sheetOpen} onClose={() => setSheetOpen(false)} place={place} onSelect={setPlace} />
@@ -644,11 +644,11 @@ export default function SchoolSetsPage() {
           <div className="bg-white rounded-[28px] p-6 max-w-sm w-full shadow-[0_10px_30px_rgba(120,70,40,0.2)]" onClick={e => e.stopPropagation()}>
             <h3 className="text-[18px] font-bold text-center mb-2">Remove from kit?</h3>
             <p className="text-[14px] text-[#5E5650] text-center mb-5">
-              <strong className="text-[#1E1B19]">{warnItemName()}</strong> is on the official {shortName} book list.
+              <strong className="text-[#1C1916]">{warnItemName()}</strong> is on the official {shortName} book list.
             </p>
             <div className="flex gap-2.5">
               <button onClick={() => setWarnModal(null)} className="flex-1 h-12 rounded-full bg-white border border-[#F0E2DA] text-[15px] font-semibold active:scale-95 transition-transform">Keep it</button>
-              <button onClick={confirmUncheck} className="flex-1 h-12 rounded-full border-2 border-[#E8632B] text-[#C4501A] text-[15px] font-semibold active:scale-95 transition-transform">Yes, remove</button>
+              <button onClick={confirmUncheck} className="flex-1 h-12 rounded-full border-2 border-[#C94A17] text-[#C94A17] text-[15px] font-semibold active:scale-95 transition-transform">Yes, remove</button>
             </div>
           </div>
         </div>
@@ -665,8 +665,8 @@ export default function SchoolSetsPage() {
                   <span className="material-symbols-outlined text-[28px]">check_circle</span>
                 </div>
                 <h3 className="text-[18px] font-bold text-center mb-1">You are on the list</h3>
-                <p className="text-[14px] text-[#5E5650] text-center mb-5">We will WhatsApp you when <strong className="text-[#1E1B19]">{notifyFor}</strong> is back.</p>
-                <button onClick={() => setNotifyFor(null)} className="w-full h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Done</button>
+                <p className="text-[14px] text-[#5E5650] text-center mb-5">We will WhatsApp you when <strong className="text-[#1C1916]">{notifyFor}</strong> is back.</p>
+                <button onClick={() => setNotifyFor(null)} className="w-full h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Done</button>
               </>
             ) : (
               <>
@@ -686,7 +686,7 @@ export default function SchoolSetsPage() {
                     <input value={notifyPhone} onChange={e => setNotifyPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="WhatsApp number" type="text" inputMode="numeric" className={sheetInput} />
                   </div>
                 </div>
-                <button onClick={submitNotify} disabled={notifyBusy} className="w-full h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
+                <button onClick={submitNotify} disabled={notifyBusy} className="w-full h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
                   {notifyBusy ? 'Saving…' : 'Notify me'}
                 </button>
               </>
@@ -740,7 +740,7 @@ export default function SchoolSetsPage() {
               </div>
             )}
 
-            <button onClick={() => setCustomize(null)} className="w-full h-[52px] mt-6 bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Done</button>
+            <button onClick={() => setCustomize(null)} className="w-full h-[52px] mt-6 bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Done</button>
           </div>
         </div>
       )}
@@ -763,7 +763,7 @@ export default function SchoolSetsPage() {
             {cart.length === 0 ? (
               <div className="py-6 text-center">
                 <p className="text-[14px] text-[#5E5650] mb-4">Pick a class, tick what you need and tap Add to bag.</p>
-                <button onClick={() => setBagOpen(false)} className="w-full h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Choose a kit</button>
+                <button onClick={() => setBagOpen(false)} className="w-full h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Choose a kit</button>
               </div>
             ) : (
               <>
@@ -836,9 +836,9 @@ export default function SchoolSetsPage() {
       {/* Toast after adding to the bag */}
       {toast && (
         <div className="fixed inset-x-0 flex justify-center pointer-events-none px-5" style={{ zIndex: 350, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 150px)' }}>
-          <div className="pointer-events-auto bg-[#1E1B19] text-white rounded-full pl-4 pr-1.5 py-1.5 flex items-center gap-3 shadow-[0_10px_28px_rgba(30,27,25,0.28)]">
+          <div className="pointer-events-auto bg-[#1C1916] text-white rounded-full pl-4 pr-1.5 py-1.5 flex items-center gap-3 shadow-[0_10px_28px_rgba(30,27,25,0.28)]">
             <span className="text-[13px]">{toast}</span>
-            <button onClick={() => { setToast(''); setBagOpen(true) }} className="px-3.5 py-1.5 rounded-full bg-white text-[#1E1B19] text-[13px] font-semibold active:scale-95 transition-transform">View bag</button>
+            <button onClick={() => { setToast(''); setBagOpen(true) }} className="px-3.5 py-1.5 rounded-full bg-white text-[#1C1916] text-[13px] font-semibold active:scale-95 transition-transform">View bag</button>
           </div>
         </div>
       )}
@@ -851,19 +851,19 @@ export default function SchoolSetsPage() {
         <header className="mb-4">
           <div className="flex items-center justify-between">
             <a href="/" className="lg:hidden text-[26px] font-extrabold tracking-tight leading-none active:scale-95 transition-transform">
-              Page<span className="text-[#E8632B]">plus</span>
+              Page<span className="text-[#C94A17]">plus</span>
             </a>
             <div className="flex items-center gap-2.5 lg:ml-auto">
               <nav className="hidden md:flex lg:hidden items-center gap-1 mr-2">
-                <a href="/" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Home</a>
-                <a href="/marketplace" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Market</a>
-                <a href="/books" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Books</a>
-                <a href="/profile" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Profile</a>
+                <a href="/" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Home</a>
+                <a href="/marketplace" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Market</a>
+                <a href="/books" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Books</a>
+                <a href="/profile" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Profile</a>
               </nav>
               <button aria-label={bagCount > 0 ? 'Bag, ' + bagCount + ' items' : 'Bag'} onClick={() => setBagOpen(true)} className={iconBtn}>
                 <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
                 {bagCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E8632B] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#FFF7F2]">{bagCount}</span>
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C94A17] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#FFF7F2]">{bagCount}</span>
                 )}
               </button>
               {isSignedIn ? (
@@ -893,7 +893,7 @@ export default function SchoolSetsPage() {
             onChange={e => setQ(e.target.value)}
             placeholder="Search in this kit…"
             type="text"
-            className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1E1B19] placeholder:text-[#9A908A] focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1C1916] placeholder:text-[#9A908A] focus:outline-none"
           />
           {q && (
             <button aria-label="Clear search" onClick={() => setQ('')} className="w-8 h-8 rounded-full bg-[#FFF1EA] flex items-center justify-center shrink-0">
@@ -918,7 +918,7 @@ export default function SchoolSetsPage() {
                   const on = n === selectedSchool
                   return (
                     <button key={n} onClick={() => pickSchool(n)}
-                      className={'px-4 py-2 rounded-full text-[13px] whitespace-nowrap shrink-0 active:scale-95 transition-transform ' + (on ? 'bg-[#E8632B] text-white font-semibold lg:bg-[#F7CF65] lg:text-stone-900 ' : 'bg-white text-[#1E1B19] font-medium ') + SHADOW}>
+                      className={'px-4 py-2 rounded-full text-[13px] whitespace-nowrap shrink-0 active:scale-95 transition-transform ' + (on ? 'bg-[#C94A17] text-white font-semibold lg:bg-[#FFE08A] lg:text-stone-900 ' : 'bg-white text-[#1C1916] font-medium ') + SHADOW}>
                       {SHORT_NAME[n] || n}
                     </button>
                   )
@@ -929,7 +929,7 @@ export default function SchoolSetsPage() {
                   const on = c === selectedClass
                   return (
                     <button key={c} onClick={() => setSelectedClass(c)}
-                      className={'px-3.5 py-1.5 rounded-full text-[12px] whitespace-nowrap shrink-0 transition-colors ' + (on ? 'bg-[#E8632B] text-white font-semibold lg:bg-[#F7CF65] lg:text-stone-900 ' : 'bg-white text-[#1E1B19] font-medium ') + SHADOW}>
+                      className={'px-3.5 py-1.5 rounded-full text-[12px] whitespace-nowrap shrink-0 transition-colors ' + (on ? 'bg-[#C94A17] text-white font-semibold lg:bg-[#FFE08A] lg:text-stone-900 ' : 'bg-white text-[#1C1916] font-medium ') + SHADOW}>
                       Class {c}
                     </button>
                   )
@@ -947,10 +947,10 @@ export default function SchoolSetsPage() {
                 </div>
               </div>
               <div className="mt-3 pt-3 border-t border-[#F0E2DA] flex items-center justify-between gap-3">
-                <button onClick={toggleAll} className="text-[13px] font-semibold text-[#C4501A] active:opacity-70">
+                <button onClick={toggleAll} className="text-[13px] font-semibold text-[#C94A17] active:opacity-70">
                   {selectedCount < selectableCount ? 'Select all available' : 'Deselect all'}
                 </button>
-                {youSave > 0 && <span className="text-[12px] font-semibold text-[#C4501A] bg-[#FFF1EA] px-2.5 py-1 rounded-full">Save ₹{youSave.toLocaleString('en-IN')}</span>}
+                {youSave > 0 && <span className="text-[12px] font-semibold text-[#C94A17] bg-[#FFF1EA] px-2.5 py-1 rounded-full">Save ₹{youSave.toLocaleString('en-IN')}</span>}
               </div>
             </div>
 
@@ -960,7 +960,7 @@ export default function SchoolSetsPage() {
             {noMatches && (
               <div className={'bg-white rounded-[22px] p-6 text-center mb-7 ' + SHADOW}>
                 <p className="text-[14px] text-[#5E5650]">Nothing in this kit matches &ldquo;{q}&rdquo;.</p>
-                <button onClick={() => setQ('')} className="mt-3 text-[13px] font-semibold text-[#C4501A]">Clear search</button>
+                <button onClick={() => setQ('')} className="mt-3 text-[13px] font-semibold text-[#C94A17]">Clear search</button>
               </div>
             )}
 
@@ -992,7 +992,7 @@ export default function SchoolSetsPage() {
           <button
             onClick={handleAddToBag}
             disabled={!canAdd}
-            className="h-10 px-5 rounded-full bg-[#E8632B] text-white text-[14px] font-semibold flex items-center justify-center shadow-[0_4px_12px_rgba(232,99,43,0.35)] active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
+            className="h-10 px-5 rounded-full bg-[#C94A17] text-white text-[14px] font-semibold flex items-center justify-center shadow-[0_4px_12px_rgba(201,74,23,0.35)] active:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add to bag
           </button>

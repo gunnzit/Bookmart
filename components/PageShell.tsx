@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 export default function PageShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   const router = useRouter()
   return (
-    <div className="min-h-screen bg-[#fcf9f4] text-[#1c1c19] antialiased font-['Plus_Jakarta_Sans',sans-serif]">
+    <div className="min-h-screen bg-[#fcf9f4] text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif]">
       {/* On desktop the global top bar sticks to the top, so this header sits in the page flow below it */}
       <header className="fixed top-0 inset-x-0 z-50 bg-[#fcf9f4]/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] lg:static lg:bg-transparent lg:backdrop-blur-none lg:shadow-none lg:pt-6" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
         <div className="w-full max-w-2xl mx-auto h-16 px-4 flex items-center gap-3">

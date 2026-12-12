@@ -42,11 +42,11 @@ export default function SupplierKhata() {
     <Page title={d.supplier.name} hi="" back="/stock/suppliers"
       footer={<BigButton onClick={() => { setPaying(true); setAmount(owed > 0 ? String(owed) : ''); setMsg(null) }}><span className="material-symbols-outlined text-[24px]">currency_rupee</span><Bi en="Pay" hi="" size={22} hiSize={17} /></BigButton>}>
       {busy && <Busy en="Saving…" hi="" />}
-      {msg && <p className={'text-[15px] font-bold rounded-2xl px-4 py-3 ' + (msg.ok ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#ffedd5] text-[#c2410c]')}>{msg.text}</p>}
+      {msg && <p className={'text-[15px] font-bold rounded-2xl px-4 py-3 ' + (msg.ok ? 'bg-[#dcfce7] text-[#166534]' : 'bg-[#ffedd5] text-[#C94A17]')}>{msg.text}</p>}
 
       <Card className={owed > 0 ? 'bg-[#fff1e6]' : ''}>
         <Bi en={owed > 0 ? 'You owe' : 'All paid'} hi="" size={18} />
-        <p className={'text-[32px] font-extrabold leading-tight mt-1 ' + (owed > 0 ? 'text-[#c2410c]' : 'text-[#166534]')}>{rupees(Math.abs(owed))}{owed < 0 ? ' extra paid' : ''}</p>
+        <p className={'text-[32px] font-extrabold leading-tight mt-1 ' + (owed > 0 ? 'text-[#C94A17]' : 'text-[#166534]')}>{rupees(Math.abs(owed))}{owed < 0 ? ' extra paid' : ''}</p>
         {d.nextDue && owed > 0 && <p className="text-[15px] font-bold text-[#4f4633] mt-1">Pay by {shortDate(d.nextDue)}</p>}
         <div className="grid grid-cols-2 gap-3 mt-4">
           <div className="bg-white/70 rounded-[18px] p-3"><p className="text-[14px] font-bold text-[#4f4633]">Bills</p><p className="text-[18px] font-extrabold">{rupees(d.balance.billed)}</p></div>
@@ -88,7 +88,7 @@ export default function SupplierKhata() {
             </div>
             <label className="flex flex-col gap-1.5">
               <span className="text-[14px] font-bold text-[#4f4633]">Amount ₹</span>
-              <input inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value.replace(/[^\d.]/g, ''))} className="h-12 rounded-[22px] bg-white px-5 text-[28px] font-extrabold outline-none focus:ring-2 focus:ring-[#fbbf24]" />
+              <input inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value.replace(/[^\d.]/g, ''))} className="h-12 rounded-[22px] bg-white px-5 text-[28px] font-extrabold outline-none focus:ring-2 focus:ring-[#FD6830]" />
             </label>
             {owed > 0 && (
               <div className="flex gap-2">
@@ -98,7 +98,7 @@ export default function SupplierKhata() {
             )}
             <div className="grid grid-cols-2 gap-3">
               {MODES.map(m => (
-                <button key={m.k} onClick={() => setMode(m.k)} className={'h-12 rounded-[22px] flex items-center justify-center gap-3 ' + (mode === m.k ? 'bg-[#1c1c19] text-white' : 'bg-white shadow-sm')}>
+                <button key={m.k} onClick={() => setMode(m.k)} className={'h-12 rounded-[22px] flex items-center justify-center gap-3 ' + (mode === m.k ? 'bg-[#1C1916] text-white' : 'bg-white shadow-sm')}>
                   <span className="material-symbols-outlined text-[24px]">{m.icon}</span>
                   <Bi en={m.en} hi={m.hi} size={18} hiSize={14} />
                 </button>
@@ -106,9 +106,9 @@ export default function SupplierKhata() {
             </div>
             <label className="flex flex-col gap-1.5">
               <span className="text-[14px] font-bold text-[#4f4633]">Note (optional)</span>
-              <input value={note} onChange={e => setNote(e.target.value)} className="h-12 rounded-[18px] bg-white px-4 text-[16px] outline-none focus:ring-2 focus:ring-[#fbbf24]" />
+              <input value={note} onChange={e => setNote(e.target.value)} className="h-12 rounded-[18px] bg-white px-4 text-[16px] outline-none focus:ring-2 focus:ring-[#FD6830]" />
             </label>
-            {msg && !msg.ok && <p className="text-[14px] font-bold text-[#c2410c]">{msg.text}</p>}
+            {msg && !msg.ok && <p className="text-[14px] font-bold text-[#C94A17]">{msg.text}</p>}
             <BigButton onClick={pay} disabled={busy || !(Number(amount) > 0)}><Bi en={'Save payment ' + (Number(amount) > 0 ? rupees(Number(amount)) : '')} hi="" size={20} hiSize={16} className="items-center" /></BigButton>
           </div>
         </div>

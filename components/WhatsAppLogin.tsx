@@ -122,7 +122,7 @@ export default function WhatsAppLogin() {
       {step === 'code' && (
         <form onSubmit={e => { e.preventDefault(); verify() }} className="flex flex-col gap-3">
           <p className="text-[13px] leading-[19px] text-[#4f4633]">
-            If <span className="font-semibold text-[#1c1c19]">+91 {phone}</span> is linked to a wrap&amp;read account, we have sent it a 6-digit code on WhatsApp. It is valid for 10 minutes.
+            If <span className="font-semibold text-[#1C1916]">+91 {phone}</span> is linked to a wrap&amp;read account, we have sent it a 6-digit code on WhatsApp. It is valid for 10 minutes.
           </p>
           <input type="text" inputMode="numeric" autoComplete="one-time-code" placeholder="6-digit code" maxLength={6} aria-label="6-digit code"
             value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -131,7 +131,7 @@ export default function WhatsAppLogin() {
           <button type="submit" disabled={busy || code.length !== 6} className={primary}>{busy ? 'Checking…' : 'Verify and sign in'}</button>
           <div className="flex items-center justify-between text-[13px]">
             <button type="button" onClick={() => { setStep('number'); setErr(''); setCode('') }} className="text-[#4f4633] py-1">Change number</button>
-            <button type="button" onClick={send} disabled={busy || resendIn > 0} className="font-semibold text-[#795900] py-1 disabled:text-[#817661]">
+            <button type="button" onClick={send} disabled={busy || resendIn > 0} className="font-semibold text-[#C94A17] py-1 disabled:text-[#817661]">
               {resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}
             </button>
           </div>

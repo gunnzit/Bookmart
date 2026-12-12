@@ -40,13 +40,13 @@ const CSS = `
 const none = { boxShadow: 'none', border: 'none', background: 'transparent', backgroundColor: 'transparent', backgroundImage: 'none' }
 const appearance = {
   variables: {
-    colorPrimary: '#fbbf24',
-    colorText: '#1c1c19',
+    colorPrimary: '#FD6830',
+    colorText: '#1C1916',
     colorTextSecondary: '#4f4633',
-    colorTextOnPrimaryBackground: '#6c4f00',
+    colorTextOnPrimaryBackground: '#1C1916',
     colorBackground: '#ffffff',
     colorInputBackground: '#fcf9f4',
-    colorInputText: '#1c1c19',
+    colorInputText: '#1C1916',
     borderRadius: '1rem',
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     fontSize: '15px',
@@ -70,20 +70,20 @@ const appearance = {
     formFieldInput: {
       height: '48px', borderRadius: '9999px', backgroundColor: '#fcf9f4', border: 'none',
       boxShadow: 'inset 0 1px 3px rgba(30,27,25,.08)', padding: '0 20px',
-      '&:focus': { backgroundColor: '#ffffff', boxShadow: '0 0 0 2px #F7CF65' },
+      '&:focus': { backgroundColor: '#ffffff', boxShadow: '0 0 0 2px #FFE08A' },
     },
     formButtonPrimary: {
       height: '48px', borderRadius: '9999px', textTransform: 'none', fontWeight: 700, fontSize: '14px',
-      backgroundColor: '#fbbf24 !important', backgroundImage: 'none !important', color: '#6c4f00 !important',
-      boxShadow: '0 4px 12px rgba(251,191,36,.4) !important', border: 'none !important',
+      backgroundColor: '#FD6830 !important', backgroundImage: 'none !important', color: '#1C1916 !important',
+      boxShadow: '0 4px 12px rgba(253,104,48,.4) !important', border: 'none !important',
       '&:hover': { backgroundColor: '#f9bd22 !important' },
       '&:active': { transform: 'scale(.98)' },
     },
     footer: { ...none },
     footerAction: { ...none },
     footerActionText: { color: '#4f4633' },
-    footerActionLink: { color: '#795900', fontWeight: 700, '&:hover': { color: '#5c4300' } },
-    formResendCodeLink: { color: '#795900', fontWeight: 700 },
+    footerActionLink: { color: '#C94A17', fontWeight: 700, '&:hover': { color: '#1C1916' } },
+    formResendCodeLink: { color: '#C94A17', fontWeight: 700 },
     otpCodeFieldInput: { borderRadius: '16px', backgroundColor: '#fcf9f4', border: 'none', boxShadow: 'inset 0 1px 3px rgba(30,27,25,.08)' },
     identityPreview: { borderRadius: '9999px', backgroundColor: '#fcf9f4', border: 'none' },
     alert: { borderRadius: '16px' },
@@ -112,14 +112,14 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
   const delay = (ms: number) => ({ ['--d' as any]: ms + 'ms' })
 
   return (
-    <div className="min-h-screen bg-[#ECEAE5] flex justify-center font-['Plus_Jakarta_Sans',sans-serif] text-[#1c1c19] antialiased">
+    <div className="min-h-screen bg-[#ECEAE5] flex justify-center font-['Plus_Jakarta_Sans',sans-serif] text-[#1C1916] antialiased">
       <style>{CSS}</style>
       <main className="w-full max-w-[430px] bg-[#fcf9f4] min-h-screen relative shadow-2xl border-x border-stone-200 overflow-hidden" style={{ paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <button
           type="button"
           onClick={goBack}
           aria-label="Go back"
-          className="wrau-pop wrau-back absolute left-4 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center text-[#1c1c19]"
+          className="wrau-pop wrau-back absolute left-4 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center text-[#1C1916]"
           style={{ top: 'calc(env(safe-area-inset-top, 0px) + 12px)', ...delay(0) }}
         >
           <i className="fa-solid fa-arrow-left text-sm" />
@@ -129,7 +129,7 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
 
           {/* Brand header */}
           <header className="flex flex-col items-center pt-5 pb-2 text-center">
-            <div className="wrau-pop inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fbbf24]/30 text-[#5c4300] mb-4 shadow-sm" style={delay(0)}>
+            <div className="wrau-pop inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FD6830]/30 text-[#1C1916] mb-4 shadow-sm" style={delay(0)}>
               <i className="fa-solid fa-book-open-reader text-[13px] text-[#fd651e]" />
               <span className="text-xs font-semibold tracking-wide">Students&apos; book community</span>
             </div>
@@ -149,9 +149,9 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
           </header>
 
           {/* Sign-in card (Clerk inside) */}
-          <section className="wrau-up wrau-card mt-4 w-full bg-white rounded-[2rem] p-6 shadow-xl shadow-[#1c1c19]/5 relative" style={delay(300)}>
+          <section className="wrau-up wrau-card mt-4 w-full bg-white rounded-[2rem] p-6 shadow-xl shadow-[#1C1916]/5 relative" style={delay(300)}>
             <div className="absolute inset-0 rounded-[2rem] overflow-hidden pointer-events-none">
-              <div className="wrau-glow absolute -top-12 -right-12 w-32 h-32 bg-[#fbbf24]/25 rounded-full blur-2xl" />
+              <div className="wrau-glow absolute -top-12 -right-12 w-32 h-32 bg-[#FD6830]/25 rounded-full blur-2xl" />
             </div>
             <div className="relative z-10">
               {isLoaded ? (
@@ -181,7 +181,7 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
                 <i className="fa-solid fa-arrow-right-arrow-left text-sm" />
               </div>
               <div className="flex flex-col min-w-0 flex-1">
-                <span className="text-xs font-semibold text-[#1c1c19]">Circular Textbook Exchange</span>
+                <span className="text-xs font-semibold text-[#1C1916]">Circular Textbook Exchange</span>
                 <span className="text-[13px] font-medium text-[#4f4633] truncate">Pass your books on to the next student</span>
               </div>
             </div>
@@ -190,7 +190,7 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
                 <i className="fa-solid fa-store text-sm" />
               </div>
               <div className="flex flex-col min-w-0 flex-1">
-                <span className="text-xs font-semibold text-[#1c1c19]">Pickup from Sector 40-C</span>
+                <span className="text-xs font-semibold text-[#1C1916]">Pickup from Sector 40-C</span>
                 <span className="text-[13px] font-medium text-[#4f4633] truncate">Collect free from our store, Booth 48</span>
               </div>
             </div>
@@ -200,8 +200,8 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
           <footer className="wrau-pop mt-6 flex flex-col items-center text-center px-2" style={delay(720)}>
             <p className="text-[13px] font-medium text-[#817661] leading-normal max-w-[320px]">
               By {isIn ? 'signing in' : 'signing up'}, you agree to wrap&amp;read&apos;s{' '}
-              <a href="/terms" className="text-[#1c1c19] underline hover:text-[#795900]">Terms of Service</a> &amp;{' '}
-              <a href="/privacy" className="text-[#1c1c19] underline hover:text-[#795900]">Privacy Policy</a>.
+              <a href="/terms" className="text-[#1C1916] underline hover:text-[#C94A17]">Terms of Service</a> &amp;{' '}
+              <a href="/privacy" className="text-[#1C1916] underline hover:text-[#C94A17]">Privacy Policy</a>.
             </p>
             <div className="mt-3 flex items-center justify-center gap-1.5 text-[#817661]">
               <i className="fa-solid fa-store text-[12px]" />

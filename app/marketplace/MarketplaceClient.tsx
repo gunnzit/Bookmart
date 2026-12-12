@@ -409,7 +409,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
             </div>
             <div className="flex gap-2.5 mt-6">
               <button type="button" onClick={() => { setSortBy('Newest'); setUnder150(false); setCond(null); setArea('All areas') }} className="h-12 px-6 rounded-full bg-white border border-stone-200 text-[14px] font-bold active:scale-95 transition-transform">Clear</button>
-              <button type="button" onClick={() => setFilterOpen(false)} className="flex-1 h-12 bg-[#FBBF24] text-stone-900 text-[15px] font-bold rounded-full active:scale-[0.98] transition-transform">
+              <button type="button" onClick={() => setFilterOpen(false)} className="flex-1 h-12 bg-[#FD6830] text-stone-900 text-[15px] font-bold rounded-full active:scale-[0.98] transition-transform">
                 Show {filtered.length} {filtered.length === 1 ? 'book' : 'books'}
               </button>
             </div>
@@ -420,7 +420,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
       <div className="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen flex flex-col relative shadow-2xl border-x border-stone-200 pb-28 lg:hidden">
 
         {/* ── Top header (scrolls away with the page) ─────────────── */}
-        <header className="bg-[#F7CF65] px-4 pb-4 rounded-b-[2rem] shadow-sm relative z-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
+        <header className="bg-[#FFE08A] px-4 pb-4 rounded-b-[2rem] shadow-sm relative z-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
           <div className="flex items-center justify-between mb-3">
             <a href="/" className="flex items-center" aria-label="wrap&read home">
               <Logo height={32} className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.15)]" />
@@ -432,7 +432,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
               <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
                 <i className="fa-regular fa-comment-dots text-[15px]" />
                 {unread > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#EA580C] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#F7CF65] leading-tight wr-pulse">{unread > 9 ? '9+' : unread}</span>
+                  <span className="absolute -top-1 -right-1 bg-[#C94A17] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#FFE08A] leading-tight wr-pulse">{unread > 9 ? '9+' : unread}</span>
                 )}
               </button>
               {isSignedIn ? (
@@ -479,7 +479,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
             <button type="button" onClick={() => setFilterOpen(true)} className="relative bg-white px-3.5 py-2 rounded-full flex items-center space-x-1.5 text-[13px] font-bold text-stone-800 shadow-sm border border-amber-100 flex-shrink-0 active:scale-95 transition">
               <i className="fa-solid fa-sliders text-[13px]" />
               <span>Filter</span>
-              {sheetFilters > 0 && <span className="absolute -top-1 -right-1 bg-[#EA580C] text-white text-[9px] font-extrabold min-w-[16px] h-4 px-1 rounded-full border-2 border-[#F7CF65] flex items-center justify-center">{sheetFilters}</span>}
+              {sheetFilters > 0 && <span className="absolute -top-1 -right-1 bg-[#C94A17] text-white text-[9px] font-extrabold min-w-[16px] h-4 px-1 rounded-full border-2 border-[#FFE08A] flex items-center justify-center">{sheetFilters}</span>}
             </button>
           </div>
         </header>
@@ -497,13 +497,13 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
           </div>
 
           {/* Sell a book card */}
-          <section data-pop className="wr-pre relative overflow-hidden rounded-2xl bg-[#ffdf9f] p-4 shadow-sm border border-amber-200 flex items-center justify-between">
+          <section data-pop className="wr-pre relative overflow-hidden rounded-2xl bg-[#FFE08A] p-4 shadow-sm border border-amber-200 flex items-center justify-between">
             <div className="flex flex-col max-w-[62%] z-10">
-              <span className="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded-full bg-[#fbbf24]/80 text-[#6c4f00] text-[10px] font-bold mb-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" /> {activeCount} {activeCount === 1 ? 'book' : 'books'} available now
+              <span className="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded-full bg-[#FD6830]/80 text-[#1C1916] text-[10px] font-bold mb-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C94A17]" /> {activeCount} {activeCount === 1 ? 'book' : 'books'} available now
               </span>
               <h2 className="text-lg font-black text-[#261a00] leading-tight">Sell a book</h2>
-              <p className="text-xs text-[#5c4300] mt-0.5 leading-snug font-medium">Give your books a second life. List in under 60 seconds.</p>
+              <p className="text-xs text-[#1C1916] mt-0.5 leading-snug font-medium">Give your books a second life. List in under 60 seconds.</p>
               <button type="button" onClick={goSell} className="wr-btn mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-stone-900 text-white font-bold text-xs shadow-sm active:scale-95 transition-transform w-fit">
                 <span>Start selling</span>
                 <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -546,7 +546,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                   <i className="fa-solid fa-chevron-down text-[9px]" />
                 </button>
                 <button type="button" onClick={() => setUnder150(v => !v)} className={subChip + (under150 ? 'bg-stone-900 text-white border-stone-900' : 'bg-stone-100 text-stone-600 border-stone-200')}>
-                  <i className={'fa-solid fa-indian-rupee-sign text-[10px] ' + (under150 ? 'text-amber-300' : 'text-[#EA580C]')} />
+                  <i className={'fa-solid fa-indian-rupee-sign text-[10px] ' + (under150 ? 'text-amber-300' : 'text-[#C94A17]')} />
                   <span>Under ₹150</span>
                 </button>
               </div>
@@ -568,7 +568,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                 {error ? (
                   <div className="bg-white rounded-2xl p-6 text-center border border-stone-200 shadow-sm">
                     <p className="text-[13px] text-stone-600 mb-4">{error}</p>
-                    <button type="button" onClick={() => window.location.reload()} className="px-5 py-2.5 bg-[#FBBF24] text-stone-900 text-[13px] font-bold rounded-full active:scale-95 transition-transform">Try again</button>
+                    <button type="button" onClick={() => window.location.reload()} className="px-5 py-2.5 bg-[#FD6830] text-stone-900 text-[13px] font-bold rounded-full active:scale-95 transition-transform">Try again</button>
                   </div>
                 ) : !loaded ? (
                   <div className="grid grid-cols-2 gap-3" aria-busy="true" aria-label="Loading books">
@@ -590,7 +590,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                     <h2 className="text-[15px] font-black mb-1">Nothing found</h2>
                     <p className="text-[13px] text-stone-600 mb-4">Try a different search or filter, or ask for the book you need.</p>
                     <div className="flex gap-2 justify-center flex-wrap">
-                      {anyFilter && <button type="button" onClick={clearAll} className="px-5 py-2.5 bg-[#FBBF24] text-stone-900 text-[13px] font-bold rounded-full active:scale-95 transition-transform">Clear filters</button>}
+                      {anyFilter && <button type="button" onClick={clearAll} className="px-5 py-2.5 bg-[#FD6830] text-stone-900 text-[13px] font-bold rounded-full active:scale-95 transition-transform">Clear filters</button>}
                       <button type="button" onClick={() => router.push('/requests')} className="px-5 py-2.5 bg-stone-900 text-white text-[13px] font-bold rounded-full active:scale-95 transition-transform">Request this book</button>
                     </div>
                   </div>
@@ -606,14 +606,14 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                       const mine = !!user?.id && user.id === l.sellerId
                       return (
                         // The preview card turns gold after the fade-in has run, so it skips the fade-in (wr-pre would hide it again)
-                        <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={(l.yours ? '' : 'wr-pre ') + 'wr-card flex flex-col bg-white rounded-2xl p-3 shadow-sm relative justify-between cursor-pointer ' + (l.featured && !sold ? 'border-2 border-[#FBBF24]' : 'border border-stone-200')}>
+                        <div key={l.id} data-pop data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={(l.yours ? '' : 'wr-pre ') + 'wr-card flex flex-col bg-white rounded-2xl p-3 shadow-sm relative justify-between cursor-pointer ' + (l.featured && !sold ? 'border-2 border-[#FD6830]' : 'border border-stone-200')}>
                           {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
                           <div>
                             <div className="flex items-center justify-between mb-1.5 min-h-6">
                               {sold ? <span className="px-1.5 py-0.5 rounded-md bg-stone-500 text-white font-bold text-[9px] uppercase tracking-wide">Sold</span>
-                                : l.featured ? <span className="px-1.5 py-0.5 rounded-md bg-[#FBBF24] text-stone-900 font-bold text-[9px] uppercase tracking-wide flex items-center gap-1"><i className="fa-solid fa-star text-[8px]" />Featured</span>
-                                : isFree ? <span className="px-1.5 py-0.5 rounded-md bg-[#a73a00] text-white font-bold text-[9px] uppercase tracking-wide">Free</span>
-                                : off > 0 ? <span className="px-1.5 py-0.5 rounded-md bg-[#795900] text-white font-bold text-[9px] uppercase tracking-wide">{off}% off MRP</span>
+                                : l.featured ? <span className="px-1.5 py-0.5 rounded-md bg-[#FD6830] text-stone-900 font-bold text-[9px] uppercase tracking-wide flex items-center gap-1"><i className="fa-solid fa-star text-[8px]" />Featured</span>
+                                : isFree ? <span className="px-1.5 py-0.5 rounded-md bg-[#C94A17] text-white font-bold text-[9px] uppercase tracking-wide">Free</span>
+                                : off > 0 ? <span className="px-1.5 py-0.5 rounded-md bg-[#C94A17] text-white font-bold text-[9px] uppercase tracking-wide">{off}% off MRP</span>
                                 : <span />}
                               {heart(l)}
                             </div>
@@ -631,8 +631,8 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                               <div className="flex items-baseline gap-1 mt-0.5">
                                 {isFree ? (
                                   <>
-                                    <span className="text-sm font-black text-[#EA580C]">₹0</span>
-                                    <span className="text-[10px] text-[#EA580C] font-bold">Community Gift</span>
+                                    <span className="text-sm font-black text-[#C94A17]">₹0</span>
+                                    <span className="text-[10px] text-[#C94A17] font-bold">Community Gift</span>
                                   </>
                                 ) : (
                                   <>
@@ -644,7 +644,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                             </div>
                           </div>
                           <button type="button" disabled={sold || (!!chatBusy && !mine)} onClick={e => openChat(l, e)}
-                            className={'wr-btn mt-3 w-full py-2.5 rounded-full font-bold text-[13px] flex items-center justify-center gap-1 active:scale-95 transition-transform disabled:opacity-50 ' + (isFree ? 'bg-orange-100 hover:bg-orange-200 text-[#a73a00]' : 'bg-[#fbbf24] hover:bg-amber-400 text-stone-900')}>
+                            className={'wr-btn mt-3 w-full py-2.5 rounded-full font-bold text-[13px] flex items-center justify-center gap-1 active:scale-95 transition-transform disabled:opacity-50 ' + (isFree ? 'bg-orange-100 hover:bg-orange-200 text-[#C94A17]' : 'bg-[#FD6830] hover:bg-[#E85A24] text-stone-900')}>
                             {chatBusy === l.id
                               ? <i className="fa-solid fa-spinner fa-spin text-[11px]" />
                               : <i className={(isFree ? 'fa-solid fa-gift' : 'fa-regular fa-comment') + ' text-[11px]'} />}
@@ -662,7 +662,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                 <div className="flex flex-col gap-2.5 pt-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <i className="fa-solid fa-magnifying-glass text-[#EA580C] text-sm" />
+                      <i className="fa-solid fa-magnifying-glass text-[#C94A17] text-sm" />
                       <h2 className="text-base font-black text-stone-900 tracking-tight">People are looking for</h2>
                     </div>
                     {seeAll('/requests')}
@@ -679,7 +679,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                             </div>
                             <div className="flex flex-col min-w-0">
                               {r.mine
-                                ? <span className="inline-flex w-fit px-1.5 rounded bg-[#EA580C] text-white font-bold text-[9px] mb-1">You</span>
+                                ? <span className="inline-flex w-fit px-1.5 rounded bg-[#C94A17] text-white font-bold text-[9px] mb-1">You</span>
                                 : who ? <div className="text-[10px] text-stone-500 truncate">{who}</div> : null}
                               <h3 className="font-bold text-xs text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
                               {r.maxPrice ? <span className="text-[10px] text-stone-500">Up to ₹{r.maxPrice}</span> : null}
@@ -694,7 +694,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                               <span className="text-[9px] text-stone-400">{ago(r.createdAt)}</span>
                             </div>
                           ) : (
-                            <button type="button" onClick={goSell} className="wr-btn mt-2.5 w-full py-1.5 rounded-full bg-[#fbbf24] hover:bg-amber-400 text-stone-900 font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-transform">
+                            <button type="button" onClick={goSell} className="wr-btn mt-2.5 w-full py-1.5 rounded-full bg-[#FD6830] hover:bg-[#E85A24] text-stone-900 font-bold text-[11px] flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-transform">
                               <i className="fa-solid fa-hand-holding-heart text-[11px]" />
                               <span>I have this</span>
                             </button>
@@ -711,16 +711,16 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                 <div className="flex flex-col gap-2.5 pt-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <i className="fa-solid fa-gift text-[#EA580C] text-sm" />
+                      <i className="fa-solid fa-gift text-[#C94A17] text-sm" />
                       <h2 className="text-base font-black text-stone-900 tracking-tight">Community Book Giveaways</h2>
                     </div>
-                    <span className="text-xs font-extrabold text-[#EA580C]">100% Free</span>
+                    <span className="text-xs font-extrabold text-[#C94A17]">100% Free</span>
                   </div>
                   <div className="wr-snap flex items-stretch gap-2.5 overflow-x-auto -mx-3.5 px-3.5 pb-1" style={{ scrollbarWidth: 'none' }}>
                     {free.map((l: any) => (
                       <div key={l.id} data-pop onClick={() => router.push('/listing/' + l.id)} className="wr-pre wr-card wr-snap-item w-32 shrink-0 bg-white rounded-2xl p-2 flex flex-col justify-between shadow-sm border border-stone-200 cursor-pointer">
                         <div className="relative w-full h-24 rounded-xl bg-stone-50 overflow-hidden flex items-center justify-center mb-1.5 border border-stone-100 text-2xl">
-                          <span className="absolute top-1 left-1 px-1.5 rounded bg-[#EA580C] text-white font-extrabold text-[8px] uppercase z-10">Free</span>
+                          <span className="absolute top-1 left-1 px-1.5 rounded bg-[#C94A17] text-white font-extrabold text-[8px] uppercase z-10">Free</span>
                           {l.images?.[0] ? <img src={l.images[0]} alt={l.title} className="w-full h-full object-cover" /> : <span>{l.emoji || '📚'}</span>}
                         </div>
                         <div className="flex flex-col min-w-0">
@@ -763,7 +763,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                           <span className="line-clamp-3">{String(r.title || '').split(/\s+/)[0]}</span>
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
-                          {r.mine && <span className="inline-flex w-fit px-1.5 rounded bg-[#EA580C] text-white font-bold text-[9px] mb-1">You</span>}
+                          {r.mine && <span className="inline-flex w-fit px-1.5 rounded bg-[#C94A17] text-white font-bold text-[9px] mb-1">You</span>}
                           <h3 className="font-bold text-[13px] text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
                           <div className="text-[10px] text-stone-500 truncate">{[who, r.maxPrice ? 'Up to ₹' + r.maxPrice : '', ago(r.createdAt)].filter(Boolean).join(' • ')}</div>
                         </div>
@@ -772,7 +772,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />Awaiting offers
                           </span>
                         ) : (
-                          <button type="button" onClick={goSell} className="wr-btn shrink-0 px-3.5 py-1.5 rounded-full bg-[#fbbf24] hover:bg-amber-400 text-stone-900 font-bold text-[11px] active:scale-95 transition-transform">I have this</button>
+                          <button type="button" onClick={goSell} className="wr-btn shrink-0 px-3.5 py-1.5 rounded-full bg-[#FD6830] hover:bg-[#E85A24] text-stone-900 font-bold text-[11px] active:scale-95 transition-transform">I have this</button>
                         )}
                       </div>
                     )
@@ -828,7 +828,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
               <div className="flex flex-col gap-1">
                 {CATS.map(c => (
                   <button key={c.key} type="button" onClick={() => { setCat(c.key); setTab('browse') }}
-                    className={'w-full text-left px-3 py-2 rounded-xl text-[13px] flex items-center justify-between transition-colors ' + (cat === c.key ? 'bg-[#F7CF65] text-stone-900 font-bold' : 'text-stone-700 font-medium hover:bg-stone-100')}>
+                    className={'w-full text-left px-3 py-2 rounded-xl text-[13px] flex items-center justify-between transition-colors ' + (cat === c.key ? 'bg-[#FFE08A] text-stone-900 font-bold' : 'text-stone-700 font-medium hover:bg-stone-100')}>
                     <span>{c.label}</span>
                     {cat === c.key && <i className="fa-solid fa-check text-[11px]" />}
                   </button>
@@ -840,7 +840,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
               <div className="flex flex-col gap-1">
                 {AREAS.map(a => (
                   <button key={a} type="button" onClick={() => setArea(a)}
-                    className={'w-full text-left px-3 py-2 rounded-xl text-[13px] flex items-center justify-between transition-colors ' + (area === a ? 'bg-[#F7CF65] text-stone-900 font-bold' : 'text-stone-700 font-medium hover:bg-stone-100')}>
+                    className={'w-full text-left px-3 py-2 rounded-xl text-[13px] flex items-center justify-between transition-colors ' + (area === a ? 'bg-[#FFE08A] text-stone-900 font-bold' : 'text-stone-700 font-medium hover:bg-stone-100')}>
                     <span>{a}</span>
                     {area === a && <i className="fa-solid fa-check text-[11px]" />}
                   </button>
@@ -852,7 +852,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
               <div className="flex flex-wrap gap-2">
                 {CONDS.map(c => (
                   <button key={c} type="button" onClick={() => setCond(cond === c ? null : c)}
-                    className={'px-3.5 py-1.5 rounded-full text-[12px] transition-colors border ' + (cond === c ? 'bg-[#F7CF65] border-[#F7CF65] text-stone-900 font-bold' : 'bg-white border-stone-200 text-stone-700 font-semibold hover:bg-stone-50')}>
+                    className={'px-3.5 py-1.5 rounded-full text-[12px] transition-colors border ' + (cond === c ? 'bg-[#FFE08A] border-[#FFE08A] text-stone-900 font-bold' : 'bg-white border-stone-200 text-stone-700 font-semibold hover:bg-stone-50')}>
                     {c}
                   </button>
                 ))}
@@ -861,7 +861,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
             <div className="border-t border-stone-100 pt-4">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 mb-2">Price</p>
               <button type="button" onClick={() => setUnder150(v => !v)}
-                className={'px-3.5 py-1.5 rounded-full text-[12px] transition-colors border ' + (under150 ? 'bg-[#F7CF65] border-[#F7CF65] text-stone-900 font-bold' : 'bg-white border-stone-200 text-stone-700 font-semibold hover:bg-stone-50')}>
+                className={'px-3.5 py-1.5 rounded-full text-[12px] transition-colors border ' + (under150 ? 'bg-[#FFE08A] border-[#FFE08A] text-stone-900 font-bold' : 'bg-white border-stone-200 text-stone-700 font-semibold hover:bg-stone-50')}>
                 Under ₹150
               </button>
             </div>
@@ -877,8 +877,8 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
           <div className="min-w-0 flex flex-col gap-6">
             <div className="bg-white rounded-3xl border border-stone-200 shadow-sm p-3 flex items-center justify-between gap-4">
               <div className="flex p-1 bg-stone-100 rounded-full border border-stone-200">
-                <button type="button" onClick={() => setTab('browse')} className={'px-5 py-2 rounded-full text-[13px] transition-all ' + (tab === 'browse' ? 'bg-[#F7CF65] text-stone-900 font-bold shadow-sm' : 'text-stone-500 font-medium hover:text-stone-800')}>Books for sale</button>
-                <button type="button" onClick={() => setTab('requests')} className={'px-5 py-2 rounded-full text-[13px] transition-all ' + (tab === 'requests' ? 'bg-[#F7CF65] text-stone-900 font-bold shadow-sm' : 'text-stone-500 font-medium hover:text-stone-800')}>Student requests{reqsLoaded && ` (${reqs.length})`}</button>
+                <button type="button" onClick={() => setTab('browse')} className={'px-5 py-2 rounded-full text-[13px] transition-all ' + (tab === 'browse' ? 'bg-[#FFE08A] text-stone-900 font-bold shadow-sm' : 'text-stone-500 font-medium hover:text-stone-800')}>Books for sale</button>
+                <button type="button" onClick={() => setTab('requests')} className={'px-5 py-2 rounded-full text-[13px] transition-all ' + (tab === 'requests' ? 'bg-[#FFE08A] text-stone-900 font-bold shadow-sm' : 'text-stone-500 font-medium hover:text-stone-800')}>Student requests{reqsLoaded && ` (${reqs.length})`}</button>
               </div>
               <div className="flex items-center gap-4 pr-2">
                 <span className="text-[13px] font-bold text-stone-800">{anyFilter ? filtered.length + ' found' : activeCount + ' available'}</span>
@@ -900,7 +900,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                 {error ? (
                   <div className="bg-white rounded-2xl p-10 text-center border border-stone-200 shadow-sm">
                     <p className="text-[14px] text-stone-600 mb-4">{error}</p>
-                    <button type="button" onClick={() => window.location.reload()} className="px-6 py-2.5 bg-[#FBBF24] text-stone-900 text-[13px] font-bold rounded-full">Try again</button>
+                    <button type="button" onClick={() => window.location.reload()} className="px-6 py-2.5 bg-[#FD6830] text-stone-900 text-[13px] font-bold rounded-full">Try again</button>
                   </div>
                 ) : !loaded ? (
                   <div className="grid grid-cols-4 gap-4" aria-busy="true" aria-label="Loading books">
@@ -920,7 +920,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                     <h2 className="text-[17px] font-black mb-1">Nothing found</h2>
                     <p className="text-[14px] text-stone-600 mb-5">Try a different search or filter, or ask for the book you need.</p>
                     <div className="flex gap-2 justify-center flex-wrap">
-                      {anyFilter && <button type="button" onClick={clearAll} className="px-6 py-2.5 bg-[#FBBF24] text-stone-900 text-[13px] font-bold rounded-full">Clear filters</button>}
+                      {anyFilter && <button type="button" onClick={clearAll} className="px-6 py-2.5 bg-[#FD6830] text-stone-900 text-[13px] font-bold rounded-full">Clear filters</button>}
                       <button type="button" onClick={() => router.push('/requests')} className="px-6 py-2.5 bg-stone-900 text-white text-[13px] font-bold rounded-full">Request this book</button>
                     </div>
                   </div>
@@ -935,14 +935,14 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                       const metaLine = [seller, place2].filter(Boolean).join(' • ')
                       const mine = !!user?.id && user.id === l.sellerId
                       return (
-                        <div key={l.id} data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={'wr-card flex flex-col bg-white rounded-2xl p-3 shadow-sm relative justify-between cursor-pointer ' + (l.featured && !sold ? 'border-2 border-[#FBBF24]' : 'border border-stone-200')}>
+                        <div key={l.id} data-yours={l.yours ? '' : undefined} onClick={() => router.push('/listing/' + l.id)} className={'wr-card flex flex-col bg-white rounded-2xl p-3 shadow-sm relative justify-between cursor-pointer ' + (l.featured && !sold ? 'border-2 border-[#FD6830]' : 'border border-stone-200')}>
                           {l.yours && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-stone-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Your book</span>}
                           <div>
                             <div className="flex items-center justify-between mb-1.5 min-h-6">
                               {sold ? <span className="px-1.5 py-0.5 rounded-md bg-stone-500 text-white font-bold text-[10px] uppercase tracking-wide">Sold</span>
-                                : l.featured ? <span className="px-1.5 py-0.5 rounded-md bg-[#FBBF24] text-stone-900 font-bold text-[10px] uppercase tracking-wide flex items-center gap-1"><i className="fa-solid fa-star text-[8px]" />Featured</span>
-                                : isFree ? <span className="px-1.5 py-0.5 rounded-md bg-[#a73a00] text-white font-bold text-[10px] uppercase tracking-wide">Free</span>
-                                : off > 0 ? <span className="px-1.5 py-0.5 rounded-md bg-[#795900] text-white font-bold text-[10px] uppercase tracking-wide">{off}% off MRP</span>
+                                : l.featured ? <span className="px-1.5 py-0.5 rounded-md bg-[#FD6830] text-stone-900 font-bold text-[10px] uppercase tracking-wide flex items-center gap-1"><i className="fa-solid fa-star text-[8px]" />Featured</span>
+                                : isFree ? <span className="px-1.5 py-0.5 rounded-md bg-[#C94A17] text-white font-bold text-[10px] uppercase tracking-wide">Free</span>
+                                : off > 0 ? <span className="px-1.5 py-0.5 rounded-md bg-[#C94A17] text-white font-bold text-[10px] uppercase tracking-wide">{off}% off MRP</span>
                                 : <span />}
                               {heart(l)}
                             </div>
@@ -960,8 +960,8 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                               <div className="flex items-baseline gap-1.5 mt-0.5">
                                 {isFree ? (
                                   <>
-                                    <span className="text-[16px] font-black text-[#EA580C]">₹0</span>
-                                    <span className="text-[11px] text-[#EA580C] font-bold">Community Gift</span>
+                                    <span className="text-[16px] font-black text-[#C94A17]">₹0</span>
+                                    <span className="text-[11px] text-[#C94A17] font-bold">Community Gift</span>
                                   </>
                                 ) : (
                                   <>
@@ -973,7 +973,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                             </div>
                           </div>
                           <button type="button" disabled={sold || (!!chatBusy && !mine)} onClick={e => openChat(l, e)}
-                            className={'wr-btn mt-3 w-full py-2.5 rounded-full font-bold text-[13px] flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ' + (isFree ? 'bg-orange-100 hover:bg-orange-200 text-[#a73a00]' : 'bg-[#fbbf24] hover:bg-amber-400 text-stone-900')}>
+                            className={'wr-btn mt-3 w-full py-2.5 rounded-full font-bold text-[13px] flex items-center justify-center gap-1 transition-colors disabled:opacity-50 ' + (isFree ? 'bg-orange-100 hover:bg-orange-200 text-[#C94A17]' : 'bg-[#FD6830] hover:bg-[#E85A24] text-stone-900')}>
                             {chatBusy === l.id
                               ? <i className="fa-solid fa-spinner fa-spin text-[11px]" />
                               : <i className={(isFree ? 'fa-solid fa-gift' : 'fa-regular fa-comment') + ' text-[11px]'} />}
@@ -1006,7 +1006,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                                 <span className="line-clamp-3">{String(r.title || '').split(/\s+/)[0]}</span>
                               </div>
                               <div className="min-w-0">
-                                {r.mine && <span className="inline-flex w-fit px-1.5 rounded bg-[#EA580C] text-white font-bold text-[9px] mb-1">You</span>}
+                                {r.mine && <span className="inline-flex w-fit px-1.5 rounded bg-[#C94A17] text-white font-bold text-[9px] mb-1">You</span>}
                                 <h3 className="font-bold text-[14px] text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
                                 {r.maxPrice ? <span className="text-[12px] text-stone-600 font-semibold">Up to ₹{r.maxPrice}</span> : null}
                                 {who && <div className="text-[11px] text-stone-500 truncate">{who}</div>}
@@ -1016,7 +1016,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                               <span className="text-[11px] text-stone-400">{ago(r.createdAt)}</span>
                               {r.mine
                                 ? <span className="text-[12px] text-amber-800 font-bold">Awaiting offers</span>
-                                : <button type="button" onClick={goSell} className="wr-btn px-5 py-2 rounded-full bg-[#fbbf24] hover:bg-amber-400 text-stone-900 font-bold text-[12px] transition-colors">I have this</button>}
+                                : <button type="button" onClick={goSell} className="wr-btn px-5 py-2 rounded-full bg-[#FD6830] hover:bg-[#E85A24] text-stone-900 font-bold text-[12px] transition-colors">I have this</button>}
                             </div>
                           </div>
                         )
@@ -1054,14 +1054,14 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
                               <span className="line-clamp-3">{String(r.title || '').split(/\s+/)[0]}</span>
                             </div>
                             <div className="min-w-0">
-                              {r.mine && <span className="inline-flex w-fit px-1.5 rounded bg-[#EA580C] text-white font-bold text-[9px] mb-1">You</span>}
+                              {r.mine && <span className="inline-flex w-fit px-1.5 rounded bg-[#C94A17] text-white font-bold text-[9px] mb-1">You</span>}
                               <h3 className="font-bold text-[14px] text-stone-900 leading-snug line-clamp-2">{r.title}</h3>
                               <div className="text-[12px] text-stone-500 truncate">{[who, r.maxPrice ? 'Up to ₹' + r.maxPrice : '', ago(r.createdAt)].filter(Boolean).join(' • ')}</div>
                             </div>
                           </div>
                           {r.mine
                             ? <span className="text-[12px] text-amber-800 font-bold flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />Awaiting offers</span>
-                            : <button type="button" onClick={goSell} className="wr-btn w-full py-2 rounded-full bg-[#fbbf24] hover:bg-amber-400 text-stone-900 font-bold text-[12px] transition-colors">I have this</button>}
+                            : <button type="button" onClick={goSell} className="wr-btn w-full py-2 rounded-full bg-[#FD6830] hover:bg-[#E85A24] text-stone-900 font-bold text-[12px] transition-colors">I have this</button>}
                         </div>
                       )
                     })}

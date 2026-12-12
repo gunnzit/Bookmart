@@ -60,7 +60,7 @@ function Cover({ item, dim }: { item: CatalogItem; dim?: boolean }) {
       )}
       {state !== 'ok' && (
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="material-symbols-outlined text-[44px] text-[#C4501A]/50">{icon}</span>
+          <span className="material-symbols-outlined text-[44px] text-[#C94A17]/50">{icon}</span>
         </span>
       )}
     </>
@@ -170,8 +170,8 @@ export default function BooksPage() {
       ? 'Pickup from Sector 40-C'
       : 'Deliver to ' + place.area.split(',')[0]
 
-  const iconBtn = 'relative w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#1E1B19] active:scale-90 transition-transform ' + SHADOW
-  const sheetInput = 'w-full px-4 py-3 rounded-2xl bg-[#FFF1EA] text-[14px] text-[#1E1B19] placeholder:text-[#9A908A] border border-transparent focus:outline-none focus:bg-white focus:border-[#E8632B] focus:ring-2 focus:ring-[#E8632B]/20'
+  const iconBtn = 'relative w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#1C1916] active:scale-90 transition-transform ' + SHADOW
+  const sheetInput = 'w-full px-4 py-3 rounded-2xl bg-[#FFF1EA] text-[14px] text-[#1C1916] placeholder:text-[#9A908A] border border-transparent focus:outline-none focus:bg-white focus:border-[#C94A17] focus:ring-2 focus:ring-[#C94A17]/20'
 
   const qtyOf = (id: string) => cart.find(l => l.id === id)?.qty ?? 0
   const cartCount = cart.reduce((n, l) => n + l.qty, 0)
@@ -236,17 +236,17 @@ export default function BooksPage() {
           <Cover item={it} dim={oos} />
           {oos ? (
             <>
-              <div className="absolute inset-0 flex items-center justify-center p-2 bg-[#1E1B19]/10">
+              <div className="absolute inset-0 flex items-center justify-center p-2 bg-[#1C1916]/10">
                 <span className="bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#5E5650]">Out of stock</span>
               </div>
-              <button onClick={() => openNotify(it)} className="absolute bottom-2 right-2 h-8 px-2.5 rounded-full bg-white/95 text-[#1E1B19] text-[11px] font-semibold shadow-[0_2px_8px_rgba(120,70,40,0.12)] flex items-center gap-1.5 active:scale-95 transition-transform">
+              <button onClick={() => openNotify(it)} className="absolute bottom-2 right-2 h-8 px-2.5 rounded-full bg-white/95 text-[#1C1916] text-[11px] font-semibold shadow-[0_2px_8px_rgba(120,70,40,0.12)] flex items-center gap-1.5 active:scale-95 transition-transform">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] shrink-0" />
                 Notify me
               </button>
             </>
           ) : (
             qtyOf(it.id) > 0 ? (
-              <div className="absolute bottom-2 right-2 h-9 rounded-full bg-[#E8632B] text-white shadow-[0_4px_10px_rgba(232,99,43,0.35)] flex items-center">
+              <div className="absolute bottom-2 right-2 h-9 rounded-full bg-[#C94A17] text-white shadow-[0_4px_10px_rgba(201,74,23,0.35)] flex items-center">
                 <button aria-label="Remove one" onClick={() => changeQty(it.id, -1)} className="w-9 h-9 flex items-center justify-center active:scale-90 transition-transform">
                   <span className="material-symbols-outlined text-[18px]">remove</span>
                 </button>
@@ -256,17 +256,17 @@ export default function BooksPage() {
                 </button>
               </div>
             ) : (
-              <button aria-label={'Add ' + it.name + ' to cart'} onClick={() => addToCart(it)} className="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#E8632B] text-white shadow-[0_4px_10px_rgba(232,99,43,0.35)] flex items-center justify-center active:scale-90 transition-transform">
+              <button aria-label={'Add ' + it.name + ' to cart'} onClick={() => addToCart(it)} className="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-[#C94A17] text-white shadow-[0_4px_10px_rgba(201,74,23,0.35)] flex items-center justify-center active:scale-90 transition-transform">
                 <span className="material-symbols-outlined text-[19px]">add</span>
               </button>
             )
           )}
         </div>
         <div className="pt-2.5 pb-1 px-1 flex flex-col gap-1 min-w-0">
-          <h3 className="text-[15px] font-semibold text-[#1E1B19] leading-snug line-clamp-2">{it.name}</h3>
+          <h3 className="text-[15px] font-semibold text-[#1C1916] leading-snug line-clamp-2">{it.name}</h3>
           <p className="text-[13px] text-[#5E5650]">{grey}</p>
           {it.price !== null && (
-            <div className="text-[16px] font-bold text-[#1E1B19] pt-0.5">
+            <div className="text-[16px] font-bold text-[#1C1916] pt-0.5">
               {it.priceFrom && <span className="text-[12px] font-medium text-[#5E5650] mr-1">From</span>}₹{it.price.toLocaleString('en-IN')}
             </div>
           )}
@@ -298,7 +298,7 @@ export default function BooksPage() {
 
   return (
     <div
-      className="min-h-screen text-[#1E1B19] antialiased font-['Plus_Jakarta_Sans',sans-serif] lg:bg-none! lg:bg-[#fcf9f4]!"
+      className="min-h-screen text-[#1C1916] antialiased font-['Plus_Jakarta_Sans',sans-serif] lg:bg-none! lg:bg-[#fcf9f4]!"
       style={{ background: 'linear-gradient(180deg, #FDEADF 0%, #FFF7F2 100%)' }}
     >
       <LocationSheet open={sheetOpen} onClose={() => setSheetOpen(false)} place={place} onSelect={setPlace} />
@@ -314,8 +314,8 @@ export default function BooksPage() {
                   <span className="material-symbols-outlined text-[28px]">check_circle</span>
                 </div>
                 <h3 className="text-[18px] font-bold text-center mb-1">You are on the list</h3>
-                <p className="text-[14px] text-[#5E5650] text-center mb-5">We will WhatsApp you when <strong className="text-[#1E1B19]">{notifyLabel}</strong> is back.</p>
-                <button onClick={() => setNotifyFor(null)} className="w-full h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Done</button>
+                <p className="text-[14px] text-[#5E5650] text-center mb-5">We will WhatsApp you when <strong className="text-[#1C1916]">{notifyLabel}</strong> is back.</p>
+                <button onClick={() => setNotifyFor(null)} className="w-full h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform">Done</button>
               </>
             ) : (
               <>
@@ -336,7 +336,7 @@ export default function BooksPage() {
                   </div>
                   {notifyError && <p className="text-[12px] text-[#D64545]">{notifyError}</p>}
                 </div>
-                <button onClick={submitNotify} disabled={notifyBusy} className="w-full h-[52px] bg-[#E8632B] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
+                <button onClick={submitNotify} disabled={notifyBusy} className="w-full h-[52px] bg-[#C94A17] text-white text-[17px] font-semibold rounded-full active:scale-[0.98] transition-transform disabled:opacity-60">
                   {notifyBusy ? 'Saving…' : 'Notify me'}
                 </button>
               </>
@@ -348,7 +348,7 @@ export default function BooksPage() {
       {/* "Added to cart" pill */}
       {toast && (
         <div className="fixed inset-x-0 flex justify-center pointer-events-none px-5" style={{ zIndex: 350, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 150px)' }}>
-          <div className="flex items-center gap-2 h-10 px-4 rounded-full text-[13px] font-semibold text-[#1E1B19]" style={GLASS}>
+          <div className="flex items-center gap-2 h-10 px-4 rounded-full text-[13px] font-semibold text-[#1C1916]" style={GLASS}>
             <span className="material-symbols-outlined text-[18px] text-[#2E8B57]">check_circle</span>
             {toast}
           </div>
@@ -359,9 +359,9 @@ export default function BooksPage() {
       {cartCount > 0 && lastLine && (
         <div className="fixed inset-x-0 flex justify-center px-5 pointer-events-none" style={{ zIndex: 340, bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)' }}>
           <button onClick={() => router.push('/school-sets?bag=1')} className="pointer-events-auto flex items-center gap-2.5 h-12 pl-4 pr-2 rounded-full max-w-full active:scale-[0.98] transition-transform" style={GLASS}>
-            <span className="material-symbols-outlined text-[20px] text-[#C4501A]">shopping_cart</span>
-            <span className="text-[13px] font-semibold text-[#1E1B19] truncate max-w-[170px]">{lastLine.name} × {lastLine.qty}</span>
-            <span className="h-8 px-3 rounded-full bg-[#E8632B] text-white text-[13px] font-semibold flex items-center shrink-0">
+            <span className="material-symbols-outlined text-[20px] text-[#C94A17]">shopping_cart</span>
+            <span className="text-[13px] font-semibold text-[#1C1916] truncate max-w-[170px]">{lastLine.name} × {lastLine.qty}</span>
+            <span className="h-8 px-3 rounded-full bg-[#C94A17] text-white text-[13px] font-semibold flex items-center shrink-0">
               View cart · {cartCount} {cartCount === 1 ? 'item' : 'items'}
             </span>
           </button>
@@ -380,15 +380,15 @@ export default function BooksPage() {
             </a>
             <div className="flex items-center gap-2.5">
               <nav className="hidden md:flex items-center gap-1 mr-2">
-                <a href="/" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Home</a>
-                <a href="/marketplace" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Market</a>
-                <a href="/school-sets" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Sets</a>
-                <a href="/profile" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1E1B19]">Profile</a>
+                <a href="/" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Home</a>
+                <a href="/marketplace" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Market</a>
+                <a href="/school-sets" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Sets</a>
+                <a href="/profile" className="px-3 py-2 rounded-full text-[14px] font-medium text-[#5E5650] hover:text-[#1C1916]">Profile</a>
               </nav>
               <button aria-label={bagCount > 0 ? 'Bag, ' + bagCount + ' items' : 'Bag'} onClick={() => router.push('/school-sets?bag=1')} className={iconBtn}>
                 <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
                 {bagCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F7CF65] text-[#1c1c19] text-[10px] font-bold flex items-center justify-center ring-2 ring-[#FFF7F2]">{bagCount}</span>
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FFE08A] text-[#1C1916] text-[10px] font-bold flex items-center justify-center ring-2 ring-[#FFF7F2]">{bagCount}</span>
                 )}
               </button>
               {isSignedIn ? (
@@ -418,7 +418,7 @@ export default function BooksPage() {
             onChange={e => setQ(e.target.value)}
             placeholder="Search books, notebooks, stationery…"
             type="text"
-            className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1E1B19] placeholder:text-[#9A908A] focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1C1916] placeholder:text-[#9A908A] focus:outline-none"
           />
           {q && (
             <button aria-label="Clear search" onClick={() => setQ('')} className="w-8 h-8 rounded-full bg-[#FFF1EA] flex items-center justify-center shrink-0">
@@ -433,7 +433,7 @@ export default function BooksPage() {
             const on = cat === c.key
             return (
               <button key={c.key} onClick={() => setCat(c.key)}
-                className={'shrink-0 px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (on ? 'bg-[#E8632B] text-white font-semibold shadow-[0_4px_14px_rgba(232,99,43,0.3)]' : 'bg-white text-[#1E1B19] font-medium ' + SHADOW)}>
+                className={'shrink-0 px-4 py-2 rounded-full text-[13px] active:scale-95 transition-transform ' + (on ? 'bg-[#C94A17] text-white font-semibold shadow-[0_4px_14px_rgba(201,74,23,0.3)]' : 'bg-white text-[#1C1916] font-medium ' + SHADOW)}>
                 {c.label}
               </button>
             )
@@ -447,7 +447,7 @@ export default function BooksPage() {
               const on = cls === c
               return (
                 <button key={c} onClick={() => setCls(on ? null : c)}
-                  className={'shrink-0 px-3 py-1.5 rounded-full text-[12px] active:scale-95 transition-colors ' + (on ? 'bg-[#FCE3D6] text-[#C4501A] font-semibold' : 'bg-white/70 text-[#5E5650] font-medium')}>
+                  className={'shrink-0 px-3 py-1.5 rounded-full text-[12px] active:scale-95 transition-colors ' + (on ? 'bg-[#FCE3D6] text-[#C94A17] font-semibold' : 'bg-white/70 text-[#5E5650] font-medium')}>
                   Class {c}
                 </button>
               )
@@ -473,8 +473,8 @@ export default function BooksPage() {
             <p className="text-[15px] font-semibold leading-snug">Need a specific edition?</p>
             <p className="text-[13px] text-[#5E5650] leading-snug mt-1">Tell us the subject or publication and we will source it for you.</p>
           </div>
-          <button onClick={() => router.push('/requests')} className="shrink-0 px-4 py-2.5 rounded-full bg-[#F8EDE6] text-[#1E1B19] text-[14px] font-semibold flex items-center gap-1.5 active:scale-95 transition-transform">
-            <span className="material-symbols-outlined text-[16px] text-[#E8632B]">chat_bubble</span>
+          <button onClick={() => router.push('/requests')} className="shrink-0 px-4 py-2.5 rounded-full bg-[#F8EDE6] text-[#1C1916] text-[14px] font-semibold flex items-center gap-1.5 active:scale-95 transition-transform">
+            <span className="material-symbols-outlined text-[16px] text-[#C94A17]">chat_bubble</span>
             Ask the shop
           </button>
         </div>

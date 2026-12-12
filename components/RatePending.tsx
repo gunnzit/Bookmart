@@ -81,14 +81,14 @@ export default function RatePending() {
               <div className="w-12 h-14 rounded-[12px] overflow-hidden bg-[#FFF1EA] shrink-0 flex items-center justify-center">
                 {it.image
                   ? <img src={it.image} alt="" className="w-full h-full object-cover" />
-                  : <span className="material-symbols-outlined text-[22px] text-[#C4501A]/50">menu_book</span>}
+                  : <span className="material-symbols-outlined text-[22px] text-[#C94A17]/50">menu_book</span>}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[15px] font-semibold leading-snug line-clamp-2">{it.title}</p>
                 <p className="text-[12px] text-[#5E5650] mt-0.5">You bought this from {it.sellerName}</p>
               </div>
               {openId !== it.listingId && (
-                <button onClick={() => open(it.listingId)} className="h-8 px-3.5 rounded-full bg-[#E8632B] text-white text-[12px] font-semibold active:scale-95 transition-transform shrink-0">Rate</button>
+                <button onClick={() => open(it.listingId)} className="h-8 px-3.5 rounded-full bg-[#C94A17] text-white text-[12px] font-semibold active:scale-95 transition-transform shrink-0">Rate</button>
               )}
             </div>
 
@@ -108,12 +108,12 @@ export default function RatePending() {
                   onChange={e => setComment(e.target.value.slice(0, 500))}
                   rows={2}
                   placeholder="Add a short comment (optional)"
-                  className="w-full px-4 py-3 rounded-2xl bg-[#FFF1EA] text-[14px] text-[#1E1B19] placeholder:text-[#9A908A] border border-transparent focus:outline-none focus:bg-white focus:border-[#E8632B] focus:ring-2 focus:ring-[#E8632B]/20 resize-none"
+                  className="w-full px-4 py-3 rounded-2xl bg-[#FFF1EA] text-[14px] text-[#1C1916] placeholder:text-[#9A908A] border border-transparent focus:outline-none focus:bg-white focus:border-[#C94A17] focus:ring-2 focus:ring-[#C94A17]/20 resize-none"
                 />
                 {err && <p className="text-[12px] text-[#D64545] mt-2">{err}</p>}
                 <div className="flex gap-2.5 mt-3">
                   <button onClick={() => setOpenId(null)} className="h-12 px-5 rounded-full bg-white border border-[#F0E2DA] text-[14px] font-semibold active:scale-95 transition-transform">Cancel</button>
-                  <button onClick={() => submit(it.listingId)} disabled={!rating || busy} className="flex-1 h-12 bg-[#E8632B] text-white text-[15px] font-semibold rounded-full disabled:opacity-40 active:scale-[0.98] transition-transform">
+                  <button onClick={() => submit(it.listingId)} disabled={!rating || busy} className="flex-1 h-12 bg-[#C94A17] text-white text-[15px] font-semibold rounded-full disabled:opacity-40 active:scale-[0.98] transition-transform">
                     {busy ? 'Sending…' : 'Submit rating'}
                   </button>
                 </div>
