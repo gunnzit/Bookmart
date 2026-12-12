@@ -358,20 +358,20 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
 
   const iconBtn = 'wr-stk-sm relative w-9 h-9 bg-white rounded-full flex items-center justify-center text-[#1C1916] cursor-pointer'
   const subChip = 'shrink-0 flex items-center gap-1 px-3 h-8 rounded-full text-[12px] font-semibold border-[1.5px] active:scale-95 transition '
-  const sheetPill = (on: boolean) => 'px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-colors active:scale-95 border ' + (on ? 'bg-stone-900 text-white font-bold border-stone-900' : 'bg-white text-stone-800 font-semibold border-stone-200')
+  const sheetPill = (on: boolean) => 'px-3.5 h-9 rounded-full text-[13px] whitespace-nowrap transition-colors active:scale-95 border-[1.5px] border-[#1C1916] ' + (on ? 'bg-[#1C1916] text-[#FFE08A] font-bold' : 'bg-white text-[#1C1916] font-semibold')
 
   function heart(l: any) {
     const on = saved.has(l.id)
     return (
       <button type="button" aria-label={on ? 'Remove from saved' : 'Save book'} onClick={e => toggleHeart(l, e)}
-        className="w-6 h-6 rounded-full bg-stone-100 flex items-center justify-center text-stone-400 hover:text-red-500 transition-colors">
-        <i className={(on ? 'fa-solid text-red-500 ' : 'fa-regular ') + 'fa-heart text-[11px]' + (popId === l.id ? ' wr-heart' : '')} />
+        className="w-7 h-7 rounded-full bg-white border-[1.5px] border-[#1C1916] flex items-center justify-center text-[#1C1916] transition-colors">
+        <i className={(on ? 'fa-solid text-[#FD6830] ' : 'fa-regular ') + 'fa-heart text-[12px]' + (popId === l.id ? ' wr-heart' : '')} />
       </button>
     )
   }
 
   const seeAll = (href: string) => (
-    <a href={href} className="text-xs font-bold text-amber-800 flex items-center gap-0.5 hover:text-black">
+    <a href={href} className="text-[13px] font-bold text-[#C94A17] flex items-center gap-0.5 hover:text-black">
       See all <i className="fa-solid fa-arrow-right text-[10px] ml-0.5" />
     </a>
   )
@@ -384,14 +384,14 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
       {/* Sort and filter sheet */}
       {filterOpen && (
         <div className="fixed inset-0 z-[400] bg-black/45 flex items-end justify-center" onClick={() => setFilterOpen(false)}>
-          <div className="wr-sheet bg-white rounded-t-[28px] p-5 w-full max-w-[430px] shadow-[0_-10px_35px_rgba(30,27,25,0.2)] max-h-[88vh] overflow-y-auto" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 20px)' }} onClick={e => e.stopPropagation()}>
-            <div className="w-12 h-1.5 rounded-full bg-stone-200 mx-auto mb-4" />
+          <div className="wr-sheet bg-[#FFF8E7] rounded-t-[26px] border-2 border-b-0 border-[#1C1916] p-5 w-full max-w-[430px] max-h-[88vh] overflow-y-auto" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 20px)' }} onClick={e => e.stopPropagation()}>
+            <div className="w-12 h-1.5 rounded-full bg-[#1C1916]/30 mx-auto mb-4" />
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-[18px] font-black">Sort and filter</h3>
-                <p className="text-[12px] text-stone-500 mt-0.5">{filtered.length} {filtered.length === 1 ? 'book' : 'books'} match</p>
+                <h3 className="wr-stk-text wr-sm text-[22px] lowercase">Sort and filter</h3>
+                <p className="text-[12px] text-stone-600 mt-1.5">{filtered.length} {filtered.length === 1 ? 'book' : 'books'} match</p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setFilterOpen(false)} className="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center shrink-0">
+              <button type="button" aria-label="Close" onClick={() => setFilterOpen(false)} className="wr-stk-sm w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0">
                 <i className="fa-solid fa-xmark text-sm" />
               </button>
             </div>
@@ -422,8 +422,8 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
               </div>
             </div>
             <div className="flex gap-2.5 mt-6">
-              <button type="button" onClick={() => { setSortBy('Newest'); setUnder150(false); setCond(null); setArea('All areas') }} className="h-12 px-6 rounded-full bg-white border border-stone-200 text-[14px] font-bold active:scale-95 transition-transform">Clear</button>
-              <button type="button" onClick={() => setFilterOpen(false)} className="flex-1 h-12 bg-[#FD6830] text-stone-900 text-[15px] font-bold rounded-full active:scale-[0.98] transition-transform">
+              <button type="button" onClick={() => { setSortBy('Newest'); setUnder150(false); setCond(null); setArea('All areas') }} className="h-11 px-6 rounded-full bg-white border-[1.5px] border-[#1C1916] text-[14px] font-bold active:scale-95 transition-transform">Clear</button>
+              <button type="button" onClick={() => setFilterOpen(false)} className="wr-stk flex-1 h-11 bg-[#FD6830] text-stone-900 text-[15px] font-bold rounded-full">
                 Show {filtered.length} {filtered.length === 1 ? 'book' : 'books'}
               </button>
             </div>
