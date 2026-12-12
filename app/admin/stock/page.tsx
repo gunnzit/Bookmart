@@ -1,10 +1,10 @@
 'use client'
-import { useUser } from '@clerk/nextjs'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { kits } from '@/lib/kit-prices'
 
-const ADMIN_ID = 'user_3KzRslgyuOOk5UY4fABoZ67plzS'
+// Admin › Stock & notify: mark kit items out of stock, and tell people when they are back.
+// Only the owner can open it (checked on the server in app/admin/layout.tsx).
+
 const STORE_NAME = 'wrap&read'
 
 // Build the unique item list once, with which classes each item appears in.
@@ -28,29 +28,24 @@ function buildItemIndex() {
 }
 
 export default function AdminStockPage() {
-  const { isSignedIn, user, isLoaded } = useUser()
-  const router = useRouter()
   const [tab, setTab] = useState<'stock' | 'notify'>('stock')
   const [oos, setOos] = useState<Set<string>>(new Set())
   const [notifies, setNotifies] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
+  const [onlyOut, setOnlyOut] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
 
   const items = buildItemIndex()
 
-  useEffect(() => {
-    if (!isLoaded) return
-    if (!isSignedIn || user?.id !== ADMIN_ID) { router.push('/'); return }
-    load()
-  }, [isLoaded, isSignedIn, user])
+  useEffect(() => { load() }, [])
 
   async function load() {
     setLoading(true)
     try {
       const [s, n] = await Promise.all([
-        fetch('/api/stock').then(r => r.json()),
-        fetch('/api/stock/notify').then(r => r.json()),
+        fetch('/api/stock', { cache: 'no-store' }).then(r => r.json()),
+        fetch('/api/stock/notify', { cache: 'no-store' }).then(r => r.json()),
       ])
       if (s?.outOfStock) setOos(new Set(s.outOfStock))
       if (Array.isArray(n)) setNotifies(n)
@@ -60,7 +55,7 @@ export default function AdminStockPage() {
 
   async function toggle(name: string, currentlyOOS: boolean) {
     setBusy(name)
-    const inStock = currentlyOOS // if it's currently OOS and we click, we set it back IN stock
+    const inStock = currentlyOOS // if it's currently out of stock and we tap, it goes back in stock
     const res = await fetch('/api/stock', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -96,127 +91,124 @@ export default function AdminStockPage() {
     setNotifies(prev => prev.filter(n => n.id !== id))
   }
 
-  const shownItems = items.filter(i => !search || i.name.toLowerCase().includes(search.toLowerCase()))
+  const shownItems = items.filter(i => (!search || i.name.toLowerCase().includes(search.toLowerCase())) && (!onlyOut || oos.has(i.name)))
   const waiting = notifies.filter(n => !n.notified)
 
-  // group notify requests by item
+  // Group notify requests by item
   const byItem = new Map<string, any[]>()
   for (const n of notifies) {
     if (!byItem.has(n.itemName)) byItem.set(n.itemName, [])
     byItem.get(n.itemName)!.push(n)
   }
 
-  const css = `
-    @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --bg:#F7F6F3; --white:#fff; --card:#fff; --border:#E5E2DA; --text:#1B2A4A; --text-2:#666; --text-3:#999; --shadow:0 2px 12px rgba(27,42,74,0.07); }
-    @media (prefers-color-scheme: dark){ :root{ --bg:#0F1117; --white:#1A1D27; --card:#1E2130; --border:#2A2D3E; --text:#E8E6F0; --text-2:#A0A0B0; --text-3:#666880; --shadow:0 2px 12px rgba(0,0,0,0.3);} }
-    body{ background:var(--bg); font-family:'DM Sans',sans-serif; color:var(--text); }
-    .k{ font-family:'Kalam',cursive; }
-    input{ color:var(--text)!important; background:var(--bg)!important; }
-    .tab{ padding:8px 18px; border:none; background:transparent; color:var(--text-2); font-size:13px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; border-radius:8px; }
-    .tab.active{ background:#1B2A4A; color:#fff; }
-    .toggle-btn{ border:none; border-radius:8px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer; font-family:'DM Sans',sans-serif; }
-    .row{ display:flex; align-items:center; gap:12px; padding:10px 14px; border-bottom:1px solid var(--border); }
-  `
-
-  if (!isLoaded) return null
+  const btn = 'h-8 px-3 rounded-full border-[1.5px] border-[#1C1916] text-[12px] font-bold flex items-center gap-1.5 shrink-0 disabled:opacity-50'
 
   return (
-    <>
-      <style>{css}</style>
-      <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
-        <nav style={{ background: 'var(--white)', borderBottom: '1.5px solid var(--border)', padding: '0 20px', height: '56px', display: 'flex', alignItems: 'center', gap: '12px', position: 'sticky', top: 0, zIndex: 50, boxShadow: 'var(--shadow)' }}>
-          <button onClick={() => router.push('/admin/orders')} style={{ background: 'none', border: '1.5px solid var(--border)', borderRadius: '10px', padding: '6px 10px', cursor: 'pointer', color: 'var(--text-2)' }}>←</button>
-          <span className="k" style={{ fontSize: '18px', color: 'var(--text)' }}>Admin — Stock & Notify</span>
-          <button onClick={load} style={{ marginLeft: 'auto', background: 'none', border: '1.5px solid var(--border)', borderRadius: '10px', padding: '6px 14px', cursor: 'pointer', fontSize: '12px', color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>↻ Refresh</button>
-        </nav>
+    <div className="max-w-[900px] mx-auto px-4 lg:px-8 pt-5 lg:pt-8 flex flex-col gap-5">
 
-        <div style={{ maxWidth: '900px', margin: '0 auto', padding: '24px 20px' }}>
+      <div className="flex items-end justify-between gap-3 flex-wrap">
+        <div>
+          <h1 className="wr-stk-text text-[30px] lg:text-[36px] lowercase">stock &amp; notify</h1>
+          <p className="text-[13px] text-stone-600 mt-2">Mark kit items out of stock, and tell people when they are back.</p>
+        </div>
+        <button type="button" onClick={load} className="wr-stk-sm h-9 px-4 rounded-full bg-white text-[13px] font-bold flex items-center gap-2">
+          <i className={'fa-solid fa-rotate-right text-[12px] ' + (loading ? 'animate-spin' : '')} />Refresh
+        </button>
+      </div>
 
-          {/* Tabs */}
-          <div style={{ display: 'flex', gap: '6px', background: 'var(--white)', border: '1.5px solid var(--border)', borderRadius: '12px', padding: '4px', marginBottom: '20px', width: 'fit-content' }}>
-            <button className={'tab' + (tab === 'stock' ? ' active' : '')} onClick={() => setTab('stock')}>📦 Manage stock ({oos.size} out)</button>
-            <button className={'tab' + (tab === 'notify' ? ' active' : '')} onClick={() => setTab('notify')}>🔔 Notify list ({waiting.length} waiting)</button>
+      <div className="flex p-1 bg-white rounded-full border-2 border-[#1C1916] self-start">
+        <button type="button" onClick={() => setTab('stock')} className={'h-9 px-4 rounded-full text-[13px] font-bold flex items-center gap-2 ' + (tab === 'stock' ? 'bg-[#1C1916] text-[#FFE08A]' : '')}>
+          <i className="fa-solid fa-box text-[12px]" />Kit items <span className="opacity-80">({oos.size} out)</span>
+        </button>
+        <button type="button" onClick={() => setTab('notify')} className={'h-9 px-4 rounded-full text-[13px] font-bold flex items-center gap-2 ' + (tab === 'notify' ? 'bg-[#1C1916] text-[#FFE08A]' : '')}>
+          <i className="fa-solid fa-bell text-[12px]" />Waiting <span className="opacity-80">({waiting.length})</span>
+        </button>
+      </div>
+
+      {loading ? (
+        <div className="flex flex-col gap-2">{[0, 1, 2, 3].map(k => <div key={k} className="h-14 rounded-[14px] bg-white/70 border-2 border-[#1C1916]/10 animate-pulse" />)}</div>
+      ) : tab === 'stock' ? (
+        <>
+          <p className="text-[13px] text-stone-700 leading-relaxed">
+            Mark an item <b>out of stock</b> and it shows as unavailable on every kit it is in, with a “Notify me” button for customers. Mark it back <b>in stock</b> when it arrives.
+          </p>
+          <div className="flex gap-2 flex-wrap items-center">
+            <label className="wr-stk-sm flex-1 min-w-[220px] h-10 bg-white rounded-full flex items-center gap-2 px-4">
+              <i className="fa-solid fa-magnifying-glass text-[13px] text-stone-500" />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search items" aria-label="Search items" className="flex-1 min-w-0 bg-transparent outline-none text-[14px]" />
+              {search && <button type="button" aria-label="Clear search" onClick={() => setSearch('')}><i className="fa-solid fa-xmark text-[13px]" /></button>}
+            </label>
+            <button type="button" onClick={() => setOnlyOut(v => !v)}
+              className={'h-10 px-4 rounded-full border-[1.5px] border-[#1C1916] text-[13px] font-bold ' + (onlyOut ? 'bg-[#1C1916] text-[#FFE08A]' : 'bg-white')}>
+              Only out of stock
+            </button>
           </div>
 
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-3)' }}>Loading…</div>
-          ) : tab === 'stock' ? (
-            <>
-              <div style={{ fontSize: '13px', color: 'var(--text-2)', marginBottom: '12px', lineHeight: 1.5 }}>
-                Toggle an item <strong>Out of stock</strong> and it becomes unavailable on the kit page everywhere it appears, with a “Notify me” button for customers. Toggle it back when restocked.
-              </div>
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search items…"
-                style={{ width: '100%', border: '1.5px solid var(--border)', borderRadius: '10px', padding: '10px 14px', fontSize: '14px', fontFamily: 'DM Sans, sans-serif', marginBottom: '14px' }} />
-
-              <div style={{ background: 'var(--card)', border: '1.5px solid var(--border)', borderRadius: '14px', overflow: 'hidden' }}>
-                {shownItems.map(it => {
-                  const isOOS = oos.has(it.name)
-                  return (
-                    <div key={it.name} className="row">
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text)' }}>{it.name}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>Classes {it.classes.join(', ')}</div>
-                      </div>
-                      <span style={{ fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '99px', background: isOOS ? '#FEE2E2' : '#E8F7F2', color: isOOS ? '#DC2626' : '#1D9E75' }}>
-                        {isOOS ? '🚫 Out of stock' : '✅ In stock'}
-                      </span>
-                      <button className="toggle-btn" disabled={busy === it.name} onClick={() => toggle(it.name, isOOS)}
-                        style={{ background: isOOS ? '#E8F7F2' : '#FEE2E2', color: isOOS ? '#1D9E75' : '#DC2626', minWidth: '110px' }}>
-                        {busy === it.name ? '…' : isOOS ? 'Mark in stock' : 'Mark out'}
-                      </button>
-                    </div>
-                  )
-                })}
-                {shownItems.length === 0 && <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-3)' }}>No items match “{search}”.</div>}
-              </div>
-            </>
-          ) : (
-            <>
-              <div style={{ fontSize: '13px', color: 'var(--text-2)', marginBottom: '16px', lineHeight: 1.5 }}>
-                People waiting to be told when an item is back. WhatsApp them, then tap <strong>Mark notified</strong>.
-              </div>
-              {byItem.size === 0 ? (
-                <div style={{ textAlign: 'center', padding: '50px', color: 'var(--text-3)' }}>
-                  <div style={{ fontSize: '34px', marginBottom: '10px' }}>🔔</div>No one waiting yet.
+          <div className="wr-stk bg-white rounded-[18px] overflow-hidden">
+            {shownItems.map((it, i) => {
+              const isOOS = oos.has(it.name)
+              return (
+                <div key={it.name} className={'flex items-center gap-3 px-3.5 py-2.5 ' + (i > 0 ? 'border-t border-[#1C1916]/10' : '') + (isOOS ? ' bg-[#FFF1EC]' : '')}>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[13px] font-bold leading-snug">{it.name}</p>
+                    <p className="text-[11px] text-stone-500">Classes {it.classes.join(', ')}</p>
+                  </div>
+                  <span className={'hidden sm:inline-flex px-2 py-0.5 rounded-md border-[1.5px] border-[#1C1916] text-[10px] font-extrabold uppercase -rotate-2 ' + (isOOS ? 'bg-[#F4B8A8]' : 'bg-[#BFE8C9]')}>
+                    {isOOS ? 'Out of stock' : 'In stock'}
+                  </span>
+                  <button type="button" disabled={busy === it.name} onClick={() => toggle(it.name, isOOS)}
+                    className={btn + ' min-w-[112px] justify-center ' + (isOOS ? 'bg-[#BFE8C9]' : 'bg-white text-[#C94A17]')}>
+                    {busy === it.name ? '…' : isOOS ? 'Mark in stock' : 'Mark out'}
+                  </button>
                 </div>
-              ) : (
-                Array.from(byItem.entries()).map(([itemName, reqs]) => {
-                  const stillOOS = oos.has(itemName)
-                  return (
-                    <div key={itemName} style={{ background: 'var(--card)', border: '1.5px solid var(--border)', borderRadius: '14px', marginBottom: '14px', overflow: 'hidden' }}>
-                      <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text)' }}>{itemName}</span>
-                        <span style={{ fontSize: '11px', fontWeight: '700', padding: '2px 8px', borderRadius: '99px', background: stillOOS ? '#FEE2E2' : '#E8F7F2', color: stillOOS ? '#DC2626' : '#1D9E75' }}>
-                          {stillOOS ? 'still out of stock' : 'back in stock'}
-                        </span>
-                        <span style={{ marginLeft: 'auto', fontSize: '12px', color: 'var(--text-3)' }}>{reqs.length} waiting</span>
-                      </div>
-                      {reqs.map((n: any) => (
-                        <div key={n.id} className="row" style={{ opacity: n.notified ? 0.5 : 1 }}>
-                          <div style={{ flex: 1 }}>
-                            <div style={{ fontSize: '13px', fontWeight: '600' }}>{n.buyerName || 'Customer'} · {n.phone}</div>
-                            <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>{new Date(n.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}{n.notified ? ' · notified ✓' : ''}</div>
-                          </div>
-                          <button onClick={() => window.open('https://wa.me/91' + String(n.phone).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi' + (n.buyerName ? ' ' + n.buyerName : '') + ', good news — "' + itemName + '" is back in stock at ' + STORE_NAME + '! You can order it now. 📚'), '_blank')}
-                            style={{ background: '#E8F7F2', color: '#1D9E75', border: '1.5px solid #C0E8D8', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>
-                            💬 WhatsApp
-                          </button>
-                          {!n.notified && (
-                            <button onClick={() => markNotified(n.id)} style={{ background: '#EFF6FF', color: '#3B82F6', border: '1.5px solid #BFDBFE', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>✓ Mark notified</button>
-                          )}
-                          <button onClick={() => removeNotify(n.id)} style={{ background: 'none', border: 'none', color: 'var(--text-3)', cursor: 'pointer', fontSize: '16px' }}>×</button>
-                        </div>
-                      ))}
+              )
+            })}
+            {shownItems.length === 0 && <p className="p-8 text-center text-[13px] text-stone-500">{onlyOut ? 'Nothing is out of stock.' : 'No items match “' + search + '”.'}</p>}
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="text-[13px] text-stone-700 leading-relaxed">People waiting to be told an item is back. WhatsApp them, then tap <b>Mark notified</b>.</p>
+          {byItem.size === 0 ? (
+            <div className="wr-stk bg-white rounded-[18px] p-10 text-center">
+              <i className="fa-solid fa-bell text-[26px] text-[#C94A17]" />
+              <p className="text-[14px] font-bold mt-2">No one is waiting right now</p>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {Array.from(byItem.entries()).map(([itemName, reqs]) => {
+                const stillOOS = oos.has(itemName)
+                const open = reqs.filter((n: any) => !n.notified).length
+                return (
+                  <div key={itemName} className="wr-stk bg-white rounded-[18px] overflow-hidden">
+                    <div className="px-3.5 py-3 bg-[#FFE08A] border-b-2 border-[#1C1916] flex items-center gap-2 flex-wrap">
+                      <span className="text-[14px] font-bold">{itemName}</span>
+                      <span className={'px-2 py-0.5 rounded-md border-[1.5px] border-[#1C1916] text-[10px] font-extrabold uppercase -rotate-2 ' + (stillOOS ? 'bg-[#F4B8A8]' : 'bg-[#BFE8C9]')}>
+                        {stillOOS ? 'Still out' : 'Back in stock'}
+                      </span>
+                      <span className="ml-auto text-[12px] font-bold">{open} waiting</span>
                     </div>
-                  )
-                })
-              )}
-            </>
+                    {reqs.map((n: any, i: number) => (
+                      <div key={n.id} className={'flex items-center gap-2 px-3.5 py-2.5 flex-wrap ' + (i > 0 ? 'border-t border-[#1C1916]/10 ' : '') + (n.notified ? 'opacity-50' : '')}>
+                        <div className="flex-1 min-w-[150px]">
+                          <p className="text-[13px] font-bold">{n.buyerName || 'Customer'} · {n.phone}</p>
+                          <p className="text-[11px] text-stone-500">{new Date(n.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}{n.notified ? ' · told ✓' : ''}</p>
+                        </div>
+                        <button type="button" className={btn + ' bg-[#25D366]'}
+                          onClick={() => window.open('https://wa.me/91' + String(n.phone).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi' + (n.buyerName ? ' ' + n.buyerName : '') + ', good news — "' + itemName + '" is back in stock at ' + STORE_NAME + '! You can order it now. 📚'), '_blank')}>
+                          <i className="fa-brands fa-whatsapp text-[13px]" />WhatsApp
+                        </button>
+                        {!n.notified && <button type="button" onClick={() => markNotified(n.id)} className={btn + ' bg-[#FFE08A]'}><i className="fa-solid fa-check text-[11px]" />Mark notified</button>}
+                        <button type="button" aria-label="Remove" onClick={() => removeNotify(n.id)} className="w-8 h-8 rounded-full border-[1.5px] border-[#1C1916]/30 flex items-center justify-center shrink-0"><i className="fa-solid fa-xmark text-[12px]" /></button>
+                      </div>
+                    ))}
+                  </div>
+                )
+              })}
+            </div>
           )}
-        </div>
-      </div>
-    </>
+        </>
+      )}
+    </div>
   )
 }

@@ -1,41 +1,37 @@
 'use client'
-import { useUser } from '@clerk/nextjs'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-const ADMIN_ID = 'user_3KzRslgyuOOk5UY4fABoZ67plzS'
+// Admin › Kit orders: school-kit orders, moving them along, and cancellation requests.
+// Only the owner can open it (checked on the server in app/admin/layout.tsx).
 
 const statusFlow = ['confirmed', 'assembling', 'ready', 'delivered']
-const statusConfig: Record<string, { label: string; color: string; bg: string; border: string; emoji: string }> = {
-  confirmed:  { label: 'Confirmed',  color: '#3B82F6', bg: '#EFF6FF', border: '#BFDBFE', emoji: '✅' },
-  assembling: { label: 'Assembling', color: '#F59E0B', bg: '#FFFBEB', border: '#FDE68A', emoji: '📦' },
-  ready:      { label: 'Ready',      color: '#8B5CF6', bg: '#F5F3FF', border: '#DDD6FE', emoji: '🎒' },
-  delivered:  { label: 'Delivered',  color: '#1D9E75', bg: '#E8F7F2', border: '#C0E8D8', emoji: '🏠' },
-  cancellation_requested: { label: 'Cancel Requested', color: '#F59E0B', bg: '#FFFBEB', border: '#FDE68A', emoji: '⏳' },
-  cancelled:  { label: 'Cancelled',  color: '#9CA3AF', bg: '#F3F4F6', border: '#E5E7EB', emoji: '🚫' },
+const statusConfig: Record<string, { label: string; bg: string; icon: string }> = {
+  confirmed: { label: 'Confirmed', bg: 'bg-white', icon: 'fa-circle-check' },
+  assembling: { label: 'Assembling', bg: 'bg-[#FFE08A]', icon: 'fa-box-open' },
+  ready: { label: 'Ready', bg: 'bg-[#FD6830]', icon: 'fa-bag-shopping' },
+  delivered: { label: 'Delivered', bg: 'bg-[#BFE8C9]', icon: 'fa-house-circle-check' },
+  cancellation_requested: { label: 'Cancel requested', bg: 'bg-[#F4B8A8]', icon: 'fa-hourglass-half' },
+  cancelled: { label: 'Cancelled', bg: 'bg-[#E5E2DD]', icon: 'fa-ban' },
 }
+const money = (n: any) => '₹' + Number(n || 0).toLocaleString('en-IN')
 
 export default function AdminOrdersPage() {
-  const { isSignedIn, user, isLoaded } = useUser()
-  const router = useRouter()
   const [orders, setOrders] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [updating, setUpdating] = useState<string | null>(null)
   const [filter, setFilter] = useState('all')
   const [expandedId, setExpandedId] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (!isLoaded) return
-    if (!isSignedIn || user?.id !== ADMIN_ID) { router.push('/'); return }
-    fetchOrders()
-  }, [isLoaded, isSignedIn, user])
+  useEffect(() => { fetchOrders() }, [])
 
   async function fetchOrders() {
     setLoading(true)
-    // Server identifies the admin from the Clerk session — no query params needed.
-    const res = await fetch('/api/kit-orders')
-    const data = await res.json()
-    if (Array.isArray(data)) setOrders(data)
+    try {
+      // Server identifies the admin from the Clerk session — no query params needed.
+      const res = await fetch('/api/kit-orders', { cache: 'no-store' })
+      const data = await res.json()
+      if (Array.isArray(data)) setOrders(data)
+    } catch {}
     setLoading(false)
   }
 
@@ -75,7 +71,6 @@ export default function AdminOrdersPage() {
   }
 
   const filtered = filter === 'all' ? orders : orders.filter(o => o.status === filter)
-
   const stats = {
     total: orders.length,
     confirmed: orders.filter(o => o.status === 'confirmed').length,
@@ -84,225 +79,167 @@ export default function AdminOrdersPage() {
     delivered: orders.filter(o => o.status === 'delivered').length,
     cancelReqs: orders.filter(o => o.status === 'cancellation_requested').length,
     // Revenue excludes cancelled orders (they're refunded)
-    revenue: orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + o.paidNow, 0),
-    pending: orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + o.payLater, 0),
+    revenue: orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + (o.paidNow || 0), 0),
+    pending: orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + (o.payLater || 0), 0),
   }
 
-  const css = `
-    @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #F7F6F3; --white: #fff; --card: #fff; --border: #E5E2DA;
-      --text: #1B2A4A; --text-2: #666; --text-3: #999;
-      --green: #1D9E75; --shadow: 0 2px 12px rgba(27,42,74,0.07);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0F1117; --white: #1A1D27; --card: #1E2130; --border: #2A2D3E; --text: #E8E6F0; --text-2: #A0A0B0; --text-3: #666880; --shadow: 0 2px 12px rgba(0,0,0,0.3); }
-    }
-    body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--text); }
-    .k { font-family: 'Kalam', cursive; }
-    .order-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; transition: box-shadow 0.2s; }
-    .order-card:hover { box-shadow: 0 8px 32px rgba(27,42,74,0.10); }
-    .filter-btn { padding: 7px 16px; border-radius: 99px; border: 1.5px solid var(--border); background: var(--white); color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
-    .filter-btn.active { background: #1B2A4A; color: #fff; border-color: #1B2A4A; }
-    .next-btn { border: none; border-radius: 10px; padding: 8px 16px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
-    .next-btn:hover { transform: translateY(-1px); }
-    .next-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    .fade-up { animation: fadeUp 0.3s ease both; }
-    .item-pill { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 11px; color: var(--text-2); margin: 3px; }
-  `
-
-  if (!isLoaded) return null
+  const btn = 'h-9 px-3.5 rounded-full border-[1.5px] border-[#1C1916] text-[12px] font-bold flex items-center gap-1.5 disabled:opacity-50'
 
   return (
-    <>
-      <style>{css}</style>
-      <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
+    <div className="max-w-[1100px] mx-auto px-4 lg:px-8 pt-5 lg:pt-8 flex flex-col gap-5">
 
-        {/* Nav */}
-        <nav style={{ background: 'var(--white)', borderBottom: '1.5px solid var(--border)', padding: '0 20px', height: '56px', display: 'flex', alignItems: 'center', gap: '12px', position: 'sticky', top: 0, zIndex: 50, boxShadow: 'var(--shadow)' }}>
-          <button onClick={() => router.push('/')} style={{ background: 'none', border: '1.5px solid var(--border)', borderRadius: '10px', padding: '6px 10px', cursor: 'pointer', color: 'var(--text-2)', display: 'flex', alignItems: 'center' }}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      <div className="flex items-end justify-between gap-3 flex-wrap">
+        <div>
+          <h1 className="wr-stk-text text-[30px] lg:text-[36px] lowercase">kit orders</h1>
+          <p className="text-[13px] text-stone-600 mt-2">School-kit orders: move them along and handle cancellations.</p>
+        </div>
+        <button type="button" onClick={fetchOrders} className="wr-stk-sm h-9 px-4 rounded-full bg-white text-[13px] font-bold flex items-center gap-2">
+          <i className={'fa-solid fa-rotate-right text-[12px] ' + (loading ? 'animate-spin' : '')} />Refresh
+        </button>
+      </div>
+
+      {stats.cancelReqs > 0 && (
+        <button type="button" onClick={() => setFilter('cancellation_requested')} className="wr-stk text-left bg-[#F4B8A8] rounded-[18px] px-4 py-3 flex items-center gap-3">
+          <span className="w-9 h-9 rounded-full bg-white border-[1.5px] border-[#1C1916] flex items-center justify-center shrink-0"><i className="fa-solid fa-hourglass-half text-[14px]" /></span>
+          <span className="text-[14px] font-bold">{stats.cancelReqs} cancellation request{stats.cancelReqs !== 1 ? 's' : ''} waiting for you. Tap to see {stats.cancelReqs !== 1 ? 'them' : 'it'}.</span>
+        </button>
+      )}
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-3">
+        {[
+          { label: 'Total orders', value: stats.total, bg: 'bg-white' },
+          { label: 'Confirmed', value: stats.confirmed, bg: 'bg-white' },
+          { label: 'Assembling', value: stats.assembling, bg: 'bg-[#FFE08A]' },
+          { label: 'Ready', value: stats.ready, bg: 'bg-[#FD6830]' },
+          { label: 'Delivered', value: stats.delivered, bg: 'bg-[#BFE8C9]' },
+          { label: 'Cancel requests', value: stats.cancelReqs, bg: stats.cancelReqs > 0 ? 'bg-[#F4B8A8]' : 'bg-white' },
+          { label: 'Paid so far', value: money(stats.revenue), bg: 'bg-white' },
+          { label: 'Still to collect', value: money(stats.pending), bg: 'bg-white' },
+        ].map(s => (
+          <div key={s.label} className={'wr-stk rounded-[16px] px-3.5 py-3 ' + s.bg}>
+            <div className="wr-rubik text-[22px] leading-none">{s.value}</div>
+            <div className="text-[12px] font-bold mt-1">{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex gap-2 flex-wrap">
+        {['all', 'confirmed', 'assembling', 'ready', 'delivered', 'cancellation_requested', 'cancelled'].map(f => (
+          <button key={f} type="button" onClick={() => setFilter(f)}
+            className={'h-8 px-3.5 rounded-full border-[1.5px] border-[#1C1916] text-[12px] font-bold flex items-center gap-1.5 ' + (filter === f ? 'bg-[#1C1916] text-[#FFE08A]' : 'bg-white')}>
+            {f !== 'all' && <i className={'fa-solid ' + statusConfig[f].icon + ' text-[11px]'} />}
+            {f === 'all' ? 'All' : statusConfig[f].label}
           </button>
-          <span className="k" style={{ fontSize: '18px', color: 'var(--text)' }}>Admin — Kit Orders</span>
-          <button onClick={fetchOrders} style={{ marginLeft: 'auto', background: 'none', border: '1.5px solid var(--border)', borderRadius: '10px', padding: '6px 14px', cursor: 'pointer', fontSize: '12px', color: 'var(--text-2)', fontFamily: 'DM Sans, sans-serif' }}>↻ Refresh</button>
-        </nav>
+        ))}
+      </div>
 
-        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '24px 20px' }}>
+      {loading ? (
+        <div className="flex flex-col gap-3">{[0, 1, 2].map(k => <div key={k} className="h-24 rounded-[18px] bg-white/70 border-2 border-[#1C1916]/10 animate-pulse" />)}</div>
+      ) : filtered.length === 0 ? (
+        <div className="wr-stk bg-white rounded-[18px] p-10 text-center">
+          <i className="fa-solid fa-box-open text-[28px] text-[#C94A17]" />
+          <p className="text-[15px] font-bold mt-2">No orders here yet</p>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          {filtered.map(order => {
+            const sc = statusConfig[order.status] || statusConfig.confirmed
+            const isExpanded = expandedId === order.id
+            const items = Array.isArray(order.items) ? order.items : []
+            const isCancelReq = order.status === 'cancellation_requested'
+            const isCancelled = order.status === 'cancelled'
+            return (
+              <div key={order.id} className={'wr-stk bg-white rounded-[18px] overflow-hidden ' + (isCancelReq ? '!shadow-[2px_3px_0_#C94A17]' : '')}>
+                <button type="button" onClick={() => setExpandedId(isExpanded ? null : order.id)} className="w-full text-left p-3.5 lg:p-4 flex items-center gap-3 flex-wrap">
+                  <span className={'w-11 h-11 rounded-[12px] border-[1.5px] border-[#1C1916] flex items-center justify-center shrink-0 ' + sc.bg}><i className={'fa-solid ' + sc.icon + ' text-[16px]'} /></span>
+                  <div className="flex-1 min-w-[180px]">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="wr-rubik text-[16px]">Class {order.class} kit</span>
+                      <span className={'px-2 py-0.5 rounded-md border-[1.5px] border-[#1C1916] text-[10px] font-extrabold uppercase -rotate-2 ' + sc.bg}>{sc.label}</span>
+                      {order.payLater > 0 && !isCancelled && <span className="px-2 py-0.5 rounded-md border-[1.5px] border-[#1C1916] bg-[#FFF4D2] text-[10px] font-extrabold">{money(order.payLater)} to collect</span>}
+                    </div>
+                    <p className="text-[13px] text-stone-700 mt-0.5">{order.buyerName} · {order.buyerPhone}</p>
+                    <p className="text-[12px] text-stone-500">
+                      <i className={'fa-solid ' + (order.deliveryMode === 'delivery' ? 'fa-truck' : 'fa-store') + ' text-[10px] mr-1'} />
+                      {order.deliveryMode === 'delivery' ? 'Delivery: ' + order.address : 'Pickup'} · {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="wr-rubik text-[19px]">{money(order.paidNow)}</div>
+                    <div className="text-[11px] text-stone-500">paid · total {money(order.totalAmount)}</div>
+                    <div className="text-[11px] text-stone-500">{order.paymentMode === 'full' ? 'Paid in full' : '30% upfront'}</div>
+                  </div>
+                  <i className={'fa-solid fa-chevron-down text-[13px] shrink-0 transition-transform ' + (isExpanded ? 'rotate-180' : '')} />
+                </button>
 
-          {/* Cancellation requests banner */}
-          {stats.cancelReqs > 0 && (
-            <div onClick={() => setFilter('cancellation_requested')} style={{ background: '#FFFBEB', border: '1.5px solid #FDE68A', borderRadius: '12px', padding: '12px 16px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
-              <span style={{ fontSize: '20px' }}>⏳</span>
-              <span style={{ fontSize: '13px', fontWeight: '700', color: '#92400E' }}>
-                {stats.cancelReqs} cancellation request{stats.cancelReqs !== 1 ? 's' : ''} waiting for your approval — tap to view
-              </span>
-            </div>
-          )}
-
-          {/* Stats row */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '10px', marginBottom: '24px' }}>
-            {[
-              { label: 'Total orders', value: stats.total, color: '#1B2A4A', bg: '#F7F6F3' },
-              { label: 'Confirmed', value: stats.confirmed, color: '#3B82F6', bg: '#EFF6FF' },
-              { label: 'Assembling', value: stats.assembling, color: '#F59E0B', bg: '#FFFBEB' },
-              { label: 'Ready', value: stats.ready, color: '#8B5CF6', bg: '#F5F3FF' },
-              { label: 'Delivered', value: stats.delivered, color: '#1D9E75', bg: '#E8F7F2' },
-              { label: 'Cancel reqs', value: stats.cancelReqs, color: '#F59E0B', bg: '#FFFBEB' },
-              { label: 'Revenue', value: '₹' + stats.revenue.toLocaleString(), color: '#1D9E75', bg: '#E8F7F2' },
-              { label: 'Pending COD', value: '₹' + stats.pending.toLocaleString(), color: '#F97316', bg: '#FFF7ED' },
-            ].map(s => (
-              <div key={s.label} style={{ background: s.bg, borderRadius: '14px', padding: '14px 16px', border: '1.5px solid ' + (s.bg === '#F7F6F3' ? 'var(--border)' : 'transparent') }}>
-                <div className="k" style={{ fontSize: '22px', color: s.color, marginBottom: '2px' }}>{s.value}</div>
-                <div style={{ fontSize: '11px', color: 'var(--text-3)', fontWeight: '600' }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Filters */}
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
-            {['all', 'confirmed', 'assembling', 'ready', 'delivered', 'cancellation_requested', 'cancelled'].map(f => (
-              <button key={f} className={'filter-btn' + (filter === f ? ' active' : '')} onClick={() => setFilter(f)} style={filter === f && f !== 'all' ? { background: statusConfig[f]?.color, borderColor: statusConfig[f]?.color } : {}}>
-                {f === 'all' ? '📋 All' : statusConfig[f]?.emoji + ' ' + statusConfig[f]?.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Orders list */}
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-3)' }}>
-              <div style={{ fontSize: '40px', marginBottom: '12px' }}>📦</div>
-              <div>Loading orders…</div>
-            </div>
-          ) : filtered.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: 'var(--text-3)' }}>
-              <div style={{ fontSize: '40px', marginBottom: '12px' }}>🎉</div>
-              <div style={{ fontSize: '16px', fontWeight: '600' }}>No orders here yet</div>
-            </div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {filtered.map((order, idx) => {
-                const sc = statusConfig[order.status] || statusConfig.confirmed
-                const isExpanded = expandedId === order.id
-                const items = Array.isArray(order.items) ? order.items : []
-                const isCancelReq = order.status === 'cancellation_requested'
-                const isCancelled = order.status === 'cancelled'
-                return (
-                  <div key={order.id} className="order-card fade-up" style={{ animationDelay: idx * 0.04 + 's', borderColor: isCancelReq ? '#FDE68A' : 'var(--border)', borderWidth: isCancelReq ? '2px' : '1.5px' }}>
-                    {/* Status bar */}
-                    <div style={{ height: '4px', background: sc.color }} />
-
-                    {/* Main row */}
-                    <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', cursor: 'pointer' }} onClick={() => setExpandedId(isExpanded ? null : order.id)}>
-                      <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: sc.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0, border: '1.5px solid ' + sc.border }}>
-                        {sc.emoji}
+                {isExpanded && (
+                  <div className="border-t-2 border-dashed border-[#1C1916]/20 bg-[#FFF8E7] p-3.5 lg:p-4 flex flex-col gap-4">
+                    <div>
+                      <p className="text-[11px] font-extrabold uppercase tracking-wide text-stone-600 mb-2">Items ({items.length})</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {items.map((item: string, i: number) => <span key={i} className="px-2.5 py-1 rounded-[8px] bg-white border-[1.5px] border-[#1C1916]/30 text-[12px]">{item}</span>)}
                       </div>
-                      <div style={{ flex: 1, minWidth: '180px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                          <span className="k" style={{ fontSize: '16px', color: 'var(--text)' }}>Class {order.class} Kit</span>
-                          <span style={{ fontSize: '11px', fontWeight: '700', color: sc.color, background: sc.bg, padding: '2px 8px', borderRadius: '99px', border: '1px solid ' + sc.border }}>{sc.emoji} {sc.label}</span>
-                          {order.payLater > 0 && !isCancelled && (
-                            <span style={{ fontSize: '10px', fontWeight: '700', color: '#F97316', background: '#FFF7ED', padding: '2px 8px', borderRadius: '99px', border: '1px solid #FED7AA' }}>₹{order.payLater.toLocaleString()} COD</span>
-                          )}
-                        </div>
-                        <div style={{ fontSize: '13px', color: 'var(--text-2)' }}>{order.buyerName} · {order.buyerPhone}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-3)', marginTop: '2px' }}>
-                          {order.deliveryMode === 'delivery' ? '🚚 Delivery — ' + order.address : '🏪 Pickup'} · {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
-                        </div>
-                      </div>
-                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                        <div className="k" style={{ fontSize: '20px', color: '#1D9E75' }}>₹{order.paidNow.toLocaleString()}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-3)' }}>paid · total ₹{order.totalAmount.toLocaleString()}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-3)', marginTop: '2px' }}>{order.paymentMode === 'full' ? '💳 Full' : '🤝 30% upfront'}</div>
-                      </div>
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ transform: isExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0, color: 'var(--text-3)' }}>
-                        <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
                     </div>
 
-                    {/* Expanded detail */}
-                    {isExpanded && (
-                      <div style={{ borderTop: '1px solid var(--border)', padding: '16px 20px', background: 'var(--bg)' }}>
-                        {/* Items */}
-                        <div style={{ marginBottom: '14px' }}>
-                          <div style={{ fontSize: '11px', fontWeight: '700', color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>Items ({items.length})</div>
-                          <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-                            {items.map((item: string, i: number) => (
-                              <span key={i} className="item-pill">{item}</span>
-                            ))}
-                          </div>
+                    <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
+                      {[
+                        { l: 'Kit subtotal', v: money(order.kitSubtotal) },
+                        { l: 'Delivery fee', v: order.deliveryFee > 0 ? money(order.deliveryFee) : 'Free' },
+                        { l: 'Paid now', v: money(order.paidNow) },
+                        { l: 'Due at ' + order.deliveryMode, v: order.payLater > 0 ? money(order.payLater) : '—' },
+                        { l: 'Payment ID', v: (order.paymentId || '').slice(-10) + '…' },
+                      ].map(r => (
+                        <div key={r.l} className="bg-white rounded-[12px] border-[1.5px] border-[#1C1916]/30 px-3 py-2">
+                          <div className="text-[10px] font-extrabold uppercase text-stone-500">{r.l}</div>
+                          <div className="text-[13px] font-bold">{r.v}</div>
                         </div>
+                      ))}
+                    </div>
 
-                        {/* Payment breakdown */}
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '8px', marginBottom: '16px' }}>
-                          {[
-                            { l: 'Kit subtotal', v: '₹' + order.kitSubtotal?.toLocaleString() },
-                            { l: 'Delivery fee', v: order.deliveryFee > 0 ? '₹' + order.deliveryFee : 'Free' },
-                            { l: 'Paid now', v: '₹' + order.paidNow?.toLocaleString() },
-                            { l: 'Due at ' + order.deliveryMode, v: order.payLater > 0 ? '₹' + order.payLater?.toLocaleString() : '—' },
-                            { l: 'Payment ID', v: order.paymentId?.slice(-10) + '…' },
-                          ].map(r => (
-                            <div key={r.l} style={{ background: 'var(--card)', borderRadius: '10px', padding: '10px 12px', border: '1px solid var(--border)' }}>
-                              <div style={{ fontSize: '10px', color: 'var(--text-3)', fontWeight: '700', textTransform: 'uppercase', marginBottom: '2px' }}>{r.l}</div>
-                              <div style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text)' }}>{r.v}</div>
-                            </div>
-                          ))}
+                    {isCancelReq && (
+                      <div className="wr-stk-sm bg-[#F4B8A8] rounded-[14px] p-3.5">
+                        <p className="text-[13px] font-bold"><i className="fa-solid fa-hourglass-half mr-1.5" />Customer asked to cancel</p>
+                        <p className="text-[12px] mt-1 leading-relaxed">Refund <b>{money(order.paidNow)}</b> to this customer in your Razorpay dashboard first, then approve. Payment ID: {(order.paymentId || '').slice(-12)}</p>
+                        <div className="flex gap-2 flex-wrap mt-3">
+                          <button type="button" disabled={updating === order.id} onClick={() => handleCancelDecision(order.id, 'approve-cancel')} className={btn + ' bg-white text-[#C94A17]'}>
+                            {updating === order.id ? '…' : <><i className="fa-solid fa-check text-[11px]" />Approve and mark cancelled</>}
+                          </button>
+                          <button type="button" disabled={updating === order.id} onClick={() => handleCancelDecision(order.id, 'decline-cancel')} className={btn + ' bg-white'}>
+                            {updating === order.id ? '…' : <><i className="fa-solid fa-rotate-left text-[11px]" />Decline (back to confirmed)</>}
+                          </button>
                         </div>
-
-                        {/* ── Cancellation request: approve / decline ───────── */}
-                        {isCancelReq && (
-                          <div style={{ background: '#FFFBEB', border: '1.5px solid #FDE68A', borderRadius: '12px', padding: '14px', marginBottom: '14px' }}>
-                            <div style={{ fontSize: '13px', fontWeight: '700', color: '#92400E', marginBottom: '4px' }}>⏳ Customer requested cancellation</div>
-                            <div style={{ fontSize: '12px', color: '#92400E', marginBottom: '12px', lineHeight: 1.5 }}>
-                              Refund <strong>₹{order.paidNow?.toLocaleString()}</strong> to this customer in your Razorpay dashboard first, then approve. Payment ID: {order.paymentId?.slice(-12)}
-                            </div>
-                            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                              <button className="next-btn" disabled={updating === order.id} onClick={() => handleCancelDecision(order.id, 'approve-cancel')}
-                                style={{ background: '#FEE2E2', color: '#DC2626', border: '1.5px solid #FCA5A5' }}>
-                                {updating === order.id ? '…' : '✅ Approve & mark cancelled'}
-                              </button>
-                              <button className="next-btn" disabled={updating === order.id} onClick={() => handleCancelDecision(order.id, 'decline-cancel')}
-                                style={{ background: '#EFF6FF', color: '#3B82F6', border: '1.5px solid #BFDBFE' }}>
-                                {updating === order.id ? '…' : '↩ Decline (back to confirmed)'}
-                              </button>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Status actions — hidden for cancelled & cancel-requested */}
-                        {!isCancelled && !isCancelReq && (
-                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-                            <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: '600' }}>Move to:</div>
-                            {statusFlow.filter(s => s !== order.status).map(s => {
-                              const sc2 = statusConfig[s]
-                              return (
-                                <button key={s} className="next-btn" disabled={updating === order.id}
-                                  onClick={() => updateStatus(order.id, s)}
-                                  style={{ background: sc2.bg, color: sc2.color, border: '1.5px solid ' + sc2.border }}>
-                                  {updating === order.id ? '…' : sc2.emoji + ' ' + sc2.label}
-                                </button>
-                              )
-                            })}
-                            <button onClick={() => window.open('https://wa.me/91' + order.buyerPhone.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + order.buyerName + ', your Class ' + order.class + ' kit is ' + statusConfig[order.status]?.label?.toLowerCase() + '. — wrap&read 📚'), '_blank')}
-                              style={{ marginLeft: 'auto', background: '#E8F7F2', color: '#1D9E75', border: '1.5px solid #C0E8D8', borderRadius: '10px', padding: '7px 14px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>
-                              💬 WhatsApp buyer
-                            </button>
-                          </div>
-                        )}
-
-                        {isCancelled && (
-                          <div style={{ fontSize: '12px', color: 'var(--text-3)', fontWeight: '600' }}>🚫 Order cancelled. Make sure the ₹{order.paidNow?.toLocaleString()} refund was processed in Razorpay.</div>
-                        )}
                       </div>
                     )}
+
+                    {!isCancelled && !isCancelReq && (
+                      <div className="flex gap-2 items-center flex-wrap">
+                        <span className="text-[12px] font-bold text-stone-600">Move to:</span>
+                        {statusFlow.filter(s => s !== order.status).map(s => {
+                          const sc2 = statusConfig[s]
+                          return (
+                            <button key={s} type="button" disabled={updating === order.id} onClick={() => updateStatus(order.id, s)} className={btn + ' ' + sc2.bg}>
+                              {updating === order.id ? '…' : <><i className={'fa-solid ' + sc2.icon + ' text-[11px]'} />{sc2.label}</>}
+                            </button>
+                          )
+                        })}
+                        <button type="button"
+                          onClick={() => window.open('https://wa.me/91' + String(order.buyerPhone || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + order.buyerName + ', your Class ' + order.class + ' kit is ' + statusConfig[order.status]?.label?.toLowerCase() + '. — wrap&read 📚'), '_blank')}
+                          className={'wr-stk-sm lg:ml-auto ' + btn + ' bg-[#25D366]'}>
+                          <i className="fa-brands fa-whatsapp text-[14px]" />WhatsApp buyer
+                        </button>
+                      </div>
+                    )}
+
+                    {isCancelled && (
+                      <p className="text-[12px] font-bold text-stone-600"><i className="fa-solid fa-ban mr-1.5" />Order cancelled. Make sure the {money(order.paidNow)} refund went through in Razorpay.</p>
+                    )}
                   </div>
-                )
-              })}
-            </div>
-          )}
+                )}
+              </div>
+            )
+          })}
         </div>
-      </div>
-    </>
+      )}
+    </div>
   )
 }

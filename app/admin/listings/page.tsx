@@ -1,17 +1,17 @@
 'use client'
-import { useState, useEffect } from 'react'
-import { useUser } from '@clerk/nextjs'
-import { useRouter } from 'next/navigation'
+import { Fragment, useEffect, useState } from 'react'
+
+// Admin › Listings: approve, edit, feature and manage every marketplace book.
+// Only the owner can open it (checked on the server in app/admin/layout.tsx).
 
 const ADMIN_ID = 'user_3KzRslgyuOOk5UY4fABoZ67plzS'
+type Status = 'all' | 'pending' | 'active' | 'rejected'
 
-export default function AdminPage() {
-  const { isSignedIn, user, isLoaded } = useUser()
-  const router = useRouter()
+export default function AdminListingsPage() {
   const [listings, setListings] = useState<any[]>([])
   const [users, setUsers] = useState<any[]>([])
   const [tab, setTab] = useState<'listings' | 'users'>('listings')
-  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'active' | 'rejected'>('all')
+  const [statusFilter, setStatusFilter] = useState<Status>('all')
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -19,25 +19,23 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false)
   const [bannedUsers, setBannedUsers] = useState<Set<string>>(new Set())
 
-  useEffect(() => {
-    if (!isLoaded) return
-    if (!isSignedIn || user?.id !== ADMIN_ID) { router.push('/'); return }
-    fetchData()
-  }, [isLoaded, isSignedIn, user])
+  useEffect(() => { fetchData() }, [])
 
   async function fetchData() {
     setLoading(true)
-    const res = await fetch('/api/listings?admin=true&t=' + Date.now(), { cache: 'no-store' })
-    const data = await res.json()
-    if (Array.isArray(data)) {
-      setListings(data)
-      const userMap = new Map()
-      data.forEach((l: any) => {
-        if (l.seller && !userMap.has(l.sellerId)) userMap.set(l.sellerId, { ...l.seller, id: l.sellerId, listingCount: 0 })
-        if (userMap.has(l.sellerId)) userMap.get(l.sellerId).listingCount++
-      })
-      setUsers(Array.from(userMap.values()))
-    }
+    try {
+      const res = await fetch('/api/listings?admin=true&t=' + Date.now(), { cache: 'no-store' })
+      const data = await res.json()
+      if (Array.isArray(data)) {
+        setListings(data)
+        const userMap = new Map()
+        data.forEach((l: any) => {
+          if (l.seller && !userMap.has(l.sellerId)) userMap.set(l.sellerId, { ...l.seller, id: l.sellerId, listingCount: 0 })
+          if (userMap.has(l.sellerId)) userMap.get(l.sellerId).listingCount++
+        })
+        setUsers(Array.from(userMap.values()))
+      }
+    } catch {}
     setLoading(false)
   }
 
@@ -76,9 +74,7 @@ export default function AdminPage() {
       body: JSON.stringify({ featured: !featured }),
     })
     const updated = await res.json()
-    if (updated && !updated.error) {
-      setListings(prev => prev.map(l => l.id === id ? { ...l, featured: !featured } : l))
-    }
+    if (updated && !updated.error) setListings(prev => prev.map(l => l.id === id ? { ...l, featured: !featured } : l))
   }
 
   async function approveListing(id: string, action: 'approve' | 'reject') {
@@ -86,6 +82,7 @@ export default function AdminPage() {
     setListings(prev => prev.map(l => l.id === id ? { ...l, status: action === 'approve' ? 'active' : 'rejected' } : l))
   }
 
+  // Only in this browser for now: nothing is saved, the person can still sign in and post.
   function toggleBan(userId: string) {
     setBannedUsers(prev => {
       const next = new Set(prev)
@@ -95,317 +92,210 @@ export default function AdminPage() {
     })
   }
 
+  const q = search.toLowerCase()
   const filteredListings = listings.filter(l => {
-    const matchSearch = !search || l.title.toLowerCase().includes(search.toLowerCase()) ||
-      l.seller?.name?.toLowerCase().includes(search.toLowerCase()) ||
-      l.location?.toLowerCase().includes(search.toLowerCase())
+    const matchSearch = !q || l.title?.toLowerCase().includes(q) || l.seller?.name?.toLowerCase().includes(q) || l.location?.toLowerCase().includes(q)
     const matchStatus = statusFilter === 'all' || l.status === statusFilter
     return matchSearch && matchStatus
   })
+  const filteredUsers = users.filter(u => !q || u.name?.toLowerCase().includes(q) || u.email?.toLowerCase().includes(q))
 
-  const filteredUsers = users.filter(u =>
-    !search || u.name?.toLowerCase().includes(search.toLowerCase()) ||
-    u.email?.toLowerCase().includes(search.toLowerCase())
-  )
-
-  const pendingCount = listings.filter(l => l.status === 'pending').length
   const stats = {
     total: listings.length,
-    pending: pendingCount,
+    pending: listings.filter(l => l.status === 'pending').length,
     active: listings.filter(l => l.status === 'active' && !l.sold).length,
     sold: listings.filter(l => l.sold).length,
     users: users.length,
   }
 
-  if (!isLoaded || loading) return (
-    <div style={{ minHeight: '100vh', background: '#0F1117', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ color: '#8B8FA8', fontSize: '14px', fontFamily: 'DM Sans, sans-serif' }}>Loading admin panel…</div>
-    </div>
-  )
-
-  if (!isSignedIn || user?.id !== ADMIN_ID) return null
-
-  function statusBadge(l: any) {
-    if (l.status === 'pending') return { bg: 'rgba(245,158,11,0.15)', color: '#F59E0B', label: 'PENDING' }
-    if (l.status === 'rejected') return { bg: 'rgba(239,68,68,0.15)', color: '#EF4444', label: 'REJECTED' }
-    if (l.sold) return { bg: 'rgba(100,100,100,0.15)', color: '#888', label: 'SOLD' }
-    return { bg: 'rgba(29,158,117,0.15)', color: '#1D9E75', label: 'ACTIVE' }
+  function statusTag(l: any) {
+    if (l.status === 'pending') return { cls: 'bg-[#FD6830]', label: 'Pending' }
+    if (l.status === 'rejected') return { cls: 'bg-[#F4B8A8]', label: 'Rejected' }
+    if (l.sold) return { cls: 'bg-[#E5E2DD]', label: 'Sold' }
+    return { cls: 'bg-[#BFE8C9]', label: 'Live' }
   }
 
+  const btn = 'h-8 px-3 rounded-full border-[1.5px] border-[#1C1916] text-[12px] font-bold flex items-center gap-1.5 active:translate-y-px transition-transform'
+
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #0F1117; font-family: 'DM Sans', sans-serif; color: #E8E6F0; }
-        .kalam { font-family: 'Kalam', cursive; }
-        input { color: #E8E6F0 !important; background: #1A1D27 !important; }
-        input::placeholder { color: #555878 !important; }
-        input:focus { outline: none !important; border-color: #1D9E75 !important; box-shadow: 0 0 0 3px rgba(29,158,117,0.15) !important; }
-        .row:hover { background: #1E2130 !important; }
-        .tab-btn { transition: all 0.15s; }
-        .tab-btn:hover { background: #1E2130 !important; }
-        .action-btn { border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
-        .action-btn:hover { opacity: 0.8; transform: translateY(-1px); }
-        .filter-chip { border: 1px solid #2A2D3E; border-radius: 99px; padding: 4px 12px; font-size: 11px; font-weight: 600; cursor: pointer; background: transparent; color: #8B8FA8; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
-        .filter-chip.active { background: #1D9E75; color: #fff; border-color: #1D9E75; }
-        .filter-chip.pending.active { background: #F59E0B; border-color: #F59E0B; }
-        .filter-chip.rejected.active { background: #EF4444; border-color: #EF4444; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-thumb { background: #2A2D3E; border-radius: 99px; }
-      `}</style>
+    <div className="max-w-[1100px] mx-auto px-4 lg:px-8 pt-5 lg:pt-8 flex flex-col gap-5">
 
-      <div style={{ minHeight: '100vh', background: '#0F1117' }}>
+      <div className="flex items-end justify-between gap-3 flex-wrap">
+        <div>
+          <h1 className="wr-stk-text text-[30px] lg:text-[36px] lowercase">listings</h1>
+          <p className="text-[13px] text-stone-600 mt-2">Approve, edit, feature and manage every book on the marketplace.</p>
+        </div>
+        <button type="button" onClick={fetchData} className="wr-stk-sm h-9 px-4 rounded-full bg-white text-[13px] font-bold flex items-center gap-2">
+          <i className={'fa-solid fa-rotate-right text-[12px] ' + (loading ? 'animate-spin' : '')} />Refresh
+        </button>
+      </div>
 
-        {/* Nav */}
-        <nav style={{ background: '#13151F', borderBottom: '1.5px solid #2A2D3E', padding: '0 24px', height: '56px', display: 'flex', alignItems: 'center', gap: '12px', position: 'sticky', top: 0, zIndex: 50 }}>
-          <button onClick={() => router.push('/marketplace')} style={{ background: '#1A1D27', border: '1.5px solid #2A2D3E', width: '34px', height: '34px', borderRadius: '10px', cursor: 'pointer', fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#E8E6F0' }}>←</button>
-          <span className="kalam" style={{ fontSize: '18px', color: '#1D9E75', fontWeight: '700' }}>⚙️ Admin Panel</span>
-          <span style={{ fontSize: '11px', color: '#555878', background: '#1A1D27', padding: '3px 10px', borderRadius: '99px', border: '1px solid #2A2D3E' }}>wrap&amp;read</span>
-          {pendingCount > 0 && (
-            <span style={{ background: '#F59E0B', color: '#000', fontSize: '11px', fontWeight: '700', padding: '2px 8px', borderRadius: '99px' }}>
-              {pendingCount} pending
-            </span>
-          )}
-          <div style={{ marginLeft: 'auto', fontSize: '12px', color: '#555878' }}>Signed in as <span style={{ color: '#1D9E75' }}>{user?.firstName}</span></div>
-        </nav>
+      {/* Numbers */}
+      <div className="grid grid-cols-3 lg:grid-cols-5 gap-2.5 lg:gap-3">
+        {[
+          { label: 'Total', value: stats.total, bg: 'bg-white' },
+          { label: 'Pending', value: stats.pending, bg: stats.pending > 0 ? 'bg-[#FD6830]' : 'bg-white' },
+          { label: 'Live', value: stats.active, bg: 'bg-[#FFE08A]' },
+          { label: 'Sold', value: stats.sold, bg: 'bg-white' },
+          { label: 'Sellers', value: stats.users, bg: 'bg-white' },
+        ].map(s => (
+          <div key={s.label} className={'wr-stk rounded-[16px] px-3.5 py-3 ' + s.bg}>
+            <div className="wr-rubik text-[24px] leading-none">{s.value}</div>
+            <div className="text-[12px] font-bold mt-1">{s.label}</div>
+          </div>
+        ))}
+      </div>
 
-        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '24px 16px' }}>
+      {/* Search + Listings/Users switch */}
+      <div className="flex flex-col lg:flex-row gap-2.5">
+        <label className="wr-stk-sm flex-1 h-10 bg-white rounded-full flex items-center gap-2 px-4">
+          <i className="fa-solid fa-magnifying-glass text-[13px] text-stone-500" />
+          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search books, sellers or areas" aria-label="Search"
+            className="flex-1 min-w-0 bg-transparent outline-none text-[14px]" />
+          {search && <button type="button" aria-label="Clear search" onClick={() => setSearch('')}><i className="fa-solid fa-xmark text-[13px]" /></button>}
+        </label>
+        <div className="flex p-1 bg-white rounded-full border-2 border-[#1C1916] self-start">
+          {(['listings', 'users'] as const).map(t => (
+            <button key={t} type="button" onClick={() => setTab(t)}
+              className={'h-8 px-4 rounded-full text-[13px] font-bold ' + (tab === t ? 'bg-[#1C1916] text-[#FFE08A]' : 'text-[#1C1916]')}>
+              {t === 'listings' ? `Books (${filteredListings.length})` : `Sellers (${filteredUsers.length})`}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          {/* Stats */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '12px', marginBottom: '24px' }}>
-            {[
-              { label: 'Total', value: stats.total, color: '#1D9E75', icon: '📚' },
-              { label: 'Pending', value: stats.pending, color: '#F59E0B', icon: '⏳' },
-              { label: 'Active', value: stats.active, color: '#3B82F6', icon: '✅' },
-              { label: 'Sold', value: stats.sold, color: '#888', icon: '🏷️' },
-              { label: 'Sellers', value: stats.users, color: '#8B5CF6', icon: '👥' },
-            ].map(s => (
-              <div key={s.label} style={{ background: '#1A1D27', borderRadius: '16px', border: `1.5px solid ${s.label === 'Pending' && stats.pending > 0 ? 'rgba(245,158,11,0.4)' : '#2A2D3E'}`, padding: '16px 20px' }}>
-                <div style={{ fontSize: '20px', marginBottom: '8px' }}>{s.icon}</div>
-                <div className="kalam" style={{ fontSize: '28px', color: s.color, fontWeight: '700', lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontSize: '11px', color: '#555878', marginTop: '4px' }}>{s.label}</div>
-              </div>
+      {tab === 'listings' && (
+        <>
+          <div className="flex gap-2 flex-wrap">
+            {([
+              ['all', `All (${stats.total})`],
+              ['pending', `Pending (${stats.pending})`],
+              ['active', `Live (${stats.active})`],
+              ['rejected', 'Rejected'],
+            ] as [Status, string][]).map(([k, label]) => (
+              <button key={k} type="button" onClick={() => setStatusFilter(k)}
+                className={'h-8 px-3.5 rounded-full border-[1.5px] border-[#1C1916] text-[12px] font-bold ' + (statusFilter === k ? 'bg-[#1C1916] text-[#FFE08A]' : 'bg-white')}>
+                {label}
+              </button>
             ))}
           </div>
 
-          {/* Search + Tabs + Filters */}
-          <div style={{ display: 'flex', gap: '12px', marginBottom: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', background: '#1A1D27', border: '1.5px solid #2A2D3E', borderRadius: '10px', padding: '0 12px', height: '38px', gap: '8px', flex: 1, minWidth: '200px' }}>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="#555878" strokeWidth="1.5"/><path d="M9.5 9.5L12 12" stroke="#555878" strokeWidth="1.5" strokeLinecap="round"/></svg>
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search listings or users…"
-                style={{ border: 'none', background: 'transparent', fontSize: '13px', flex: 1, fontFamily: 'DM Sans, sans-serif' }} />
-              {search && <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#555878', fontSize: '16px', padding: 0 }}>×</button>}
-            </div>
-            <div style={{ display: 'flex', background: '#1A1D27', borderRadius: '10px', border: '1.5px solid #2A2D3E', overflow: 'hidden' }}>
-              {(['listings', 'users'] as const).map(t => (
-                <button key={t} className="tab-btn" onClick={() => setTab(t)}
-                  style={{ padding: '8px 18px', border: 'none', background: tab === t ? '#1D9E75' : 'transparent', color: tab === t ? '#fff' : '#8B8FA8', fontSize: '13px', fontWeight: '600', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif', textTransform: 'capitalize' }}>
-                  {t === 'listings' ? `📚 Listings (${filteredListings.length})` : `👥 Users (${filteredUsers.length})`}
-                </button>
-              ))}
-            </div>
-            <button onClick={fetchData} style={{ background: '#1A1D27', border: '1.5px solid #2A2D3E', borderRadius: '10px', padding: '8px 14px', color: '#8B8FA8', fontSize: '12px', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif' }}>🔄 Refresh</button>
-          </div>
-
-          {/* Status filter chips */}
-          {tab === 'listings' && (
-            <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
-              {[
-                { key: 'all', label: `All (${listings.length})` },
-                { key: 'pending', label: `⏳ Pending (${stats.pending})` },
-                { key: 'active', label: `✅ Active (${stats.active})` },
-                { key: 'rejected', label: `❌ Rejected` },
-              ].map(f => (
-                <button key={f.key} className={`filter-chip ${f.key} ${statusFilter === f.key ? 'active' : ''}`}
-                  onClick={() => setStatusFilter(f.key as any)}>
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Listings tab */}
-          {tab === 'listings' && (
-            <div style={{ background: '#1A1D27', borderRadius: '16px', border: '1.5px solid #2A2D3E', overflow: 'hidden' }}>
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                  <thead>
-                    <tr style={{ borderBottom: '1.5px solid #2A2D3E' }}>
-                      {['Item', 'Seller', 'Price', 'Location', 'Status', 'Actions'].map(h => (
-                        <th key={h} style={{ padding: '12px 16px', textAlign: 'left', fontSize: '11px', color: '#555878', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredListings.map(l => {
-                      const badge = statusBadge(l)
-                      return (
-                        <>
-                          <tr key={l.id} className="row" style={{ borderBottom: '1px solid #1E2130', background: l.status === 'pending' ? 'rgba(245,158,11,0.03)' : l.featured ? 'rgba(234,179,8,0.04)' : 'transparent', transition: 'background 0.1s' }}>
-                            <td style={{ padding: '12px 16px' }}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#242736', overflow: 'hidden', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', position: 'relative' }}>
-                                  {l.images?.[0] ? <img src={l.images[0]} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : l.emoji}
-                                </div>
-                                <div>
-                                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <div style={{ fontSize: '13px', fontWeight: '600', color: '#E8E6F0', maxWidth: '180px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{l.title}</div>
-                                    {l.featured && <span style={{ fontSize: '9px', background: 'rgba(234,179,8,0.2)', color: '#EAB308', padding: '2px 6px', borderRadius: '99px', fontWeight: '700' }}>⭐</span>}
-                                  </div>
-                                  <div style={{ fontSize: '10px', color: '#555878', textTransform: 'capitalize' }}>{l.category} · {l.images?.length || 0} photos</div>
-                                </div>
-                              </div>
-                            </td>
-                            <td style={{ padding: '12px 16px', fontSize: '12px', color: '#8B8FA8', whiteSpace: 'nowrap' }}>
-                              <div>{l.seller?.name || '—'}</div>
-                              {l.seller?.phone && <div style={{ fontSize: '10px', color: '#555878' }}>📱 {l.seller.phone}</div>}
-                            </td>
-                            <td style={{ padding: '12px 16px' }}>
-                              <span className="kalam" style={{ fontSize: '15px', color: '#1D9E75', fontWeight: '700' }}>₹{l.price}</span>
-                              {l.origPrice && <span style={{ fontSize: '10px', color: '#555878', textDecoration: 'line-through', marginLeft: '4px' }}>₹{l.origPrice}</span>}
-                            </td>
-                            <td style={{ padding: '12px 16px', fontSize: '12px', color: '#8B8FA8', whiteSpace: 'nowrap' }}>{l.location}</td>
-                            <td style={{ padding: '12px 16px' }}>
-                              <span style={{ fontSize: '10px', fontWeight: '700', padding: '3px 8px', borderRadius: '99px', background: badge.bg, color: badge.color }}>
-                                {badge.label}
-                              </span>
-                            </td>
-                            <td style={{ padding: '12px 16px' }}>
-                              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                                {/* Approve / Reject for pending */}
-                                {l.status === 'pending' && (
-                                  <>
-                                    <button className="action-btn"
-                                      onClick={() => approveListing(l.id, 'approve')}
-                                      style={{ background: 'rgba(29,158,117,0.15)', color: '#1D9E75' }}>✅ Approve</button>
-                                    <button className="action-btn"
-                                      onClick={() => approveListing(l.id, 'reject')}
-                                      style={{ background: 'rgba(239,68,68,0.12)', color: '#EF4444' }}>❌ Reject</button>
-                                  </>
-                                )}
-                                {/* Re-approve rejected */}
-                                {l.status === 'rejected' && (
-                                  <button className="action-btn"
-                                    onClick={() => approveListing(l.id, 'approve')}
-                                    style={{ background: 'rgba(29,158,117,0.15)', color: '#1D9E75' }}>↩ Re-approve</button>
-                                )}
-                                {/* Feature toggle — only for active */}
-                                {l.status === 'active' && (
-                                  <button className="action-btn"
-                                    onClick={() => toggleFeatured(l.id, l.featured)}
-                                    style={{ background: l.featured ? 'rgba(234,179,8,0.25)' : 'rgba(100,100,100,0.15)', color: l.featured ? '#EAB308' : '#888' }}>
-                                    {l.featured ? '⭐ Unfeature' : '☆ Feature'}
-                                  </button>
-                                )}
-                                {/* Edit */}
-                                <button className="action-btn"
-                                  onClick={() => { setEditingId(editingId === l.id ? null : l.id); setEditForm({ title: l.title, subtitle: l.subtitle || '', price: l.price, origPrice: l.origPrice || '', condition: l.condition, location: l.location }) }}
-                                  style={{ background: '#EFF6FF', color: '#1D4ED8' }}>✏️</button>
-                                {/* Sold toggle */}
-                                {l.status === 'active' && (
-                                  <button className="action-btn"
-                                    onClick={() => toggleSold(l.id, l.sold)}
-                                    style={{ background: l.sold ? 'rgba(100,100,100,0.15)' : 'rgba(29,158,117,0.15)', color: l.sold ? '#888' : '#1D9E75' }}>
-                                    {l.sold ? 'Relist' : 'Sold'}
-                                  </button>
-                                )}
-                                {/* Delete */}
-                                <button className="action-btn"
-                                  onClick={() => deleteListing(l.id)}
-                                  style={{ background: 'rgba(239,68,68,0.12)', color: '#EF4444' }}>🗑️</button>
-                              </div>
-                            </td>
-                          </tr>
-                          {editingId === l.id && (
-                            <tr key={l.id + '-edit'} style={{ background: '#13151F', borderBottom: '1px solid #2A2D3E' }}>
-                              <td colSpan={6} style={{ padding: '16px' }}>
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '10px', marginBottom: '12px' }}>
-                                  {[['Title', 'title', 'text'], ['Subtitle', 'subtitle', 'text'], ['Price (₹)', 'price', 'number'], ['Orig. Price (₹)', 'origPrice', 'number'], ['Condition', 'condition', 'text'], ['Location', 'location', 'text']].map(([label, field, type]) => (
-                                    <div key={field}>
-                                      <label style={{ fontSize: '10px', color: '#555878', display: 'block', marginBottom: '4px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{label}</label>
-                                      <input type={type} value={editForm[field]} onChange={e => setEditForm({ ...editForm, [field]: e.target.value })}
-                                        style={{ width: '100%', padding: '7px 10px', borderRadius: '8px', border: '1.5px solid #2A2D3E', fontSize: '12px', fontFamily: 'DM Sans, sans-serif' }} />
-                                    </div>
-                                  ))}
-                                </div>
-                                <div style={{ display: 'flex', gap: '8px' }}>
-                                  <button onClick={() => saveEdit(l.id)} disabled={saving} style={{ background: '#1D9E75', color: '#fff', border: 'none', borderRadius: '8px', padding: '8px 16px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', fontFamily: 'Kalam, cursive' }}>{saving ? 'Saving…' : '✅ Save'}</button>
-                                  <button onClick={() => setEditingId(null)} style={{ background: '#1A1D27', color: '#8B8FA8', border: '1.5px solid #2A2D3E', borderRadius: '8px', padding: '8px 16px', fontSize: '12px', cursor: 'pointer' }}>Cancel</button>
-                                </div>
-                              </td>
-                            </tr>
-                          )}
-                        </>
-                      )
-                    })}
-                  </tbody>
-                </table>
-                {filteredListings.length === 0 && (
-                  <div style={{ padding: '48px', textAlign: 'center', color: '#555878', fontSize: '14px' }}>No listings found</div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Users tab */}
-          {tab === 'users' && (
-            <div style={{ background: '#1A1D27', borderRadius: '16px', border: '1.5px solid #2A2D3E', overflow: 'hidden' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ borderBottom: '1.5px solid #2A2D3E' }}>
-                    {['User', 'Email', 'Phone', 'Listings', 'Status', 'Actions'].map(h => (
-                      <th key={h} style={{ padding: '12px 16px', textAlign: 'left', fontSize: '11px', color: '#555878', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredUsers.map(u => (
-                    <tr key={u.id} className="row" style={{ borderBottom: '1px solid #1E2130', background: 'transparent' }}>
-                      <td style={{ padding: '12px 16px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <div className="kalam" style={{ width: '34px', height: '34px', borderRadius: '50%', background: bannedUsers.has(u.id) ? '#2A1A1A' : 'linear-gradient(135deg, #E1F5EE, #B2E8D6)', color: bannedUsers.has(u.id) ? '#EF4444' : '#0F6E56', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', fontWeight: '700', flexShrink: 0 }}>
-                            {u.name?.charAt(0).toUpperCase()}
-                          </div>
-                          <div>
-                            <div style={{ fontSize: '13px', fontWeight: '600', color: bannedUsers.has(u.id) ? '#EF4444' : '#E8E6F0' }}>{u.name}</div>
-                            {u.id === ADMIN_ID && <div style={{ fontSize: '9px', color: '#1D9E75', fontWeight: '700', letterSpacing: '0.5px' }}>ADMIN</div>}
-                          </div>
+          {loading ? (
+            <div className="flex flex-col gap-3">{[0, 1, 2].map(k => <div key={k} className="h-24 rounded-[18px] bg-white/70 border-2 border-[#1C1916]/10 animate-pulse" />)}</div>
+          ) : filteredListings.length === 0 ? (
+            <p className="wr-stk bg-white rounded-[18px] p-8 text-center text-[14px] text-stone-600">No listings found</p>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {filteredListings.map(l => {
+                const tag = statusTag(l)
+                const editing = editingId === l.id
+                return (
+                  <Fragment key={l.id}>
+                    <div className={'wr-stk bg-white rounded-[18px] p-3 lg:p-3.5 flex flex-col lg:flex-row lg:items-center gap-3 ' + (l.status === 'pending' ? '!shadow-[2px_3px_0_#FD6830]' : '')}>
+                      <a href={'/listing/' + l.id} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 min-w-0 lg:flex-1">
+                        <div className="w-14 h-[72px] rounded-[10px] bg-[#FFF4D2] border-[1.5px] border-[#1C1916] overflow-hidden shrink-0 flex items-center justify-center text-[22px]">
+                          {l.images?.[0] ? <img src={l.images[0]} alt="" className="w-full h-full object-cover" /> : (l.emoji || '📚')}
                         </div>
-                      </td>
-                      <td style={{ padding: '12px 16px', fontSize: '12px', color: '#8B8FA8' }}>{u.email}</td>
-                      <td style={{ padding: '12px 16px', fontSize: '12px', color: '#8B8FA8' }}>{u.phone || '—'}</td>
-                      <td style={{ padding: '12px 16px' }}>
-                        <span style={{ fontSize: '13px', fontWeight: '700', color: '#1D9E75', fontFamily: 'Kalam, cursive' }}>{u.listingCount}</span>
-                      </td>
-                      <td style={{ padding: '12px 16px' }}>
-                        <span style={{ fontSize: '10px', fontWeight: '600', padding: '3px 8px', borderRadius: '99px', background: bannedUsers.has(u.id) ? 'rgba(239,68,68,0.15)' : 'rgba(29,158,117,0.15)', color: bannedUsers.has(u.id) ? '#EF4444' : '#1D9E75' }}>
-                          {bannedUsers.has(u.id) ? 'BANNED' : 'ACTIVE'}
-                        </span>
-                      </td>
-                      <td style={{ padding: '12px 16px' }}>
-                        {u.id !== ADMIN_ID && (
-                          <button onClick={() => toggleBan(u.id)}
-                            style={{ background: bannedUsers.has(u.id) ? 'rgba(29,158,117,0.15)' : 'rgba(239,68,68,0.12)', color: bannedUsers.has(u.id) ? '#1D9E75' : '#EF4444', border: 'none', borderRadius: '6px', padding: '4px 12px', fontSize: '11px', fontWeight: '600', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                            {bannedUsers.has(u.id) ? '✅ Unban' : '🚫 Ban'}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className={'px-2 py-0.5 rounded-md border-[1.5px] border-[#1C1916] text-[10px] font-extrabold uppercase -rotate-2 ' + tag.cls}>{tag.label}</span>
+                            {l.featured && <span className="px-2 py-0.5 rounded-md border-[1.5px] border-[#1C1916] bg-[#FFE08A] text-[10px] font-extrabold uppercase -rotate-2"><i className="fa-solid fa-star text-[8px] mr-1" />Featured</span>}
+                          </div>
+                          <h3 className="text-[14px] font-bold leading-snug truncate mt-1">{l.title}</h3>
+                          <p className="text-[12px] text-stone-600 truncate">
+                            {l.seller?.name || '—'}{l.seller?.phone ? ' · ' + l.seller.phone : ''}{l.location ? ' · ' + l.location : ''}
+                          </p>
+                          <p className="text-[11px] text-stone-500 capitalize">{l.category} · {l.images?.length || 0} photos</p>
+                        </div>
+                      </a>
+                      <div className="flex items-baseline gap-1.5 lg:w-[110px] lg:justify-end">
+                        <span className="wr-rubik text-[18px]">{Number(l.price) === 0 ? 'Free' : '₹' + l.price}</span>
+                        {l.origPrice ? <span className="text-[11px] text-stone-500 line-through">₹{l.origPrice}</span> : null}
+                      </div>
+                      <div className="flex gap-1.5 flex-wrap lg:justify-end lg:w-[330px]">
+                        {l.status === 'pending' && (
+                          <>
+                            <button type="button" onClick={() => approveListing(l.id, 'approve')} className={btn + ' bg-[#BFE8C9]'}><i className="fa-solid fa-check text-[11px]" />Approve</button>
+                            <button type="button" onClick={() => approveListing(l.id, 'reject')} className={btn + ' bg-[#F4B8A8]'}><i className="fa-solid fa-xmark text-[11px]" />Reject</button>
+                          </>
+                        )}
+                        {l.status === 'rejected' && (
+                          <button type="button" onClick={() => approveListing(l.id, 'approve')} className={btn + ' bg-[#BFE8C9]'}><i className="fa-solid fa-rotate-left text-[11px]" />Approve</button>
+                        )}
+                        {l.status === 'active' && (
+                          <button type="button" onClick={() => toggleFeatured(l.id, l.featured)} className={btn + ' ' + (l.featured ? 'bg-[#FFE08A]' : 'bg-white')}>
+                            <i className={(l.featured ? 'fa-solid' : 'fa-regular') + ' fa-star text-[11px]'} />{l.featured ? 'Unfeature' : 'Feature'}
                           </button>
                         )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {filteredUsers.length === 0 && (
-                <div style={{ padding: '48px', textAlign: 'center', color: '#555878', fontSize: '14px' }}>No users found</div>
-              )}
+                        {l.status === 'active' && (
+                          <button type="button" onClick={() => toggleSold(l.id, l.sold)} className={btn + ' bg-white'}>
+                            <i className="fa-solid fa-tag text-[11px]" />{l.sold ? 'Relist' : 'Mark sold'}
+                          </button>
+                        )}
+                        <button type="button" aria-label="Edit"
+                          onClick={() => { setEditingId(editing ? null : l.id); setEditForm({ title: l.title, subtitle: l.subtitle || '', price: l.price, origPrice: l.origPrice || '', condition: l.condition, location: l.location }) }}
+                          className={btn + ' ' + (editing ? 'bg-[#1C1916] text-[#FFE08A]' : 'bg-white')}><i className="fa-solid fa-pen text-[11px]" />Edit</button>
+                        <button type="button" aria-label="Delete" onClick={() => deleteListing(l.id)} className={btn + ' bg-white text-[#C94A17]'}><i className="fa-regular fa-trash-can text-[11px]" /></button>
+                      </div>
+                    </div>
+
+                    {editing && (
+                      <div className="-mt-1 wr-stk-sm bg-[#FFF4D2] rounded-[16px] p-3.5 flex flex-col gap-3">
+                        <div className="grid grid-cols-2 lg:grid-cols-6 gap-2.5">
+                          {[['Title', 'title', 'text'], ['Subtitle', 'subtitle', 'text'], ['Price (₹)', 'price', 'number'], ['MRP (₹)', 'origPrice', 'number'], ['Condition', 'condition', 'text'], ['Area', 'location', 'text']].map(([label, field, type]) => (
+                            <label key={field} className="flex flex-col gap-1">
+                              <span className="text-[11px] font-bold uppercase tracking-wide text-stone-600">{label}</span>
+                              <input type={type} value={editForm[field] ?? ''} onChange={e => setEditForm({ ...editForm, [field]: e.target.value })}
+                                className="h-9 px-3 rounded-[10px] bg-white border-[1.5px] border-[#1C1916] text-[13px] outline-none focus:ring-2 focus:ring-[#FD6830]/40" />
+                            </label>
+                          ))}
+                        </div>
+                        <div className="flex gap-2">
+                          <button type="button" onClick={() => saveEdit(l.id)} disabled={saving} className="wr-stk-sm h-9 px-5 rounded-full bg-[#FD6830] text-[13px] font-bold disabled:opacity-60">{saving ? 'Saving…' : 'Save changes'}</button>
+                          <button type="button" onClick={() => setEditingId(null)} className="h-9 px-5 rounded-full bg-white border-[1.5px] border-[#1C1916] text-[13px] font-bold">Cancel</button>
+                        </div>
+                      </div>
+                    )}
+                  </Fragment>
+                )
+              })}
             </div>
           )}
+        </>
+      )}
 
-          <div style={{ marginTop: '16px', fontSize: '11px', color: '#2A2D3E', textAlign: 'center' }}>
-            Admin panel · wrap&amp;read · {new Date().toLocaleDateString()}
+      {tab === 'users' && (
+        loading ? null : filteredUsers.length === 0 ? (
+          <p className="wr-stk bg-white rounded-[18px] p-8 text-center text-[14px] text-stone-600">No sellers found</p>
+        ) : (
+          <div className="grid lg:grid-cols-2 gap-3">
+            {filteredUsers.map(u => {
+              const banned = bannedUsers.has(u.id)
+              return (
+                <div key={u.id} className="wr-stk bg-white rounded-[18px] p-3.5 flex items-center gap-3">
+                  <span className={'wr-rubik w-11 h-11 rounded-full border-2 border-[#1C1916] flex items-center justify-center text-[17px] shrink-0 ' + (banned ? 'bg-[#F4B8A8]' : 'bg-[#FFE08A]')}>
+                    {u.name?.charAt(0).toUpperCase() || '?'}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[14px] font-bold truncate">{u.name || '—'}</span>
+                      {u.id === ADMIN_ID && <span className="px-1.5 rounded bg-[#1C1916] text-[#FFE08A] text-[9px] font-extrabold">ADMIN</span>}
+                    </div>
+                    <p className="text-[12px] text-stone-600 truncate">{u.email || '—'}{u.phone ? ' · ' + u.phone : ''}</p>
+                    <p className="text-[12px] font-bold">{u.listingCount} {u.listingCount === 1 ? 'book' : 'books'}</p>
+                  </div>
+                  {u.id !== ADMIN_ID && (
+                    <button type="button" onClick={() => toggleBan(u.id)} title="Not saved yet: only changes this screen"
+                      className={btn + ' shrink-0 ' + (banned ? 'bg-[#BFE8C9]' : 'bg-white text-[#C94A17]')}>
+                      {banned ? 'Unban' : 'Ban'}<span className="text-[10px] font-semibold text-stone-500">(not saved)</span>
+                    </button>
+                  )}
+                </div>
+              )
+            })}
           </div>
-        </div>
-      </div>
-    </>
+        )
+      )}
+    </div>
   )
 }
