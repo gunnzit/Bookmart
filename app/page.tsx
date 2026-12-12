@@ -18,10 +18,10 @@ const WA_HELP_LINK = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURICo
 const STORE_PHOTO = '/photos/store.jpg'
 
 const HOME_CATS = [
-  { key: 'textbook', label: 'Textbooks', c1: '#FDE7C7', c2: '#FFCF86', border: 'border-amber-300/60' },
-  { key: 'novel', label: 'Novels', c1: '#FCE2EB', c2: '#FFB9D3', border: 'border-pink-300/60' },
-  { key: 'competitive', label: 'Competitive', c1: '#E2F7E4', c2: '#A9EBB5', border: 'border-emerald-300/60' },
-  { key: 'stationery', label: 'Stationery', c1: '#ECE7FE', c2: '#C8B9FF', border: 'border-purple-300/60' },
+  { key: 'textbook', label: 'Textbooks', icon: 'fa-book' },
+  { key: 'novel', label: 'Novels', icon: 'fa-book-open' },
+  { key: 'competitive', label: 'Competitive', icon: 'fa-trophy' },
+  { key: 'stationery', label: 'Stationery', icon: 'fa-pen-ruler' },
 ]
 
 // Soft colours for books that have no photo yet (they rotate)
@@ -343,12 +343,12 @@ export default function HomePage() {
   }
 
   const placeText = !place
-    ? <span className="truncate text-[12px] font-semibold text-stone-800">Choose your delivery area</span>
+    ? <span className="truncate text-[14px] font-semibold text-[#1C1916]">Choose your delivery area</span>
     : place.kind === 'pickup'
-      ? <span className="truncate text-[12px] font-semibold text-stone-800">Pickup from <strong className="font-bold text-stone-900">Sector 40-C</strong></span>
-      : <span className="truncate text-[12px] font-semibold text-stone-800">Deliver to <strong className="font-bold text-stone-900">{place.area.split(',').slice(0, 2).join(',').trim()}</strong></span>
+      ? <span className="truncate text-[14px] font-semibold text-[#1C1916]">Pickup from <strong className="font-bold text-stone-900">Sector 40-C</strong></span>
+      : <span className="truncate text-[14px] font-semibold text-[#1C1916]">Deliver to <strong className="font-bold text-stone-900">{place.area.split(',').slice(0, 2).join(',').trim()}</strong></span>
 
-  const iconBtn = 'relative w-9 h-9 bg-white/80 rounded-full flex items-center justify-center text-stone-900 shadow-sm cursor-pointer hover:bg-white transition border border-amber-300/40'
+  const iconBtn = 'wr-stk relative w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] cursor-pointer'
 
   return (
     <div className="min-h-screen bg-[#ECEAE5] flex justify-center lg:block lg:bg-[#fcf9f4] text-stone-900 antialiased font-['Plus_Jakarta_Sans',sans-serif]">
@@ -358,72 +358,73 @@ export default function HomePage() {
       <div className="w-full max-w-[430px] bg-[#FAF8F5] min-h-screen flex flex-col relative shadow-2xl border-x border-stone-200 pb-28 lg:hidden">
 
         {/* ── Top header ───────────────────────────────────────────── */}
-        <header className="bg-[#FFE08A] px-4 pb-5 rounded-b-[2.2rem] shadow-sm relative z-10" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)' }}>
+        <header className="bg-[#FFE08A] px-4 pb-5 rounded-b-[30px] border-b-[2.5px] border-[#1C1916] relative z-10 overflow-hidden" style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 14px)' }}>
+          <img src="/brand/ampersand.png" alt="" aria-hidden="true" className="pointer-events-none select-none absolute -right-10 top-8 w-56 opacity-[0.13] rotate-[14deg]" />
           {/* Logo and top actions */}
-          <div className="flex items-center justify-between mb-3">
+          <div className="relative flex items-center justify-between mb-4">
             <a href="/" className="flex items-center">
-              <Logo height={32} className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.15)]" />
+              <Logo height={34} />
             </a>
             <div className="flex items-center space-x-2">
               <button type="button" aria-label="Notifications" className={iconBtn}>
-                <i className="fa-regular fa-bell text-[15px]" />
+                <i className="fa-regular fa-bell text-[17px]" />
               </button>
               <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
-                <i className="fa-regular fa-comment-dots text-[15px]" />
+                <i className="fa-regular fa-comment-dots text-[17px]" />
                 {unread > 0 && (
                   <span className="absolute -top-1 -right-1 bg-[#C94A17] text-white text-[10px] font-extrabold px-1 rounded-full border-2 border-[#FFE08A] leading-tight wr-pulse">{unread > 9 ? '9+' : unread}</span>
                 )}
               </button>
               {isSignedIn ? (
-                <button type="button" aria-label="Profile" onClick={() => router.push('/profile')} className="w-9 h-9 bg-[#FEEBC8] rounded-full flex items-center justify-center border border-amber-300 text-stone-800 font-semibold cursor-pointer shadow-sm">
-                  <i className="fa-regular fa-user text-sm" />
+                <button type="button" aria-label="Profile" onClick={() => router.push('/profile')} className="wr-stk w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
+                  <i className="fa-regular fa-user text-[16px]" />
                 </button>
               ) : (
-                <button type="button" aria-label="Sign in" onClick={goSignIn} className="w-9 h-9 bg-[#FEEBC8] rounded-full flex items-center justify-center border border-amber-300 text-stone-800 font-semibold cursor-pointer shadow-sm">
-                  <i className="fa-regular fa-user text-sm" />
+                <button type="button" aria-label="Sign in" onClick={goSignIn} className="wr-stk w-11 h-11 bg-white rounded-full flex items-center justify-center text-[#1C1916] font-semibold cursor-pointer">
+                  <i className="fa-regular fa-user text-[16px]" />
                 </button>
               )}
             </div>
           </div>
 
           {/* Delivery location pill */}
-          <button type="button" onClick={() => setSheetOpen(true)} className="w-full bg-white py-2 px-3.5 rounded-full flex items-center justify-between text-[13px] font-bold text-stone-800 shadow-sm border border-amber-200/50 mb-3 active:scale-[0.99] transition">
+          <button type="button" onClick={() => setSheetOpen(true)} className="wr-stk relative w-full h-12 bg-white px-4 rounded-full flex items-center justify-between text-[14px] font-bold text-[#1C1916] mb-3.5">
             <div className="flex items-center truncate">
-              <i className="fa-solid fa-location-dot text-stone-900 mr-2 text-[13px]" />
+              <i className="fa-solid fa-location-dot text-[#C94A17] mr-2 text-[15px]" />
               {placeText}
             </div>
-            <i className="fa-solid fa-chevron-down text-[11px] text-stone-500 ml-2" />
+            <i className="fa-solid fa-chevron-down text-[12px] text-[#1C1916] ml-2" />
           </button>
 
           {/* Search and filter */}
-          <form onSubmit={handleSearch} className="flex items-center space-x-2">
+          <form onSubmit={handleSearch} className="relative flex items-center gap-2.5">
             <div className="relative flex-1">
-              <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[13px]" />
+              <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 text-[14px] z-10" />
               <input
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 aria-label="Search books, authors, schools"
                 type="text"
-                className="w-full bg-white pl-9 pr-3 py-2 rounded-full text-[13px] placeholder-stone-400 font-medium border-0 focus:ring-1 focus:ring-stone-800 focus:outline-none shadow-sm"
+                className="wr-stk w-full h-12 bg-white pl-10 pr-3 rounded-full text-[14px] placeholder-stone-400 font-semibold focus:outline-none"
               />
               {search === '' && (
-                <div aria-hidden className="absolute left-9 right-3 top-1/2 -translate-y-1/2 text-[13px] text-stone-400 font-medium pointer-events-none truncate">
+                <div aria-hidden className="absolute left-10 right-3 top-1/2 -translate-y-1/2 text-[14px] text-stone-500 font-semibold pointer-events-none truncate">
                   {'Search "'}<TypeLine /><span className="wr-caret" />{'"'}
                 </div>
               )}
             </div>
-            <button type="button" onClick={() => router.push('/marketplace')} className="bg-white px-3.5 py-2 rounded-full flex items-center space-x-1.5 text-[13px] font-bold text-stone-800 shadow-sm border border-amber-100 flex-shrink-0 active:scale-95 transition">
-              <i className="fa-solid fa-sliders text-[13px]" />
+            <button type="button" onClick={() => router.push('/marketplace')} className="wr-stk h-12 bg-[#FD6830] px-4 rounded-full flex items-center gap-1.5 text-[14px] font-extrabold text-[#1C1916] flex-shrink-0">
+              <i className="fa-solid fa-sliders text-[14px]" />
               <span>Filter</span>
             </button>
           </form>
 
           {/* Quick category chips */}
-          <nav aria-label="Categories" className="flex items-center justify-between gap-1.5 mt-3 pt-0.5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-            {HOME_CATS.map((c, i) => (
+          <nav aria-label="Categories" className="relative flex items-center gap-2 mt-4 -mx-4 px-4 pt-0.5 pb-1.5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+            {HOME_CATS.map(c => (
               <button key={c.key} type="button" onClick={() => router.push('/marketplace?cat=' + c.key)}
-                style={{ ['--c1' as any]: c.c1, ['--c2' as any]: c.c2, ['--pd' as any]: i * 0.55 + 's' }}
-                className={'wr-pill flex-1 py-1.5 px-2.5 rounded-xl flex items-center justify-center text-[12px] font-bold text-stone-800 border whitespace-nowrap text-center ' + c.border}>
+                className="wr-stk-sm shrink-0 h-10 px-3.5 rounded-full bg-white flex items-center gap-1.5 text-[14px] font-extrabold text-[#1C1916] whitespace-nowrap">
+                <i className={'fa-solid ' + c.icon + ' text-[13px]'} />
                 {c.label}
               </button>
             ))}
