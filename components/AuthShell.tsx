@@ -23,6 +23,8 @@ const CSS = `
 .wrau-sk{background:linear-gradient(90deg,#f1ede6 25%,#fbf8f1 40%,#f1ede6 60%);background-size:300% 100%;animation:wrAuSk 1.4s ease-in-out infinite}
 .wrau-reveal{animation:wrAuReveal .55s cubic-bezier(.22,1,.36,1) both}
 .wrau-card [class*="astAuthentication"]{display:none!important}
+.wrau-card .cl-cardBox{overflow:visible!important}
+.wrau-card .cl-card{margin-top:0!important;padding:2px 4px 4px 2px!important}
 .wrau-back{transition:transform .15s ease}
 .wrau-back:active{transform:scale(.9)}
 .wrau-tile{transition:transform .2s ease,box-shadow .2s ease}
