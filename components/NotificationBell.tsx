@@ -3,6 +3,7 @@
 // The bell: new messages, offers on your books, and your books approved or rejected.
 // A red dot shows when something is new. Opening it marks approvals as seen.
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { useUser } from '@clerk/nextjs'
 
@@ -38,6 +39,8 @@ export default function NotificationBell({ className, iconSize = 14 }: { classNa
   const [notes, setNotes] = useState<Note[]>([])
   const [unseen, setUnseen] = useState(0)
   const [loaded, setLoaded] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
 
   async function load() {
     try {
@@ -86,8 +89,8 @@ export default function NotificationBell({ className, iconSize = 14 }: { classNa
         )}
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-[500] bg-[#1C1916]/40 flex items-end md:items-start md:justify-end md:pt-20 md:pr-8" onClick={toggle}>
+      {open && mounted && createPortal(
+        <div className="fixed inset-0 z-[1000] bg-[#1C1916]/40 flex items-end md:items-start md:justify-end md:pt-20 md:pr-8" onClick={toggle}>
           <div onClick={e => e.stopPropagation()}
             className="w-full md:w-[380px] max-h-[75vh] overflow-y-auto bg-[#FAF8F3] border-2 border-[#1C1916] rounded-t-[24px] md:rounded-[22px] shadow-[4px_5px_0_#1C1916] p-4">
             <div className="flex items-center justify-between mb-3">
@@ -127,7 +130,8 @@ export default function NotificationBell({ className, iconSize = 14 }: { classNa
               </ul>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   )
