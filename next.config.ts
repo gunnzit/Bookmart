@@ -8,12 +8,18 @@ const nextConfig: NextConfig = {
   // Old domain → new domain, same page. /api is left alone so webhooks that
   // still point at pageplus.in (Meta, Razorpay) keep working until they are moved.
   async redirects() {
-    return ["pageplus.in", "www.pageplus.in"].map((host) => ({
+    const oldDomain = ["pageplus.in", "www.pageplus.in"].map((host) => ({
       source: "/:path((?!api/).*)",
       has: [{ type: "host" as const, value: host }],
       destination: "https://wrapandread.in/:path",
       permanent: true,
     }));
+    // Short addresses people type from posts and reels
+    const shortcuts = [
+      { source: "/market", destination: "/marketplace", permanent: true },
+      { source: "/chats", destination: "/messages", permanent: true },
+    ];
+    return [...oldDomain, ...shortcuts];
   },
 };
 

@@ -39,6 +39,7 @@ type Req = {
   createdAt: string
   name: string
   mine: boolean
+  canRemove?: boolean
 }
 
 export default function RequestsPage() {
@@ -409,7 +410,14 @@ export default function RequestsPage() {
                           </div>
                         </div>
                       ) : (
-                        <div className="pt-0.5">
+                        <div className="pt-0.5 flex flex-col gap-2">
+                          {r.canRemove && (
+                            <button onClick={() => remove(r.id)} disabled={busyId === r.id}
+                              className="self-end px-3 py-1 rounded-full bg-[#f6f3ee] text-[#ba1a1a] text-[12px] font-semibold flex items-center gap-1 active:scale-95 transition-all disabled:opacity-60">
+                              <span className="material-symbols-outlined text-[16px]">delete</span>
+                              <span>Remove (admin)</span>
+                            </button>
+                          )}
                           <button onClick={() => router.push('/sell')}
                             className="w-full py-2.5 px-4 rounded-full bg-[#f6f3ee] hover:bg-[#FFE08A] active:scale-95 text-[#C94A17] text-[14px] font-semibold flex items-center justify-center gap-2 transition-all">
                             <span className="material-symbols-outlined text-[18px]">sell</span>

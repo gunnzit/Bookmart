@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server'
 import { after } from 'next/server'
 import { notifySellerDecision } from '@/lib/listing-alerts'
 import { notifyRequestMatches } from '@/lib/request-alerts'
+import { applyLaunchFreeFeature } from '@/lib/launch-feature'
 
 export const dynamic = 'force-dynamic'
 
@@ -65,6 +66,9 @@ export async function GET(request: Request, context: any) {
       if (e?.code === 'P2025') return page(404, 'Listing not found', '<p>It may have been deleted.</p>', '#E24B4A')
       throw e
     }
+
+    // Launch offer: a seller's first approved book is featured free
+    if (action === 'approve') await applyLaunchFreeFeature(listing.id)
 
     // Tell the seller on WhatsApp (after the reply, so approval stays fast and never fails because of it)
     {

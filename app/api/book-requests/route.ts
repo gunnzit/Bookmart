@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server'
+import { auth } from '@clerk/nextjs/server'
 import { prisma, getMe, firstName } from '@/lib/chat'
+
+// Same admin as the listings routes (set ADMIN_CLERK_ID in Vercel to override)
+const ADMIN_ID = process.env.ADMIN_CLERK_ID || 'user_3EMHmiU5Qw2vZpxYOFM7viVRYZD'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +20,8 @@ function clean(input: unknown, max: number): string {
 export async function GET() {
   try {
     const me = await getMe().catch(() => null)
+    let isAdmin = false
+    try { isAdmin = !!me && (await auth()).userId === ADMIN_ID } catch { isAdmin = false }
 
     const rows = await prisma.bookRequest.findMany({
       where: me ? { OR: [{ status: 'open' }, { userId: me.id }] } : { status: 'open' },
@@ -36,6 +42,7 @@ export async function GET() {
       createdAt: r.createdAt,
       name: firstName(r.user?.name),
       mine: !!me && r.userId === me.id,
+      canRemove: isAdmin || (!!me && r.userId === me.id),
     }))
 
     // Does this person have a WhatsApp number saved? (needed for alerts)

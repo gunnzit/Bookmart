@@ -4,6 +4,7 @@ import { prisma, getMe } from '@/lib/chat'
 import { notifyRequestMatches } from '@/lib/request-alerts'
 import { notifySellerDecision } from '@/lib/listing-alerts'
 import { withFeaturedNow, isFeaturedNow, featuredDaysLeft } from '@/lib/featured'
+import { applyLaunchFreeFeature } from '@/lib/launch-feature'
 
 export const dynamic = 'force-dynamic'
 
@@ -201,6 +202,11 @@ export async function PATCH(request: Request, context: any) {
       } catch {
         sellerJob().catch(() => {})
       }
+    }
+
+    // Launch offer: a seller's first approved book is featured free (before the reply, so the admin list shows it)
+    if (data.status === 'active' && listing.status !== 'active' && typeof body.featured !== 'boolean') {
+      await applyLaunchFreeFeature(updated.id)
     }
 
     // If the admin approved it from here, tell buyers who asked for this book

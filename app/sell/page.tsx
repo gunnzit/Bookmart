@@ -739,7 +739,9 @@ export default function SellPage() {
                   placeholder="0"
                   className="w-full bg-[#f6f3ee] rounded-[1rem] py-3 pl-11 pr-4 text-[28px] leading-[34px] font-bold text-[#1C1916] outline-none focus:ring-2 focus:ring-[#FFE08A]" />
               </div>
-              {suggested > 0 && priceNum > 0 && (
+              {mrp > 0 && priceNum >= mrp ? (
+                <p className="text-[12px] mt-1.5 font-semibold text-[#ba1a1a]">Selling price must be lower than the MRP (₹{mrp.toLocaleString('en-IN')}).</p>
+              ) : suggested > 0 && priceNum > 0 && (
                 <p className="text-[12px] mt-1.5 text-[#4f4633]">
                   {priceNum >= bandLow && priceNum <= bandHigh
                     ? 'In the fair range for this condition.'

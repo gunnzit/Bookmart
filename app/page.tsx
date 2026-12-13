@@ -15,7 +15,8 @@ const WHATSAPP_NUMBER = '918872235738'
 const WA_HELP_LINK = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi, I need help with a school book set on wrap&read')
 
 // ── Photos (put your own files in public/photos) ──────────────────────────
-const STORE_PHOTO = '/photos/store.jpg'
+// Shop photo: add it as public/photos/store.jpg, then set this to '/photos/store.jpg'. Empty shows the & logo.
+const STORE_PHOTO: string | null = null
 
 const HOME_CATS = [
   { key: 'textbook', label: 'Textbooks', icon: 'fa-book' },
@@ -173,7 +174,7 @@ export default function HomePage() {
   const [cart, setCart] = useState<{ selectedClass: number; items: string[]; kitSubtotal: number }[]>([])
   const [sheetOpen, setSheetOpen] = useState(false)
   const [place, setPlace] = useDeliveryPlace()
-  const [storeOk, setStoreOk] = useState(true)
+  const [storeOk, setStoreOk] = useState(!!STORE_PHOTO)
   const [unread, setUnread] = useState(0)
   const [reqs, setReqs] = useState<any[]>([])
   const [loaded, setLoaded] = useState(false)
@@ -581,7 +582,7 @@ export default function HomePage() {
           {/* TODO: go back to a students wording once other sellers join */}
           <section>
             <div className="flex items-center justify-between mb-2.5">
-              <h2 className="wr-stk-text wr-sm text-[21px] lowercase">Books at Bedi Book Store</h2>
+              <h2 className="wr-stk-text wr-sm text-[21px] lowercase">Books from students near you</h2>
               {seeAll('/marketplace')}
             </div>
             {!loaded ? (
@@ -612,7 +613,7 @@ export default function HomePage() {
               <div className="grid grid-cols-1 gap-3">
                 {gridList.map((l, i) => {
                   const t = STUDENT_TINTS[i % STUDENT_TINTS.length]
-                  const pct = Number(l.origPrice) > Number(l.price) && Number(l.price) > 0 ? Math.round((Number(l.price) / Number(l.origPrice)) * 100) : 0
+                  const pct = Number(l.origPrice) > Number(l.price) && Number(l.price) > 0 ? Math.round((1 - Number(l.price) / Number(l.origPrice)) * 100) : 0
                   const who = [first(l.seller?.name), l.location].filter(Boolean).join(' • ')
                   const author = l.author || ''
                   return (
@@ -622,7 +623,7 @@ export default function HomePage() {
                           {l.images?.[0]
                             ? <img src={l.images[0]} alt={l.title} className="absolute inset-0 w-full h-full object-cover" />
                             : <div className={'text-center text-[11px] font-black line-clamp-4 ' + t.tx}>{l.title}</div>}
-                          {pct > 0 && <span className="absolute top-1.5 -left-1 z-10 px-1.5 py-0.5 leading-tight bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">{pct}% of MRP</span>}
+                          {pct > 0 && <span className="absolute top-1.5 -left-1 z-10 px-1.5 py-0.5 leading-tight bg-[#FD6830] text-[#1C1916] -rotate-[4deg] rounded-md border-[1.5px] border-[#1C1916] font-extrabold text-[10px] whitespace-nowrap">{pct}% off</span>}
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between">
@@ -782,7 +783,7 @@ export default function HomePage() {
             <div className="relative flex items-center gap-3 min-w-0 pr-10">
               <div className="w-14 h-14 bg-[#1C1916] rounded-xl relative overflow-hidden flex flex-col justify-end p-1 border-[1.5px] border-[#1C1916] shrink-0">
                 {storeOk
-                  ? <img src={STORE_PHOTO} alt="Bedi Book Store" className="absolute inset-0 w-full h-full object-cover" onError={() => setStoreOk(false)} />
+                  ? <img src={STORE_PHOTO ?? undefined} alt="Bedi Book Store" className="absolute inset-0 w-full h-full object-cover" onError={() => setStoreOk(false)} />
                   : <img src="/brand/ampersand.png" alt="" className="absolute inset-0 m-auto w-9" />}
               </div>
               <div className="min-w-0">
@@ -866,7 +867,7 @@ export default function HomePage() {
                 <div className="flex items-center gap-4">
                   <div className="w-24 h-20 bg-[#1C1916] rounded-xl relative overflow-hidden flex flex-col justify-end p-1.5 border-[1.5px] border-[#1C1916] shrink-0">
                     {storeOk
-                      ? <img src={STORE_PHOTO} alt="Bedi Book Store" className="absolute inset-0 w-full h-full object-cover" onError={() => setStoreOk(false)} />
+                      ? <img src={STORE_PHOTO ?? undefined} alt="Bedi Book Store" className="absolute inset-0 w-full h-full object-cover" onError={() => setStoreOk(false)} />
                       : <img src="/brand/ampersand.png" alt="" className="absolute inset-0 m-auto w-12" />}
                   </div>
                   <div className="min-w-0">
@@ -898,11 +899,11 @@ export default function HomePage() {
             ))}
           </nav>
 
-          {/* Books at Bedi Book Store */}
+          {/* Books from students near you */}
           <section className="mt-10">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="wr-stk-text text-[32px] lowercase">Books at Bedi Book Store</h2>
+                <h2 className="wr-stk-text text-[32px] lowercase">Books from students near you</h2>
                 <p className="text-[14px] text-stone-600 font-medium mt-0.5">Pre-loved books from our community, ready for pickup.</p>
               </div>
               {seeAll('/marketplace', 'See all')}

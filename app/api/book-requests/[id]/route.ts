@@ -1,5 +1,13 @@
 import { NextResponse } from 'next/server'
+import { auth } from '@clerk/nextjs/server'
 import { prisma, getMe } from '@/lib/chat'
+
+// Same admin as the listings routes (set ADMIN_CLERK_ID in Vercel to override)
+const ADMIN_ID = process.env.ADMIN_CLERK_ID || 'user_3EMHmiU5Qw2vZpxYOFM7viVRYZD'
+
+async function isAdmin() {
+  try { return (await auth()).userId === ADMIN_ID } catch { return false }
+}
 
 type Ctx = { params: Promise<{ id: string }> }
 
@@ -26,13 +34,17 @@ export async function PATCH(request: Request, ctx: Ctx) {
   }
 }
 
-// DELETE: remove my request
+// DELETE: remove my request (the admin may remove any request, e.g. spam or tests)
 export async function DELETE(_request: Request, ctx: Ctx) {
   try {
     const me = await getMe()
     if (!me) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
     const { id } = await ctx.params
-    if (!(await loadMine(id, me.id))) return NextResponse.json({ error: 'Request not found' }, { status: 404 })
+    const admin = await isAdmin()
+    const allowed = admin
+      ? await prisma.bookRequest.findUnique({ where: { id }, select: { id: true } })
+      : await loadMine(id, me.id)
+    if (!allowed) return NextResponse.json({ error: 'Request not found' }, { status: 404 })
 
     await prisma.bookRequest.delete({ where: { id } })
     return NextResponse.json({ ok: true })

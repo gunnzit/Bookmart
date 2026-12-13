@@ -15,7 +15,7 @@ export default async function AdminOverview() {
   const [s, me] = await Promise.all([getDashboardStats(), stockUser()])
   const maxTrend = Math.max(1, ...s.trend.map(d => d.kit + d.marketplace))
   const waiting = s.restock.reduce((sum, r) => sum + Number(r.requests || 0), 0)
-  const updated = new Date(s.generatedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
+  const updated = new Date(s.generatedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
 
   const attention = [
     { href: '/admin/listings', icon: 'fa-book', label: 'Listings to approve', value: s.marketplace.pendingApproval, bg: 'bg-[#FD6830]' },

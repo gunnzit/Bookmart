@@ -23,7 +23,7 @@ const ORDER = {
   revenue: ["paid", "confirmed", "completed"], // marketplace Order statuses = revenue
 };
 const LISTING = {
-  active: "approved",  // your post-approval "live" status
+  active: "active",    // live listings (the approve routes set status "active")
   pending: "pending",  // awaiting your approval
 };
 

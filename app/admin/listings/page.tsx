@@ -68,6 +68,10 @@ export default function AdminListingsPage() {
   }
 
   async function toggleFeatured(id: string, featured: boolean) {
+    const ok = featured
+      ? confirm('Stop featuring this book? Any paid feature time left on it ends now.')
+      : confirm('Feature this book at the top of Home and Marketplace? It stays featured until you unfeature it.')
+    if (!ok) return
     const res = await fetch('/api/listings/' + id, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
