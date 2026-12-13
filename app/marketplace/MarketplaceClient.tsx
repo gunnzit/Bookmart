@@ -7,6 +7,7 @@ import Logo from '@/components/Logo'
 import { useFeaturePreview, withFeaturePreview, useScrollToYours } from '@/lib/useFeaturePreview'
 import DesktopFooter from '@/components/DesktopFooter'
 import MobileFooter from '@/components/MobileFooter'
+import NotificationBell from '@/components/NotificationBell'
 
 // Category chips under the header. "free" is a special one (price 0)
 const CATS: { key: string; label: string }[] = [
@@ -441,9 +442,7 @@ export default function MarketplaceClient({ initial }: { initial: any[] }) {
               <Logo height={28} />
             </a>
             <div className="flex items-center space-x-2">
-              <button type="button" aria-label="Notifications" className={iconBtn}>
-                <i className="fa-regular fa-bell text-[14px]" />
-              </button>
+              <NotificationBell className={iconBtn} iconSize={14} />
               <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
                 <i className="fa-regular fa-comment-dots text-[14px]" />
                 {unread > 0 && (

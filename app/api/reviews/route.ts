@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma, getMe } from '@/lib/chat'
+import { isBanned, bannedResponse, SELLER_NOT_BANNED } from '@/lib/ban'
 
 export const dynamic = 'force-dynamic'
 
@@ -57,6 +58,7 @@ export async function POST(request: Request) {
   try {
     const me = await getMe()
     if (!me) return NextResponse.json({ error: 'Sign in to leave a review.' }, { status: 401 })
+    if (await isBanned(me.id)) return bannedResponse()
 
     const body = await request.json().catch(() => ({}))
     const listingId = typeof body.listingId === 'string' ? body.listingId : ''

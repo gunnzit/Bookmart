@@ -38,6 +38,17 @@ function offerAmount(body: string): number | null {
   return m ? Number(m[1]) : null
 }
 
+// My latest offer that the other person has not replied to yet (one offer waits at a time)
+function waitingOfferId(msgs: { id: string; senderId: string; body: string }[], meId: string | undefined): string | null {
+  if (!meId) return null
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const m = msgs[i]
+    if (m.senderId !== meId) return null // they replied after my last offer
+    if (offerAmount(m.body)) return m.id
+  }
+  return null
+}
+
 function isNearBottom() {
   return window.innerHeight + window.scrollY >= document.body.scrollHeight - 260
 }
@@ -158,6 +169,7 @@ export default function ChatPage() {
 
   function sendOffer() {
     const price = Number(info?.listing?.price) || 0
+    if (waitingOfferId(msgs, info?.meId)) { setOfferError('Your last offer is still waiting. Wait for a reply before sending a new one.'); return }
     const n = Math.floor(Number(offer))
     if (!n || n < 1 || n > price) { setOfferError('Enter a price between ₹1 and ₹' + price.toLocaleString('en-IN') + '.'); return }
     send('I offer ₹' + n + ' for this book. Is that okay?')
@@ -239,6 +251,7 @@ export default function ChatPage() {
   const priceText = price === 0 ? 'Free' : '₹' + price.toLocaleString('en-IN')
   const pctOfMrp = l?.origPrice && l.origPrice > price && price > 0 ? Math.round((price / l.origPrice) * 100) : null
   const canOffer = info.isBuyer && !sold && price > 0
+  const waitingId = waitingOfferId(msgs, info.meId)
   const quick: string[] = info.isBuyer
     ? ['Is it still available?', 'Where can we meet?', ...(price > 0 ? ['Can you do ₹' + Math.max(1, Math.round(price * 0.85)) + '?'] : []), 'How is the condition?']
     : ["Yes, it's available", 'Offer accepted', 'Where should we meet?', 'Sorry, it has been sold']
@@ -405,6 +418,7 @@ export default function ChatPage() {
               const firstOfRun = !prev || newDay || (prev.senderId === info.meId) !== mine
               const read = !!otherReadAt && new Date(otherReadAt).getTime() >= new Date(m.createdAt).getTime()
               const amt = offerAmount(m.body)
+              const offerWaiting = !!amt && mine && m.id === waitingId
               return (
                 <div key={m.id} className="flex flex-col gap-4">
                   {newDay && (
@@ -427,10 +441,12 @@ export default function ChatPage() {
                             <span className="text-[20px] font-bold text-[#C94A17]">₹{amt.toLocaleString('en-IN')}</span>
                           </div>
                           <p className="text-[12px] text-[#4f4633] mb-2">Asking price is {priceText}</p>
-                          <div className="bg-white/90 rounded-full py-1 px-3 flex items-center justify-center gap-1 text-[#817661] text-[12px] shadow-sm">
-                            <span className="material-symbols-outlined text-[14px]">schedule</span>
-                            <span>Waiting for {info.otherName}</span>
-                          </div>
+                          {offerWaiting && (
+                            <div className="bg-white/90 rounded-full py-1 px-3 flex items-center justify-center gap-1 text-[#817661] text-[12px] shadow-sm">
+                              <span className="material-symbols-outlined text-[14px]">schedule</span>
+                              <span>Waiting for {info.otherName}</span>
+                            </div>
+                          )}
                         </div>
                       ) : (
                         <div className={BUBBLE_MINE + ' p-3.5 ' + (m.pending ? 'opacity-70' : '') + (m.failed ? ' opacity-60' : '')}>

@@ -17,7 +17,7 @@ export default async function MarketplacePage() {
   let initial: any[] = []
   try {
     const rows = await prisma.listing.findMany({
-      where: { status: 'active' },
+      where: { status: 'active', seller: { bannedAt: null } },
       include: { seller: { select: { id: true, name: true } } },
       orderBy: { createdAt: 'desc' },
       take: 200,

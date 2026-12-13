@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import { prisma, getMe, firstName } from '@/lib/chat'
+import { isBanned, bannedResponse, SELLER_NOT_BANNED } from '@/lib/ban'
 
 // Same admin as the listings routes (set ADMIN_CLERK_ID in Vercel to override)
 const ADMIN_ID = process.env.ADMIN_CLERK_ID || 'user_3EMHmiU5Qw2vZpxYOFM7viVRYZD'
@@ -63,6 +64,7 @@ export async function POST(request: Request) {
   try {
     const me = await getMe()
     if (!me) return NextResponse.json({ error: 'Sign in to post a request.' }, { status: 401 })
+    if (await isBanned(me.id)) return bannedResponse()
 
     const body = await request.json().catch(() => ({}))
     const title = clean(body.title, 120)

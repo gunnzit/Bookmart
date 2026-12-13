@@ -5,6 +5,7 @@ import { notifyAdminNewListing } from '@/lib/listing-alerts'
 import { PHONE_OTP_REQUIRED } from '@/lib/features'
 import { getMe } from '@/lib/chat'
 import { withFeaturedNow, isFeaturedNow, featuredDaysLeft } from '@/lib/featured'
+import { isBanned, bannedResponse, SELLER_NOT_BANNED } from '@/lib/ban'
 
 export const dynamic = 'force-dynamic'
 
@@ -82,8 +83,8 @@ export async function GET() {
     const where = isAdmin
       ? undefined
       : userId
-        ? { OR: [{ status: 'active' }, { sellerId: userId }] }
-        : { status: 'active' }
+        ? { OR: [{ status: 'active', ...SELLER_NOT_BANNED }, { sellerId: userId }] }
+        : { status: 'active', ...SELLER_NOT_BANNED }
 
     const rows = await prisma.listing.findMany({
       where,
@@ -134,6 +135,7 @@ export async function POST(request: Request) {
     const userId = await getUserId()
     if (!userId) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
     await getMe().catch(() => null)
+    if (await isBanned(userId)) return bannedResponse()
 
     // Selling needs a WhatsApp number verified with a code (the admin is exempt)
     if (PHONE_OTP_REQUIRED && userId !== ADMIN_ID) {

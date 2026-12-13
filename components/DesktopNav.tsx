@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useUser } from '@clerk/nextjs'
 import Logo from '@/components/Logo'
+import NotificationBell from '@/components/NotificationBell'
 
 // Top bar for desktop screens (lg and up). Phones keep their own headers and the bottom pill.
 // Mounted once in app/layout.tsx (inside Suspense). Hidden on admin, stock and sign-in/up pages.
@@ -92,9 +93,7 @@ export default function DesktopNav() {
           />
         </form>
         <div className="flex items-center gap-2.5 shrink-0">
-          <button type="button" aria-label="Notifications" className={iconBtn}>
-            <i className="fa-regular fa-bell text-[16px]" />
-          </button>
+          <NotificationBell className={iconBtn} iconSize={16} />
           <button type="button" aria-label={unread > 0 ? 'Messages, ' + unread + ' unread' : 'Messages'} onClick={() => (isSignedIn ? router.push('/messages') : goSignIn())} className={iconBtn}>
             <i className="fa-regular fa-comment-dots text-[16px]" />
             {unread > 0 && (

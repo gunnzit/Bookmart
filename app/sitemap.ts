@@ -29,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let listings: MetadataRoute.Sitemap = []
   try {
     const rows = await prisma.listing.findMany({
-      where: { status: 'active', sold: false },
+      where: { status: 'active', sold: false, seller: { bannedAt: null } },
       select: { id: true, createdAt: true },
       orderBy: { createdAt: 'desc' },
       take: 5000,

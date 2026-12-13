@@ -5,6 +5,7 @@ import { notifyRequestMatches } from '@/lib/request-alerts'
 import { notifySellerDecision } from '@/lib/listing-alerts'
 import { withFeaturedNow, isFeaturedNow, featuredDaysLeft } from '@/lib/featured'
 import { applyLaunchFreeFeature } from '@/lib/launch-feature'
+import { isBanned, bannedResponse, SELLER_NOT_BANNED } from '@/lib/ban'
 
 export const dynamic = 'force-dynamic'
 
@@ -54,6 +55,10 @@ export async function GET(request: Request, context: any) {
 
     // Listings that are not approved are visible only to their seller and the admin
     if (listing.status !== 'active' && !who.isOwner && !who.isAdmin) {
+      return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    }
+    // A banned seller's books are hidden from everyone else
+    if (listing.seller?.bannedAt && !who.isOwner && !who.isAdmin) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
 
@@ -125,6 +130,7 @@ export async function PATCH(request: Request, context: any) {
     const who = await whoIsAsking(listing.sellerId)
     if (!who.signedIn) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
     if (!who.isOwner && !who.isAdmin) return NextResponse.json({ error: 'Not allowed' }, { status: 403 })
+    if (!who.isAdmin && (await isBanned(listing.sellerId))) return bannedResponse()
 
     const body = await request.json().catch(() => ({}))
     const data: any = {}
@@ -155,7 +161,12 @@ export async function PATCH(request: Request, context: any) {
       if (!loc) return NextResponse.json({ error: 'Enter a location.' }, { status: 400 })
       data.location = loc
     }
-    if (typeof body.sold === 'boolean') data.sold = body.sold
+    if (typeof body.sold === 'boolean') {
+      if (body.sold && listing.status !== 'active' && !who.isAdmin) {
+        return NextResponse.json({ error: 'This book is not live yet, so it cannot be marked sold.' }, { status: 400 })
+      }
+      data.sold = body.sold
+    }
 
     // Admin only
     if (who.isAdmin) {
@@ -164,6 +175,7 @@ export async function PATCH(request: Request, context: any) {
       if (body.status !== undefined) {
         if (!STATUSES.includes(body.status)) return NextResponse.json({ error: 'Unknown status' }, { status: 400 })
         data.status = body.status
+        if (body.status === 'active' || body.status === 'rejected') data.decidedAt = new Date()
       }
     }
 

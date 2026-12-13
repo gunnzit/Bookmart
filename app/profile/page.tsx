@@ -457,7 +457,7 @@ export default function ProfilePage() {
           ) : (
             <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
               {tabListings.map(l => {
-                const note = l.status && l.status !== 'active' ? STATUS_NOTE[l.status] : ''
+                const note = l.sold ? '' : l.status && l.status !== 'active' ? STATUS_NOTE[l.status] : ''
                 return (
                   <article key={l.id} className={'bg-white rounded-[20px] p-[18px] ' + SHADOW}>
                     <div className="flex items-start gap-4 cursor-pointer" onClick={() => router.push('/listing/' + l.id)}>
@@ -488,7 +488,9 @@ export default function ProfilePage() {
                       </div>
                     </div>
                     <div className="mt-3.5 flex items-center gap-2">
-                      <button onClick={() => toggleSold(l.id, l.sold)} className={smallPill + 'bg-[#f6f3ee] text-[#1C1916]'}>{l.sold ? 'Relist' : 'Mark sold'}</button>
+                      {(l.sold || !l.status || l.status === 'active') && (
+                        <button onClick={() => toggleSold(l.id, l.sold)} className={smallPill + 'bg-[#f6f3ee] text-[#1C1916]'}>{l.sold ? 'Relist' : 'Mark sold'}</button>
+                      )}
                       <button onClick={() => startEdit(l)} className={smallPill + 'bg-[#f6f3ee] text-[#1C1916]'}>Edit</button>
                       <button onClick={() => handleDelete(l.id)} className={smallPill + 'ml-auto text-[#ba1a1a] bg-transparent'}>Delete</button>
                     </div>

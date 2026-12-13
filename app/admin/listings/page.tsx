@@ -34,6 +34,8 @@ export default function AdminListingsPage() {
           if (userMap.has(l.sellerId)) userMap.get(l.sellerId).listingCount++
         })
         setUsers(Array.from(userMap.values()))
+        // Saved bans come from the server
+        setBannedUsers(new Set(data.filter((l: any) => l.seller?.bannedAt).map((l: any) => l.sellerId)))
       }
     } catch {}
     setLoading(false)
@@ -83,17 +85,34 @@ export default function AdminListingsPage() {
 
   async function approveListing(id: string, action: 'approve' | 'reject') {
     await fetch(`/api/listings/${id}/approve?action=${action}`)
-    setListings(prev => prev.map(l => l.id === id ? { ...l, status: action === 'approve' ? 'active' : 'rejected' } : l))
+    // Reload, so a launch-offer free feature shows straight away
+    await fetchData()
   }
 
-  // Only in this browser for now: nothing is saved, the person can still sign in and post.
-  function toggleBan(userId: string) {
-    setBannedUsers(prev => {
-      const next = new Set(prev)
-      if (next.has(userId)) next.delete(userId)
-      else next.add(userId)
-      return next
-    })
+  // Saved on the server: a banned person cannot post, chat or request, and their books are hidden
+  async function toggleBan(userId: string) {
+    const banning = !bannedUsers.has(userId)
+    const msg = banning
+      ? 'Ban this person? They will not be able to post, chat, make offers or request books, and all their books will be hidden.'
+      : 'Unban this person? Their books will show again.'
+    if (!confirm(msg)) return
+    try {
+      const res = await fetch('/api/admin/ban', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, banned: banning }),
+      })
+      const out = await res.json().catch(() => ({}))
+      if (!res.ok || !out.ok) { alert(out.error || 'Could not save. Try again.'); return }
+      setBannedUsers(prev => {
+        const next = new Set(prev)
+        if (banning) next.add(userId)
+        else next.delete(userId)
+        return next
+      })
+    } catch {
+      alert('Could not save. Check your connection and try again.')
+    }
   }
 
   const q = search.toLowerCase()
@@ -284,14 +303,15 @@ export default function AdminListingsPage() {
                     <div className="flex items-center gap-1.5">
                       <span className="text-[14px] font-bold truncate">{u.name || '—'}</span>
                       {u.id === ADMIN_ID && <span className="px-1.5 rounded bg-[#1C1916] text-[#FFE08A] text-[9px] font-extrabold">ADMIN</span>}
+                      {banned && <span className="px-1.5 rounded bg-[#ba1a1a] text-white text-[9px] font-extrabold">BANNED</span>}
                     </div>
                     <p className="text-[12px] text-stone-600 truncate">{u.email || '—'}{u.phone ? ' · ' + u.phone : ''}</p>
                     <p className="text-[12px] font-bold">{u.listingCount} {u.listingCount === 1 ? 'book' : 'books'}</p>
                   </div>
                   {u.id !== ADMIN_ID && (
-                    <button type="button" onClick={() => toggleBan(u.id)} title="Not saved yet: only changes this screen"
+                    <button type="button" onClick={() => toggleBan(u.id)}
                       className={btn + ' shrink-0 ' + (banned ? 'bg-[#BFE8C9]' : 'bg-white text-[#C94A17]')}>
-                      {banned ? 'Unban' : 'Ban'}<span className="text-[10px] font-semibold text-stone-500">(not saved)</span>
+                      {banned ? 'Unban' : 'Ban'}
                     </button>
                   )}
                 </div>

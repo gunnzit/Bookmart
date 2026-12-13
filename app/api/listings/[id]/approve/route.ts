@@ -59,7 +59,7 @@ export async function GET(request: Request, context: any) {
     try {
       listing = await prisma.listing.update({
         where: { id },
-        data: { status: action === 'approve' ? 'active' : 'rejected' },
+        data: { status: action === 'approve' ? 'active' : 'rejected', decidedAt: new Date() },
         include: { seller: true },
       })
     } catch (e: any) {

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { after } from 'next/server'
 import { prisma, getMe, cleanBody, firstName, addMessage } from '@/lib/chat'
+import { isBanned, bannedResponse, SELLER_NOT_BANNED } from '@/lib/ban'
 
 type Ctx = { params: Promise<{ id: string }> }
 
@@ -94,6 +95,7 @@ export async function POST(request: Request, ctx: Ctx) {
   try {
     const me = await getMe()
     if (!me) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
+    if (await isBanned(me.id)) return bannedResponse()
 
     const { id } = await ctx.params
     const conv = await loadMine(id, me.id)

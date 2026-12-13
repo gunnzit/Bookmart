@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma, getMe, cleanBody, firstName, addMessage } from '@/lib/chat'
+import { isBanned, bannedResponse, SELLER_NOT_BANNED } from '@/lib/ban'
 
 // GET — my conversations (inbox)
 export async function GET() {
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
   try {
     const me = await getMe()
     if (!me) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
+    if (await isBanned(me.id)) return bannedResponse()
 
     const body = await request.json().catch(() => ({}))
     const listingId = typeof body.listingId === 'string' ? body.listingId : ''

@@ -19,6 +19,10 @@ model User {
   phoneSavedAt    DateTime?
   phoneVerifiedAt DateTime?
   draftReminderAt DateTime?
+  // Admin ban: set = blocked from posting, chatting and requests, and their books are hidden
+  bannedAt        DateTime?
+  // Last time they opened the bell, for the red dot
+  notifSeenAt     DateTime?
   listings        Listing[]
   orders          Order[]
   wishlist        Wishlist[]
@@ -53,6 +57,7 @@ model Listing {
   orders        Order[]
   wishlist      Wishlist[]
   status        String         @default("pending")
+  decidedAt     DateTime? // when the admin approved or rejected it (for the seller's bell)
   conversations Conversation[]
   sale          Sale?
 }

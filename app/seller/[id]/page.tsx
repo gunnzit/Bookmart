@@ -10,7 +10,8 @@ const SHADOW = 'wr-stk'
 
 function loadSeller(id: string) {
   return prisma.user.findFirst({
-    where: { OR: [{ id }, { clerkId: id }] },
+    // A banned seller's page is hidden (shows not found)
+    where: { OR: [{ id }, { clerkId: id }], bannedAt: null },
     select: { id: true, name: true, createdAt: true, phoneVerifiedAt: true },
   })
 }
