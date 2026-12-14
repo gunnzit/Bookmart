@@ -1,4 +1,7 @@
 import { createHmac, timingSafeEqual } from 'crypto'
+import { prisma } from '@/lib/chat'
+import { cleanPhone } from '@/lib/phone-otp'
+import { codeInText, inboundHash, PENDING, TAKEN } from '@/lib/wa-verify'
 
 export const dynamic = 'force-dynamic'
 
@@ -37,6 +40,42 @@ function hideNumber(n: unknown): string {
 }
 
 // POST: the delivery reports
+// A seller sent "Verify my number for wrap&read. Code: 123456": WhatsApp tells us who sent it,
+// so that number is saved as verified on the account that asked for the code.
+async function checkVerifyMessage(m: any) {
+  try {
+    const text = m?.text?.body ?? m?.button?.text ?? ''
+    const code = codeInText(text)
+    if (!code) return
+    const phone = cleanPhone(String(m?.from || ''))
+    const otp = await prisma.phoneOtp.findFirst({
+      where: { codeHash: inboundHash(code), phone: PENDING, expiresAt: { gt: new Date() } },
+    })
+    if (!otp) { console.log('WhatsApp verify: a code arrived that is unknown or expired'); return }
+    if (!phone) { console.log('WhatsApp verify: code from a non-Indian number, ignored'); return }
+
+    const taken = await prisma.user.findFirst({
+      where: { phone, phoneVerifiedAt: { not: null }, NOT: { id: otp.userId } },
+      select: { id: true },
+    })
+    if (taken) {
+      await prisma.phoneOtp.update({ where: { userId: otp.userId }, data: { phone: TAKEN } })
+      console.log('WhatsApp verify: number already verified on another account ' + hideNumber(phone))
+      return
+    }
+
+    const before = await prisma.user.findUnique({ where: { id: otp.userId }, select: { phoneSavedAt: true } })
+    await prisma.user.update({
+      where: { id: otp.userId },
+      data: { phone, phoneVerifiedAt: new Date(), ...(before?.phoneSavedAt ? {} : { phoneSavedAt: new Date() }) },
+    })
+    await prisma.phoneOtp.delete({ where: { userId: otp.userId } }).catch(() => {})
+    console.log('WhatsApp verify: number verified ' + hideNumber(phone))
+  } catch (e) {
+    console.error('WhatsApp verify error', e)
+  }
+}
+
 export async function POST(request: Request) {
   const raw = await request.text()
   if (!fromMeta(raw, request.headers.get('x-hub-signature-256'))) {
@@ -58,9 +97,10 @@ export async function POST(request: Request) {
           const log = s.status === 'failed' ? console.error : console.log
           log(`WhatsApp status: ${s.status} · to ${hideNumber(s.recipient_id)}${reason}`)
         }
-        // People replying to the business number. Not used by the site; counted so it shows up.
-        const incoming = (value.messages || []).length
-        if (incoming) console.log(`WhatsApp webhook: ${incoming} incoming message(s) to the business number (not read by the site)`)
+        // People messaging the business number. A message with a seller's verify code confirms their number.
+        const incoming = value.messages || []
+        if (incoming.length) console.log(`WhatsApp webhook: ${incoming.length} incoming message(s) to the business number`)
+        for (const m of incoming) await checkVerifyMessage(m)
       }
     }
   } catch {

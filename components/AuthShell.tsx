@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Logo from '@/components/Logo'
 import WhatsAppLogin from '@/components/WhatsAppLogin'
+import { WHATSAPP_SIGNIN } from '@/lib/features'
 
 // The wrap&read sign-in / sign-up page. Clerk does the real work (Google, email, codes,
 // new accounts); this file only gives it the wrap&read look.
@@ -159,7 +160,7 @@ export default function AuthShell({ mode }: { mode: 'in' | 'up' }) {
                   {isIn
                     ? <SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" appearance={appearance} />
                     : <SignUp routing="path" path="/sign-up" signInUrl="/sign-in" appearance={appearance} />}
-                  <WhatsAppLogin />
+                  {WHATSAPP_SIGNIN && <WhatsAppLogin />}
                 </div>
               ) : (
                 /* shows the same shapes while Clerk loads, so nothing jumps in */

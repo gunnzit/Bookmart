@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useUser } from '@clerk/nextjs'
 import { createClient } from '@supabase/supabase-js'
 import { PHONE_OTP_REQUIRED } from '@/lib/features'
+import WhatsAppVerify from '@/components/WhatsAppVerify'
 import DesktopFooter from '@/components/DesktopFooter'
 import { FEATURE_FROM } from '@/lib/featured'
 
@@ -421,60 +422,69 @@ export default function SellPage() {
       </header>
       <div className="max-w-md mx-auto px-5 mt-6">
         <div className={CARD}>
-          {otpStep === 'number' ? (
-            <>
-              <p className="text-[14px] text-[#4f4633] leading-[20px] mb-4">
-                {PHONE_OTP_REQUIRED
-                  ? 'We will send a 6-digit code on WhatsApp to confirm this number. Buyers and our team use it to reach you about your books.'
-                  : 'Buyers and our team use this number to reach you about your books. Add it once and you are set.'}
-              </p>
-              <div className="flex gap-2">
-                <div className="flex items-center bg-[#f6f3ee] rounded-[1rem] px-3.5 text-[14px] text-[#4f4633] font-medium shrink-0">+91</div>
-                <input
-                  value={phone}
-                  inputMode="numeric"
-                  onChange={e => { setPhone(e.target.value.replace(/\D/g, '').slice(0, 10)); setOtpMsg('') }}
-                  placeholder="98765 43210"
-                  className={INPUT}
-                />
-              </div>
-              {phone.length > 0 && phone.length < 10 && (
-                <p className="text-[12px] text-[#ba1a1a] mt-2">Enter a 10-digit number.</p>
-              )}
-              {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
-              <button onClick={sendCode} disabled={otpBusy || phone.length < 10}
-                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk disabled:opacity-40 active:scale-[0.98] transition-transform">
-                {otpBusy ? (PHONE_OTP_REQUIRED ? 'Sending…' : 'Saving…') : (PHONE_OTP_REQUIRED ? 'Send code on WhatsApp' : 'Save and continue')}
-              </button>
-            </>
+          {PHONE_OTP_REQUIRED ? (
+            <WhatsAppVerify
+              onVerified={p => { if (p) setPhone(p); setHasPhone(true) }}
+              onSkip={() => router.push('/marketplace')}
+            />
           ) : (
             <>
-              <p className="text-[14px] text-[#4f4633] leading-[20px] mb-4">
-                We sent a 6-digit code on WhatsApp to +91 {phone}. It is valid for 10 minutes.
-              </p>
-              <input
-                value={code}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                onChange={e => { setCode(e.target.value.replace(/\D/g, '').slice(0, 6)); setOtpMsg('') }}
-                placeholder="------"
-                className={`${INPUT} text-center !text-[28px] tracking-[0.4em] font-bold`}
-              />
-              {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
-              <button onClick={verifyCode} disabled={otpBusy || code.length !== 6}
-                className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk disabled:opacity-40 active:scale-[0.98] transition-transform">
-                {otpBusy ? 'Checking…' : 'Verify and continue'}
-              </button>
-              <div className="flex items-center justify-between mt-3">
-                <button onClick={() => { setOtpStep('number'); setOtpMsg(''); setCode('') }} className="py-2 text-[14px] text-[#4f4633]">Change number</button>
-                <button onClick={sendCode} disabled={resendIn > 0 || otpBusy} className="py-2 text-[14px] font-semibold text-[#C94A17] disabled:text-[#817661]">
-                  {resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}
+            {otpStep === 'number' ? (
+              <>
+                <p className="text-[14px] text-[#4f4633] leading-[20px] mb-4">
+                  {PHONE_OTP_REQUIRED
+                    ? 'We will send a 6-digit code on WhatsApp to confirm this number. Buyers and our team use it to reach you about your books.'
+                    : 'Buyers and our team use this number to reach you about your books. Add it once and you are set.'}
+                </p>
+                <div className="flex gap-2">
+                  <div className="flex items-center bg-[#f6f3ee] rounded-[1rem] px-3.5 text-[14px] text-[#4f4633] font-medium shrink-0">+91</div>
+                  <input
+                    value={phone}
+                    inputMode="numeric"
+                    onChange={e => { setPhone(e.target.value.replace(/\D/g, '').slice(0, 10)); setOtpMsg('') }}
+                    placeholder="98765 43210"
+                    className={INPUT}
+                  />
+                </div>
+                {phone.length > 0 && phone.length < 10 && (
+                  <p className="text-[12px] text-[#ba1a1a] mt-2">Enter a 10-digit number.</p>
+                )}
+                {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
+                <button onClick={sendCode} disabled={otpBusy || phone.length < 10}
+                  className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk disabled:opacity-40 active:scale-[0.98] transition-transform">
+                  {otpBusy ? (PHONE_OTP_REQUIRED ? 'Sending…' : 'Saving…') : (PHONE_OTP_REQUIRED ? 'Send code on WhatsApp' : 'Save and continue')}
                 </button>
-              </div>
-              <a href="https://wa.me/918872235738" className="block text-center text-[12px] text-[#4f4633] mt-2">Not getting the code? Chat with us</a>
+              </>
+            ) : (
+              <>
+                <p className="text-[14px] text-[#4f4633] leading-[20px] mb-4">
+                  We sent a 6-digit code on WhatsApp to +91 {phone}. It is valid for 10 minutes.
+                </p>
+                <input
+                  value={code}
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  onChange={e => { setCode(e.target.value.replace(/\D/g, '').slice(0, 6)); setOtpMsg('') }}
+                  placeholder="------"
+                  className={`${INPUT} text-center !text-[28px] tracking-[0.4em] font-bold`}
+                />
+                {otpMsg && <p className="text-[12px] text-[#ba1a1a] mt-2">{otpMsg}</p>}
+                <button onClick={verifyCode} disabled={otpBusy || code.length !== 6}
+                  className="mt-5 w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk disabled:opacity-40 active:scale-[0.98] transition-transform">
+                  {otpBusy ? 'Checking…' : 'Verify and continue'}
+                </button>
+                <div className="flex items-center justify-between mt-3">
+                  <button onClick={() => { setOtpStep('number'); setOtpMsg(''); setCode('') }} className="py-2 text-[14px] text-[#4f4633]">Change number</button>
+                  <button onClick={sendCode} disabled={resendIn > 0 || otpBusy} className="py-2 text-[14px] font-semibold text-[#C94A17] disabled:text-[#817661]">
+                    {resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend code'}
+                  </button>
+                </div>
+                <a href="https://wa.me/918872235738" className="block text-center text-[12px] text-[#4f4633] mt-2">Not getting the code? Chat with us</a>
+              </>
+            )}
+            <button onClick={() => router.push('/marketplace')} className="w-full mt-2 py-3 text-[14px] text-[#4f4633]">Not now</button>
             </>
           )}
-          <button onClick={() => router.push('/marketplace')} className="w-full mt-2 py-3 text-[14px] text-[#4f4633]">Not now</button>
         </div>
       </div>
     </div>

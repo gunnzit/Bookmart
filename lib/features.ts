@@ -3,6 +3,9 @@
 export const SETS_OPEN = false
 export const BOOKS_OPEN = false
 
-// Sellers must confirm their WhatsApp number with a code before listing.
-// Needs the Meta template "pageplus_otp" (Approved) and META_OTP_TEMPLATE set in Vercel. Change to false to switch the code check off again.
+// Sellers must confirm their WhatsApp number before listing. They send us a pre-typed WhatsApp message
+// with a code (components/WhatsAppVerify), so no Meta billing is needed. Change to false to only ask for the number.
 export const PHONE_OTP_REQUIRED = true
+
+// "Continue with WhatsApp" on the sign-in page. Off: it needs Meta billing to send codes.
+export const WHATSAPP_SIGNIN = false
