@@ -1,0 +1,32 @@
+From f0731c4db28426c7622d8955ff96a012a2171251 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 11:32:23 +0530
+Subject: [PATCH] Launch without phone code check: sellers save their WhatsApp
+ number once; listings still need admin approval
+
+---
+ lib/features.ts | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/lib/features.ts b/lib/features.ts
+index 799c782..95b8d1c 100644
+--- a/lib/features.ts
++++ b/lib/features.ts
+@@ -3,9 +3,10 @@
+ export const SETS_OPEN = false
+ export const BOOKS_OPEN = false
+ 
+-// Sellers must confirm their WhatsApp number before listing. They send us a pre-typed WhatsApp message
+-// with a code (components/WhatsAppVerify), so no Meta billing is needed. Change to false to only ask for the number.
+-export const PHONE_OTP_REQUIRED = true
++// Off for launch: sellers just type their WhatsApp number once (no code check). Every listing is still
++// approved by the admin, and sellers sign in with Google. Change to true to bring back the WhatsApp check
++// (components/WhatsAppVerify), which needs the Meta app to be Live.
++export const PHONE_OTP_REQUIRED = false
+ 
+ // "Continue with WhatsApp" on the sign-in page. Off: it needs Meta billing to send codes.
+ export const WHATSAPP_SIGNIN = false
+\ No newline at end of file
+-- 
+2.43.0
+
