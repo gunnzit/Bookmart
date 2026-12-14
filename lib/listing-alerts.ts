@@ -14,19 +14,38 @@ async function send(phone: string, template: string | undefined, params: string[
   else await sendWhatsApp(phone, fallback)
 }
 
-// To the admin: a seller just listed a book.
-// Needs ADMIN_WHATSAPP (the admin's number). Template name: META_ADMIN_LISTING_TEMPLATE
+// Where admin emails go (set ADMIN_EMAIL in Vercel to change)
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'wrapandread0@gmail.com'
+
+// To the admin: a seller just listed a book. By email, and on WhatsApp when ADMIN_WHATSAPP is set.
+// WhatsApp template name: META_ADMIN_LISTING_TEMPLATE
 export async function notifyAdminNewListing(listing: { id: string; title: string; price: number; sellerId: string }) {
+  const seller = await prisma.user.findUnique({ where: { id: listing.sellerId }, select: { name: true } }).catch(() => null)
+  const sellerName = seller?.name || 'A seller'
+  const view = `${APP_BASE}/listing/${listing.id}`
+  const approve = `${APP_BASE}/api/listings/${listing.id}/approve?action=approve`
+
+  try {
+    await sendEmail(
+      ADMIN_EMAIL,
+      `New listing to approve: ${listing.title}`,
+      layout({
+        heading: 'New listing to approve',
+        paragraphs: [
+          `${sellerName} listed "${listing.title}" for ${priceText(listing.price)}.`,
+          'Check that the front cover and the MRP tag are clear, then approve it. You must be signed in to wrap&read as the admin. To reject it or edit it, open the admin listings page.',
+        ],
+        button: { label: 'Approve', href: approve },
+        footer: `<a href="${view}" style="color:#8a7d66">View the listing</a> · <a href="${APP_BASE}/admin/listings" style="color:#8a7d66">Admin listings</a>`,
+      })
+    )
+  } catch (e) {
+    console.error('Admin email failed', e)
+  }
+
   try {
     const phone = process.env.ADMIN_WHATSAPP
-    if (!phone) {
-      console.error('Admin alert not sent: ADMIN_WHATSAPP is not set')
-      return
-    }
-    const seller = await prisma.user.findUnique({ where: { id: listing.sellerId }, select: { name: true } })
-    const sellerName = seller?.name || 'A seller'
-    const view = `${APP_BASE}/listing/${listing.id}`
-    const approve = `${APP_BASE}/api/listings/${listing.id}/approve?action=approve`
+    if (!phone) return
     await send(
       phone,
       process.env.META_ADMIN_LISTING_TEMPLATE,
@@ -105,24 +124,37 @@ export async function notifySellerDecision(listingId: string, approved: boolean)
   }
 }
 
-// To the admin: someone reported a listing.
-// Template name: META_ADMIN_REPORT_TEMPLATE  (variables: book, reason, number of reports, note, link)
+// To the admin: someone reported a listing. By email, and on WhatsApp when ADMIN_WHATSAPP is set.
+// WhatsApp template name: META_ADMIN_REPORT_TEMPLATE  (variables: book, reason, number of reports, note, link)
 export async function notifyAdminReport(listingId: string, reason: string, note: string, count: number) {
+  const listing = await prisma.listing.findUnique({ where: { id: listingId }, select: { title: true } }).catch(() => null)
+  const title = listing?.title || 'A listing'
+  const link = `${APP_BASE}/listing/${listingId}`
+  const shownNote = note || 'No note'
+
+  try {
+    await sendEmail(
+      ADMIN_EMAIL,
+      `Listing reported (${count}): ${title}`,
+      layout({
+        heading: 'A listing was reported',
+        paragraphs: [`"${title}"`, `Reason: ${reason}`, `Reports so far: ${count}`, `Note: ${shownNote}`],
+        button: { label: 'Review it', href: link },
+        footer: `<a href="${APP_BASE}/admin/listings" style="color:#8a7d66">Admin listings</a> (hide, ban or delete from there)`,
+      })
+    )
+  } catch (e) {
+    console.error('Report email failed', e)
+  }
+
   try {
     const phone = process.env.ADMIN_WHATSAPP
-    if (!phone) {
-      console.error('Report alert not sent: ADMIN_WHATSAPP is not set')
-      return
-    }
-    const listing = await prisma.listing.findUnique({ where: { id: listingId }, select: { title: true } })
-    const title = listing?.title || 'A listing'
-    const link = `${APP_BASE}/listing/${listingId}`
-    const shownNote = note || 'No note'
+    if (!phone) return
     await send(
       phone,
       process.env.META_ADMIN_REPORT_TEMPLATE,
       [title, reason, String(count), shownNote, link],
-      `🚩 A listing was reported\n\n📚 ${title}\nReason: ${reason}\nReports so far: ${count}\nNote: ${shownNote}\n\nReview it: ${link}`
+      `🚩 A listing was reported\n\nBook: ${title}\nReason: ${reason}\nReports so far: ${count}\nNote: ${shownNote}\n\nReview it: ${link}`
     )
   } catch (e) {
     console.error('Report alert failed', e)
