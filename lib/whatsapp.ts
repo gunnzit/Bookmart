@@ -4,9 +4,21 @@ function toE164(to: string) {
   return cleaned.startsWith('91') ? cleaned : '91' + cleaned
 }
 
+// Meta language codes look like "en", "en_US" or "hi". Anything else (for example a placeholder
+// pasted into a *_TEMPLATE_LANG setting) makes Meta reject the message, so fall back to English.
+function safeLang(code: unknown): string {
+  const c = typeof code === 'string' ? code.trim() : ''
+  if (/^[a-z]{2,3}(_[A-Z]{2})?$/.test(c)) return c
+  console.error('WhatsApp template language "' + c.slice(0, 30) + '" is not a language code. Using "en". Fix the *_TEMPLATE_LANG setting in Vercel.')
+  return 'en'
+}
+
 async function postMessage(payload: Record<string, unknown>): Promise<boolean> {
   const token = process.env.META_WHATSAPP_TOKEN
   const phoneNumberId = process.env.META_PHONE_NUMBER_ID
+
+  const tpl = payload.template as { language?: { code?: unknown } } | undefined
+  if (tpl && tpl.language) tpl.language.code = safeLang(tpl.language.code)
 
   if (!token || !phoneNumberId) {
     console.error('WhatsApp not sent: META_WHATSAPP_TOKEN or META_PHONE_NUMBER_ID is missing')
