@@ -4,6 +4,7 @@ import { after } from 'next/server'
 import { notifySellerDecision } from '@/lib/listing-alerts'
 import { notifyRequestMatches } from '@/lib/request-alerts'
 import { applyLaunchFreeFeature } from '@/lib/launch-feature'
+import { freshWindow } from '@/lib/listing-life'
 
 export const dynamic = 'force-dynamic'
 
@@ -59,7 +60,9 @@ export async function GET(request: Request, context: any) {
     try {
       listing = await prisma.listing.update({
         where: { id },
-        data: { status: action === 'approve' ? 'active' : 'rejected', decidedAt: new Date() },
+        data: action === 'approve'
+          ? { status: 'active', decidedAt: new Date(), ...freshWindow() }
+          : { status: 'rejected', decidedAt: new Date() },
         include: { seller: true },
       })
     } catch (e: any) {

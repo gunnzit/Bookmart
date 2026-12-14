@@ -19,6 +19,7 @@ const MAX_ADDR = 3
 const STATUS_NOTE: Record<string, string> = {
   pending: 'Waiting for approval',
   rejected: 'Not approved',
+  expired: 'Expired, renew to show it again',
 }
 
 export default function ProfilePage() {
@@ -141,6 +142,12 @@ export default function ProfilePage() {
     if (!confirm('Delete this listing?')) return
     await fetch('/api/listings/' + id, { method: 'DELETE' })
     setListings(listings.filter(l => l.id !== id))
+  }
+
+  async function renew(id: string) {
+    const res = await fetch('/api/listings/' + id + '/renew', { method: 'POST' })
+    if (res.ok) setListings(listings.map(l => l.id === id ? { ...l, status: 'active', liveFrom: new Date().toISOString() } : l))
+    else alert('Could not renew this book. Please try again.')
   }
 
   async function toggleSold(id: string, currentSold: boolean) {
@@ -490,6 +497,9 @@ export default function ProfilePage() {
                     <div className="mt-3.5 flex items-center gap-2">
                       {(l.sold || !l.status || l.status === 'active') && (
                         <button onClick={() => toggleSold(l.id, l.sold)} className={smallPill + 'bg-[#f6f3ee] text-[#1C1916]'}>{l.sold ? 'Relist' : 'Mark sold'}</button>
+                      )}
+                      {!l.sold && l.status === 'expired' && (
+                        <button onClick={() => renew(l.id)} className={smallPill + 'bg-[#FD6830] text-[#1C1916] font-bold'}>Renew for 30 days</button>
                       )}
                       <button onClick={() => startEdit(l)} className={smallPill + 'bg-[#f6f3ee] text-[#1C1916]'}>Edit</button>
                       <button onClick={() => handleDelete(l.id)} className={smallPill + 'ml-auto text-[#ba1a1a] bg-transparent'}>Delete</button>

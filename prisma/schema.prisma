@@ -23,6 +23,8 @@ model User {
   bannedAt        DateTime?
   // Last time they opened the bell, for the red dot
   notifSeenAt     DateTime?
+  // Turned off the "lower your price?" nudge emails (unsubscribe link)
+  emailOptOut     Boolean        @default(false)
   listings        Listing[]
   orders          Order[]
   wishlist        Wishlist[]
@@ -58,6 +60,9 @@ model Listing {
   wishlist      Wishlist[]
   status        String         @default("pending")
   decidedAt     DateTime? // when the admin approved or rejected it (for the seller's bell)
+  liveFrom      DateTime? // start of the current 30-day window (approval or last renew)
+  nudgeCount    Int            @default(0) // "lower your price?" emails sent in this window (day 7, day 21)
+  expiryWarnedAt DateTime? // "expires in 3 days" email sent for this window
   conversations Conversation[]
   sale          Sale?
 }
@@ -205,6 +210,7 @@ model Conversation {
   lastSenderId    String?
   buyerReadAt     DateTime?
   sellerReadAt    DateTime?
+  sellerRemindedAt DateTime? // "a buyer is waiting" email (once per chat)
   createdAt       DateTime  @default(now())
   listing         Listing   @relation(fields: [listingId], references: [id], onDelete: Cascade)
   buyer           User      @relation("ConvBuyer", fields: [buyerId], references: [id], onDelete: Cascade)

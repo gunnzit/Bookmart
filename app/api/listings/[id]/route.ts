@@ -6,12 +6,13 @@ import { notifySellerDecision } from '@/lib/listing-alerts'
 import { withFeaturedNow, isFeaturedNow, featuredDaysLeft } from '@/lib/featured'
 import { applyLaunchFreeFeature } from '@/lib/launch-feature'
 import { isBanned, bannedResponse, SELLER_NOT_BANNED } from '@/lib/ban'
+import { freshWindow } from '@/lib/listing-life'
 
 export const dynamic = 'force-dynamic'
 
 // Same admin as the admin pages and the approve link (set ADMIN_CLERK_ID in Vercel to override)
 const ADMIN_ID = process.env.ADMIN_CLERK_ID || 'user_3EMHmiU5Qw2vZpxYOFM7viVRYZD'
-const STATUSES = ['pending', 'active', 'rejected']
+const STATUSES = ['pending', 'active', 'rejected', 'expired']
 
 // Who is asking, decided on the server
 async function whoIsAsking(sellerId?: string) {
@@ -123,7 +124,7 @@ export async function PATCH(request: Request, context: any) {
     const { id } = await context.params
     const listing = await prisma.listing.findUnique({
       where: { id },
-      select: { id: true, sellerId: true, status: true },
+      select: { id: true, sellerId: true, status: true, sold: true },
     })
     if (!listing) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
@@ -177,6 +178,11 @@ export async function PATCH(request: Request, context: any) {
         data.status = body.status
         if (body.status === 'active' || body.status === 'rejected') data.decidedAt = new Date()
       }
+    }
+
+    // Going live (approval) or back on sale after being marked sold: a fresh 30 days before it expires
+    if ((data.status === 'active' && listing.status !== 'active') || (body.sold === false && listing.sold)) {
+      Object.assign(data, freshWindow())
     }
 
     const updated = await prisma.listing.update({ where: { id }, data })
