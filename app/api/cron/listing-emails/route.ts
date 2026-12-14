@@ -90,6 +90,7 @@ export async function GET(request: Request) {
         where: {
           ...live,
           nudgeCount: i,
+          price: { gt: 0 }, // free books have no price to lower
           liveFrom: { lt: daysAgo(day), gte: daysAgo(LIFE_DAYS - WARN_DAYS_BEFORE) },
           conversations: { none: {} },
         },

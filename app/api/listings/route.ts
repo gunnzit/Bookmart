@@ -174,7 +174,8 @@ export async function POST(request: Request) {
     if (!Number.isInteger(price) || price < 0 || price > 10000) return NextResponse.json({ error: 'Price must be between ₹0 (free) and ₹10,000' }, { status: 400 })
     if (origPrice !== null) {
       if (!Number.isInteger(origPrice) || origPrice <= price) return NextResponse.json({ error: 'Original price must be higher than your price' }, { status: 400 })
-      if (Math.round((1 - price / origPrice) * 100) > 90) return NextResponse.json({ error: 'Discount cannot exceed 90%' }, { status: 400 })
+      // The 90% limit is for books on sale. Free (donated) books are 100% off by design.
+      if (price > 0 && Math.round((1 - price / origPrice) * 100) > 90) return NextResponse.json({ error: 'Discount cannot exceed 90%' }, { status: 400 })
     }
 
     // AI moderation check

@@ -398,6 +398,7 @@ export default function SellPage() {
         const data = await res.json().catch(() => ({}))
         if (data.error === 'phone_not_verified') { setHasPhone(false); setOtpStep('number') }
         else if (data.error === 'listing_rejected') setError('Listing not approved. ' + (data.reason || ''))
+        else if (typeof data.error === 'string' && data.error.length < 160) setError(data.error)
         else setError('Something went wrong. Please try again.')
       }
     } catch (err: any) {
