@@ -2,17 +2,10 @@
 // Runs only on the server, right after the admin approves a listing.
 // Change LAUNCH_FREE_FEATURE_UNTIL to move the cut-off. Length matches the cheapest paid plan.
 import { prisma } from '@/lib/chat'
-import { FEATURE_TIERS, isFeaturedNow, nextFeaturedUntil } from '@/lib/featured'
+import { isFeaturedNow, nextFeaturedUntil } from '@/lib/featured'
 
-// Last moment the offer applies: end of 21 January 2027, India time
-export const LAUNCH_FREE_FEATURE_UNTIL = new Date('2027-01-21T23:59:59+05:30')
-
-// Same number of days as the ₹19 plan
-export const LAUNCH_FREE_FEATURE_DAYS = Math.min(...FEATURE_TIERS.map(t => t.days))
-
-export function launchOfferOpen(now = Date.now()) {
-  return now <= LAUNCH_FREE_FEATURE_UNTIL.getTime()
-}
+export { LAUNCH_FREE_FEATURE_UNTIL, LAUNCH_FREE_FEATURE_DAYS, launchOfferOpen } from '@/lib/launch-offer'
+import { LAUNCH_FREE_FEATURE_DAYS, launchOfferOpen } from '@/lib/launch-offer'
 
 // Features the listing for free if the offer is open and this is the seller's first approved book.
 // Never throws: approval must not fail because of the offer.

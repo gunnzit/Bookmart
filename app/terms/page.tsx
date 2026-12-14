@@ -3,7 +3,7 @@ import PageShell from '@/components/PageShell'
 
 export default function TermsPage() {
   return (
-    <PageShell title="Terms & Conditions" subtitle="Last updated: May 2026">
+    <PageShell title="Terms & Conditions" subtitle="Last updated: December 2026">
       <div className="bg-white rounded-[20px] p-6 wr-stk text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1C1916] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#FD6830] [&_a]:font-semibold [&_a]:text-[#C94A17] [&_a:hover]:underline [&_strong]:text-[#1C1916]">
 
         <h2>1. Acceptance of Terms</h2>
@@ -29,10 +29,13 @@ export default function TermsPage() {
           <li>You will not post offensive, fake, or spam listings.</li>
           <li>You understand listings are subject to review and may be rejected or removed at our discretion.</li>
           <li>At least 2 photos are required, including one showing the MRP/price tag.</li>
+          <li>The selling price must be lower than the MRP.</li>
+          <li>Listings stay live for 30 days after approval. After that they are hidden until you renew them, which you can do with one tap from the email we send or from My listings.</li>
+          <li>Please mark a book as sold once it is gone, so buyers do not wait for it.</li>
         </ul>
 
         <h2>5. Transactions & Safety</h2>
-        <p>wrap&amp;read does not process payments between buyers and sellers for peer-to-peer listings — all deals happen directly between parties via WhatsApp. We strongly recommend:</p>
+        <p>wrap&amp;read does not process payments between buyers and sellers for peer-to-peer listings — all deals happen directly between the buyer and the seller, through wrap&amp;read chat or WhatsApp. We strongly recommend:</p>
         <ul>
           <li>Meeting in a public place (school campus, café, mall).</li>
           <li>Inspecting the item before paying.</li>

@@ -3,14 +3,15 @@ import PageShell from '@/components/PageShell'
 
 export default function PrivacyPage() {
   return (
-    <PageShell title="Privacy Policy" subtitle="Last updated: May 2026">
+    <PageShell title="Privacy Policy" subtitle="Last updated: December 2026">
       <div className="bg-white rounded-[20px] p-6 wr-stk text-[14px] leading-[1.8] text-[#4f4633] [&_h2]:text-[17px] [&_h2]:font-bold [&_h2]:text-[#1C1916] [&_h2]:mt-7 [&_h2]:mb-2 [&_h2:first-child]:mt-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-2 [&_li]:mb-1 [&_li]:marker:text-[#FD6830] [&_a]:font-semibold [&_a]:text-[#C94A17] [&_a:hover]:underline [&_strong]:text-[#1C1916]">
 
         <h2>1. Information We Collect</h2>
         <p>When you use wrap&amp;read, we collect the following information:</p>
         <ul>
-          <li><strong>Account info:</strong> Your name, email address, and profile photo via Google Sign-In (through Clerk).</li>
-          <li><strong>Phone number:</strong> Your WhatsApp number, which you provide when posting a listing. This is used so buyers can contact you directly.</li>
+          <li><strong>Account info:</strong> Your name, email address, and profile photo when you sign in with Google or with your email (through Clerk).</li>
+          <li><strong>Phone number:</strong> Your WhatsApp number, which you add once before your first listing. It is used so buyers can contact you and so we can reach you about your books.</li>
+          <li><strong>Messages:</strong> Chats and price offers you send to other users on wrap&amp;read, stored so the conversation can be shown to both of you.</li>
           <li><strong>Listing data:</strong> Photos, titles, prices, and descriptions you post.</li>
           <li><strong>Usage data:</strong> Pages visited, listings viewed, and actions taken on the platform.</li>
         </ul>
@@ -20,7 +21,7 @@ export default function PrivacyPage() {
         <ul>
           <li>Display your listings to potential buyers on the wrap&amp;read marketplace.</li>
           <li>Allow buyers to contact you via WhatsApp when they tap the contact button on your listing.</li>
-          <li>Send you notifications about your listings (approvals, inquiries).</li>
+          <li>Send you emails and WhatsApp messages about your listings: when a listing is approved or not approved, when a buyer messages you, a reminder if a buyer is waiting for your reply, tips if a listing gets no messages, and a notice before and when a listing expires. Listings stay live for 30 days and can be renewed. You can turn off the tips emails with the link at the bottom of them.</li>
           <li>Improve the platform and prevent misuse.</li>
           <li>Process payments for featured listings and school kit bundles via Razorpay.</li>
         </ul>
@@ -32,6 +33,8 @@ export default function PrivacyPage() {
           <li><strong>Razorpay:</strong> For payment processing. Razorpay&apos;s privacy policy applies to payment data.</li>
           <li><strong>Supabase:</strong> For storing listing images.</li>
           <li><strong>Vercel / Neon:</strong> For hosting and database services.</li>
+          <li><strong>Resend:</strong> For sending emails about your account and listings.</li>
+          <li><strong>Meta (WhatsApp):</strong> For sending WhatsApp notifications, where available.</li>
         </ul>
 
         <h2>4. Data Storage and Security</h2>

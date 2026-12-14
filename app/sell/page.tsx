@@ -7,6 +7,7 @@ import { PHONE_OTP_REQUIRED } from '@/lib/features'
 import WhatsAppVerify from '@/components/WhatsAppVerify'
 import DesktopFooter from '@/components/DesktopFooter'
 import { FEATURE_FROM } from '@/lib/featured'
+import { launchOfferOpen, LAUNCH_FREE_FEATURE_DAYS } from '@/lib/launch-offer'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -496,14 +497,20 @@ export default function SellPage() {
         <div className="w-16 h-16 mx-auto rounded-full bg-[#f6f3ee] flex items-center justify-center text-[28px] mb-4">⏳</div>
         <h2 className="text-[20px] font-bold mb-2">Listing submitted</h2>
         <p className="text-[14px] text-[#4f4633] leading-[20px] mb-6">
-          We are checking it now. It goes live once approved, usually within a few hours.
+          We are checking it now. It goes live once approved, usually within a few hours, and stays up for 30 days (you can renew it).
         </p>
         {/* Featuring is offered once the book is live, from My listings */}
         <div className="mb-6 rounded-[1.25rem] bg-[#FFE08A]/40 border border-[#FD6830] px-4 py-3 text-left flex items-start gap-3">
           <span className="material-symbols-outlined text-[20px] text-[#C94A17] mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-          <p className="text-[13px] leading-[19px] text-[#1C1916]">
-            <span className="font-bold">Want it to sell faster?</span> Once it is live, feature it from ₹{FEATURE_FROM} in <a href="/profile" className="font-bold underline">My listings</a>. It shows first on Home and Marketplace.
-          </p>
+          {launchOfferOpen() ? (
+            <p className="text-[13px] leading-[19px] text-[#1C1916]">
+              <span className="font-bold">Launch offer:</span> if this is your first book on wrap&amp;read, we feature it free for {LAUNCH_FREE_FEATURE_DAYS} days once it is approved, so it shows first on Home and Marketplace. We will email you when it is live.
+            </p>
+          ) : (
+            <p className="text-[13px] leading-[19px] text-[#1C1916]">
+              <span className="font-bold">Want it to sell faster?</span> Once it is live, feature it from ₹{FEATURE_FROM} in <a href="/profile" className="font-bold underline">My listings</a>. It shows first on Home and Marketplace.
+            </p>
+          )}
         </div>
         <button onClick={() => router.push('/marketplace')}
           className="w-full h-[52px] rounded-full bg-[#FD6830] text-[#1C1916] text-[15px] font-bold wr-stk active:scale-[0.98] transition-transform">
