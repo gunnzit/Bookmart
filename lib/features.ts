@@ -3,9 +3,10 @@
 export const SETS_OPEN = false
 export const BOOKS_OPEN = false
 
-// Sellers must confirm their WhatsApp number before listing. They send us a pre-typed WhatsApp message
-// with a code (components/WhatsAppVerify), so no Meta billing is needed. Change to false to only ask for the number.
-export const PHONE_OTP_REQUIRED = true
+// Off for launch: sellers just type their WhatsApp number once (no code check). Every listing is still
+// approved by the admin, and sellers sign in with Google. Change to true to bring back the WhatsApp check
+// (components/WhatsAppVerify), which needs the Meta app to be Live.
+export const PHONE_OTP_REQUIRED = false
 
 // "Continue with WhatsApp" on the sign-in page. Off: it needs Meta billing to send codes.
 export const WHATSAPP_SIGNIN = false
