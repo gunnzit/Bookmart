@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { after } from 'next/server'
+import { sendEmail, layout, firstNameOf } from '@/lib/email'
 import { sendWhatsApp, sendWhatsAppTemplate } from '@/lib/whatsapp'
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient }
@@ -92,7 +93,7 @@ export async function addMessage(conversationId: string, senderId: string, isBuy
       sellerReadAt: true,
       listing: { select: { title: true } },
       buyer: { select: { name: true, phone: true } },
-      seller: { select: { name: true, phone: true } },
+      seller: { select: { name: true, phone: true, email: true } },
     },
   }),
     prisma.message.create({ data: { conversationId, senderId, body } }),
@@ -127,7 +128,34 @@ export async function addMessage(conversationId: string, senderId: string, isBuy
         await notifyNewMessage(phone, senderName, title, conversationId)
       }
     }
+
+    // Email the seller once per chat: on the buyer's very first message
+    if (isBuyer && !conv.lastMessageText && conv.seller.email) {
+      const job = () => emailSellerFirstMessage(conv.seller.email, conv.seller.name, firstName(conv.buyer.name), conv.listing.title, conversationId)
+      try {
+        after(job)
+      } catch {
+        await job()
+      }
+    }
   }
 
   return msg
+}
+
+// Email to the seller when a buyer starts a chat. Never includes the message text.
+async function emailSellerFirstMessage(email: string, sellerName: string, buyerFirst: string, bookTitle: string, conversationId: string) {
+  await sendEmail(
+    email,
+    `${buyerFirst} is interested in ${bookTitle}`,
+    layout({
+      heading: 'A buyer messaged you',
+      paragraphs: [
+        `Hi ${firstNameOf(sellerName)},`,
+        `${buyerFirst} sent you a message about "${bookTitle}" on wrap&read.`,
+        'Reply soon: books sell to the seller who answers first. Agree on a time and a public place in daylight, and let the buyer check the book before paying.',
+      ],
+      button: { label: 'Open the chat', href: APP_BASE + '/messages/' + conversationId },
+    })
+  )
 }

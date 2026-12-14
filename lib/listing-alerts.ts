@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/chat'
 import { sendWhatsApp, sendWhatsAppTemplate } from '@/lib/whatsapp'
+import { sendEmail, layout, firstNameOf } from '@/lib/email'
 
 const APP_BASE = process.env.NEXT_PUBLIC_APP_URL || 'https://wrapandread.in'
 const LANG = process.env.META_LISTING_TEMPLATE_LANG || 'en'
@@ -37,19 +38,54 @@ export async function notifyAdminNewListing(listing: { id: string; title: string
   }
 }
 
-// To the seller: their listing was approved or rejected.
-// Template names: META_LISTING_LIVE_TEMPLATE and META_LISTING_REJECTED_TEMPLATE
+// To the seller: their listing was approved or rejected. Sent by email, and on WhatsApp when they have a number.
+// WhatsApp template names: META_LISTING_LIVE_TEMPLATE and META_LISTING_REJECTED_TEMPLATE
 export async function notifySellerDecision(listingId: string, approved: boolean) {
-  try {
-    const listing = await prisma.listing.findUnique({
+  const listing = await prisma.listing
+    .findUnique({
       where: { id: listingId },
-      select: { id: true, title: true, price: true, seller: { select: { phone: true } } },
+      select: { id: true, title: true, price: true, featured: true, seller: { select: { phone: true, email: true, name: true } } },
     })
-    const phone = listing?.seller?.phone
-    if (!listing || !phone) return
+    .catch(() => null)
+  if (!listing) return
+  const seller = listing.seller
+  const link = `${APP_BASE}/listing/${listing.id}`
 
+  // Email
+  try {
+    const hi = `Hi ${firstNameOf(seller?.name)},`
     if (approved) {
-      const link = `${APP_BASE}/listing/${listing.id}`
+      const paras = [
+        hi,
+        `Your book "${listing.title}" (${priceText(listing.price)}) is now live on wrap&read. Students nearby can find it and message you in the app.`,
+      ]
+      if (listing.featured) paras.push('As a launch thank-you, it is also featured free for 3 days, so it shows first on Home and the Marketplace.')
+      paras.push('We will email you when a buyer messages you. Reply in the chat on wrap&read, then meet in a public place in daylight.')
+      await sendEmail(seller?.email, `Your book is live: ${listing.title}`, layout({ heading: 'Your book is live 🎉', paragraphs: paras, button: { label: 'See your listing', href: link } }))
+    } else {
+      await sendEmail(
+        seller?.email,
+        `Your listing was not approved: ${listing.title}`,
+        layout({
+          heading: 'Your listing was not approved',
+          paragraphs: [
+            hi,
+            `We could not approve "${listing.title}". Usually this is because the front cover or the MRP tag is not clear in the photos.`,
+            'Please take clear photos of both and list it again. It only takes a minute.',
+          ],
+          button: { label: 'List it again', href: `${APP_BASE}/sell` },
+        })
+      )
+    }
+  } catch (e) {
+    console.error('Seller email failed', e)
+  }
+
+  // WhatsApp
+  try {
+    const phone = seller?.phone
+    if (!phone) return
+    if (approved) {
       await send(
         phone,
         process.env.META_LISTING_LIVE_TEMPLATE,
