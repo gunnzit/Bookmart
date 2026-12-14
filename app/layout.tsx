@@ -20,15 +20,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: 'wrap&read — Buy & Sell Second-Hand Books in Chandigarh',
+    default: 'wrap&read (Wrap and Read) — Buy & Sell Second-Hand Books in Chandigarh',
     template: '%s | wrap&read Chandigarh',
   },
-  description: 'Buy and sell second-hand textbooks, novels, notebooks and stationery from students near you in Chandigarh, Mohali and Panchkula. Save up to 60% on school books.',
+  description: 'wrap&read (Wrap and Read) is the Tricity\'s used school book exchange. Buy and sell second-hand textbooks, novels, notebooks and stationery from students near you in Chandigarh, Mohali and Panchkula. Free to list.',
   keywords: [
     'buy books Chandigarh', 'sell books Chandigarh', 'second hand books Chandigarh',
     'used textbooks Chandigarh', 'NCERT books Chandigarh', 'second hand books Mohali',
     'buy sell books Panchkula', 'student marketplace Chandigarh', 'school books Chandigarh',
-    'cheap books Chandigarh', 'wrap&read', 'wrap and read', 'Pageplus', 'BuddyBooks', 'Bedi Book Store', 'Sector 40 Chandigarh books',
+    'cheap books Chandigarh', 'wrap&read', 'wrap and read', 'wrapandread', 'wrap n read', 'second hand school books Chandigarh', 'old books buy sell Chandigarh', 'used books Chandigarh', 'Pageplus', 'BuddyBooks', 'Bedi Book Store', 'Sector 40 Chandigarh books',
     'DPS books Chandigarh', 'Shivalik Public School books', 'JEE books Chandigarh',
     'NEET books Chandigarh', 'school kit Chandigarh', 'notebook stationery Chandigarh',
   ],
@@ -147,6 +147,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@context': 'https://schema.org',
                 '@type': 'LocalBusiness',
                 name: 'wrap&read — Bedi Book Store',
+                alternateName: ['wrap and read', 'wrapandread', 'Wrap & Read', 'Bedi Book Store'],
                 description: 'Student marketplace for buying and selling second-hand books, notebooks and stationery in Chandigarh.',
                 url: APP_URL,
                 telephone: '+918872235738',
@@ -167,7 +168,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '09:00', closes: '19:00' },
                   { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday'], opens: '10:00', closes: '17:00' },
                 ],
-                sameAs: [`https://wa.me/918872235738`],
+                sameAs: [`https://wa.me/918872235738`, 'https://www.instagram.com/wrapandread'],
                 priceRange: '₹',
                 currenciesAccepted: 'INR',
                 paymentAccepted: 'Cash, UPI, Credit Card',
@@ -181,6 +182,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
                 name: 'wrap&read',
+                alternateName: ['wrap and read', 'wrapandread', 'Wrap & Read'],
                 url: APP_URL,
                 potentialAction: {
                   '@type': 'SearchAction',
